@@ -1,0 +1,27 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
+
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - "**/*.g.dart"        # Drift 등 자동 생성 파일 제외
+    - "**/*.freezed.dart"  # 불변 모델 코드 생성 파일 제외
+
+linter:
+  rules:
+    prefer_final_locals: true       # 지역 변수 불변성 기본화
+    prefer_final_in_for_each: true  # 반복문 변수 불변성 기본화
+    prefer_single_quotes: true      # 문자열 따옴표 스타일 통일
+    avoid_dynamic_calls: true       # 런타임 타입 오류 예방
+    unawaited_futures: true         # 비동기 누락 방지
