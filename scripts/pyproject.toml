@@ -37,7 +37,7 @@ strict = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["pdfplumber", "pdfplumber.*", "lemminflect", "lemminflect.*"]
+module = ["pdfplumber", "pdfplumber.*", "lemminflect"]
 ignore_missing_imports = true
 
 [dependency-groups]
