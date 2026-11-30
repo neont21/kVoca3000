@@ -1,0 +1,44 @@
+[project]
+name = "k-voca-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Joowon Jung", email = "neont21@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "lemminflect>=0.2.3",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+]
+
+[project.scripts]
+k-voca-pipeline = "k_voca_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.11.5,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
