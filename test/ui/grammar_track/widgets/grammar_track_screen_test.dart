@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../testing/fakes/fake_asset_bundle.dart';
 
 void main() {
-  testWidgets('끊어 읽기 토글과 어순 배열 퀴즈 정답 판정이 정상 동작한다', (
+  testWidgets('단어 단위 끊어 읽기 퀴즈의 오답 이유 자동 해설과 정답 판정이 정상 동작한다', (
     WidgetTester tester,
   ) async {
     final testDatabase = AppDatabase.forTesting(NativeDatabase.memory());
@@ -42,24 +42,36 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // 첫 추천 문장(s_0001: Act now.) 및 끊어 읽기 범례 표시 확인
-    expect(find.text('주어(S)'), findsOneWidget);
+    // 바로 끊어 읽기 퀴즈 화면 표시 (구문 독해 모드 없음)
+    expect(find.text('구문 독해'), findsNothing);
+    expect(find.text('Act'), findsOneWidget);
+
+    // 1. 오답 테스트: 기본 브러시 '주어(S)'로 'Act'(동사)를 칠하고 제출 -> 오답 이유 해설 노출
+    await tester.tap(find.text('Act'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('정답 확인'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('오답 이유 해설'), findsOneWidget);
+    expect(
+      find.textContaining('"Act" 부분은 주어(S)로 표시했지만'),
+      findsOneWidget,
+    );
+
+    // 2. '동사(V)' 브러시로 수정해 다시 제출 -> 정답 판정 및 완료 카운트 증가
+    await tester.tap(find.text('동사(V)').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Act'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('정답 확인'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('정답입니다! 문장의 핵심 구조를 정확히 파악했습니다.'),
+      findsOneWidget,
+    );
     expect(find.text('지금 행동하라.'), findsOneWidget);
-
-    // 끊어 읽기 토글 OFF -> 범례 숨김
-    await tester.tap(find.byType(Switch));
-    await tester.pumpAndSettle();
-    expect(find.text('주어(S)'), findsNothing);
-
-    // 어순 배열 퀴즈: 'Act' -> 'now.' 순서로 탭 후 정답 확인
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Act'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'now.'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('정답 확인'));
-    await tester.pumpAndSettle();
-    expect(find.text('정답입니다! 문장 구조를 정확히 배열했습니다.'), findsOneWidget);
+    expect(find.text('완료 1/2'), findsOneWidget);
 
     // Drift .watch() 스트림 구독을 먼저 해제한 뒤 DB 종료
     await tester.pumpWidget(const SizedBox.shrink());

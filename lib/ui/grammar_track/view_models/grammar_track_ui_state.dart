@@ -1,20 +1,76 @@
 import 'package:flutter/foundation.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
+import 'package:k_voca_3000/ui/grammar_track/view_models/chunk_mistake_explainer.dart';
 
-/// Track 2 어순 배열 퀴즈의 제출 판정 상태입니다.
+/// 끊어 읽기 하이라이트 퀴즈에서 사용자가 선택하는 4가지 구문 역할 브러시입니다.
+enum ChunkHighlightBucket {
+  /// 주어(S).
+  subject(displayLabel: '주어(S)'),
+
+  /// 동사(V).
+  verb(displayLabel: '동사(V)'),
+
+  /// 목적어 또는 보어(O/C).
+  objectComplement(displayLabel: '목적어·보어(O/C)'),
+
+  /// 수식어구 `( ... )`.
+  modifier(displayLabel: '(수식어구)');
+
+  const ChunkHighlightBucket({required this.displayLabel});
+
+  /// UI 팔레트 및 피드백에 표시할 역할 라벨.
+  final String displayLabel;
+
+  /// 도메인 [ChunkRole]을 4가지 하이라이트 역할 버킷으로 매핑합니다.
+  static ChunkHighlightBucket fromChunkRole(ChunkRole role) {
+    return switch (role) {
+      ChunkRole.subject => ChunkHighlightBucket.subject,
+      ChunkRole.verb => ChunkHighlightBucket.verb,
+      ChunkRole.object ||
+      ChunkRole.complement => ChunkHighlightBucket.objectComplement,
+      ChunkRole.modifier => ChunkHighlightBucket.modifier,
+    };
+  }
+}
+
+/// Track 2 끊어 읽기 하이라이트 퀴즈의 제출 판정 상태입니다.
 enum QuizFeedback {
   /// 아직 정답을 제출하지 않은 상태.
   pending,
 
-  /// 어순을 정확히 맞힌 상태.
+  /// 모든 구문 역할을 정확히 맞힌 상태.
   correct,
 
-  /// 어순이 틀려 재도전이 필요한 상태.
+  /// 일부 구문 역할이 틀려 확인·재도전이 필요한 상태.
   incorrect,
 }
 
-/// Track 2 단어 연계 구문·문법 학습 화면의 불변 상태 스냅샷입니다.
+/// 끊어 읽기 하이라이트 퀴즈에서 단어 단위로 표시되는 불변 토큰 모델입니다.
+@immutable
+final class QuizWordToken {
+  /// [QuizWordToken] 인스턴스를 생성합니다.
+  const QuizWordToken({
+    required this.index,
+    required this.text,
+    required this.expectedBucket,
+    required this.chunkIndex,
+  });
+
+  /// 문장 내 단어 순서 인덱스.
+  final int index;
+
+  /// 화면에 표시할 개별 단어 텍스트.
+  final String text;
+
+  /// 이 단어가 속한 정답 구문 역할. 어떤 청크에도 속하지 않으면 `null`입니다.
+  final ChunkHighlightBucket? expectedBucket;
+
+  /// 이 단어가 속한 `sentence.chunks` 인덱스. 어떤 청크에도 속하지 않으면 `null`입니다.
+  final int? chunkIndex;
+}
+
+/// Track 2 단어 연계 구문·문법 끊어 읽기 퀴즈 화면의 불변 상태 스냅샷입니다.
 @immutable
 final class GrammarTrackUiState {
   /// [GrammarTrackUiState] 인스턴스를 생성합니다.
@@ -22,32 +78,44 @@ final class GrammarTrackUiState {
     required this.selectedCategories,
     required this.recommendations,
     required this.currentIndex,
-    required this.showChunking,
-    required this.shuffledTokens,
-    required this.selectedTokenIndices,
+    required this.activeBrush,
+    required this.quizWordTokens,
+    required this.assignedBuckets,
     required this.quizFeedback,
+    required this.mistakeExplanations,
+    required this.masteredCount,
+    required this.totalSentenceCount,
   });
 
-  /// 현재 선택된 문법 카테고리 필터 (비어 있으면 전체 8대 카테고리).
+  /// 현재 선택된 문법 카테고리 필터 (전체 8대 카테고리 기본 선택).
   final Set<GrammarCategory> selectedCategories;
 
-  /// Track 1 연계 우선순위 순으로 정렬된 추천 구문 목록.
+  /// 현재 학습 큐에 배치된 추천 구문 목록 (미풀이·오답 우선).
   final List<RecommendedGrammarSentence> recommendations;
 
   /// 현재 학습 중인 추천 문장 인덱스.
   final int currentIndex;
 
-  /// 끊어 읽기(주어·동사·목적어·보어 하이라이트 및 수식어구 괄호) 활성화 여부.
-  final bool showChunking;
+  /// 끊어 읽기 퀴즈에서 현재 선택된 역할 브러시.
+  final ChunkHighlightBucket activeBrush;
 
-  /// 현재 문장의 어순 배열 퀴즈용으로 섞어 둔 토큰 목록.
-  final List<String> shuffledTokens;
+  /// 현재 문장을 단어 단위로 분해한 퀴즈 토큰 목록.
+  final List<QuizWordToken> quizWordTokens;
 
-  /// 사용자가 순서대로 탭한 `shuffledTokens`의 인덱스 목록.
-  final List<int> selectedTokenIndices;
+  /// 끊어 읽기 퀴즈에서 사용자가 각 단어 인덱스에 지정한 역할 매핑.
+  final Map<int, ChunkHighlightBucket> assignedBuckets;
 
-  /// 현재 문장의 어순 배열 퀴즈 판정 상태.
+  /// 현재 문장의 끊어 읽기 퀴즈 판정 상태.
   final QuizFeedback quizFeedback;
+
+  /// 오답 제출 시 틀린 모든 구문 청크에 대해 자동 생성된 오답 이유 목록.
+  final List<ChunkMistakeExplanation> mistakeExplanations;
+
+  /// 선택 카테고리 내에서 정답으로 완료한 구문 문장 수.
+  final int masteredCount;
+
+  /// 선택 카테고리 내 끊어 읽기 퀴즈 대상 전체 문장 수.
+  final int totalSentenceCount;
 
   /// 현재 표시 중인 추천 구문 항목. 목록이 비었으면 `null`입니다.
   RecommendedGrammarSentence? get currentItem =>
@@ -55,34 +123,40 @@ final class GrammarTrackUiState {
       ? recommendations[currentIndex]
       : null;
 
-  /// 사용자가 조합한 토큰 문자열 목록.
-  List<String> get assembledTokens => selectedTokenIndices
-      .map((tokenIndex) => shuffledTokens[tokenIndex])
-      .toList(growable: false);
+  /// 현재 문장에 끊어 읽기 퀴즈로 풀 수 있는 청크 메타데이터가 있는지 여부.
+  bool get hasChunks =>
+      currentItem != null && currentItem!.sentence.chunks.isNotEmpty;
 
-  /// 모든 토큰을 배치해 정답 제출이 가능한 상태인지 여부.
-  bool get canSubmitQuiz =>
-      shuffledTokens.isNotEmpty &&
-      selectedTokenIndices.length == shuffledTokens.length;
+  /// 하나 이상의 단어에 역할을 지정해 정답 제출이 가능한 상태인지 여부.
+  bool get canSubmitQuiz => hasChunks && assignedBuckets.isNotEmpty;
+
+  /// 사용자가 현재 문장을 풀이 중인지 여부 (백그라운드 자동 갱신 방지용).
+  bool get isActivelyStudying => assignedBuckets.isNotEmpty;
 
   /// 변경된 필드만 반영한 새 불변 스냅샷을 생성합니다.
   GrammarTrackUiState copyWith({
     Set<GrammarCategory>? selectedCategories,
     List<RecommendedGrammarSentence>? recommendations,
     int? currentIndex,
-    bool? showChunking,
-    List<String>? shuffledTokens,
-    List<int>? selectedTokenIndices,
+    ChunkHighlightBucket? activeBrush,
+    List<QuizWordToken>? quizWordTokens,
+    Map<int, ChunkHighlightBucket>? assignedBuckets,
     QuizFeedback? quizFeedback,
+    List<ChunkMistakeExplanation>? mistakeExplanations,
+    int? masteredCount,
+    int? totalSentenceCount,
   }) {
     return GrammarTrackUiState(
       selectedCategories: selectedCategories ?? this.selectedCategories,
       recommendations: recommendations ?? this.recommendations,
       currentIndex: currentIndex ?? this.currentIndex,
-      showChunking: showChunking ?? this.showChunking,
-      shuffledTokens: shuffledTokens ?? this.shuffledTokens,
-      selectedTokenIndices: selectedTokenIndices ?? this.selectedTokenIndices,
+      activeBrush: activeBrush ?? this.activeBrush,
+      quizWordTokens: quizWordTokens ?? this.quizWordTokens,
+      assignedBuckets: assignedBuckets ?? this.assignedBuckets,
       quizFeedback: quizFeedback ?? this.quizFeedback,
+      mistakeExplanations: mistakeExplanations ?? this.mistakeExplanations,
+      masteredCount: masteredCount ?? this.masteredCount,
+      totalSentenceCount: totalSentenceCount ?? this.totalSentenceCount,
     );
   }
 }

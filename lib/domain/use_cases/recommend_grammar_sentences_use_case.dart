@@ -15,6 +15,7 @@ final class RecommendedGrammarSentence {
     required this.matchedWeakWordIds,
     required this.matchedStudiedWordIds,
     required this.isUnattempted,
+    required this.isMastered,
   });
 
   /// 추천 대상 구문 문장.
@@ -31,6 +32,9 @@ final class RecommendedGrammarSentence {
 
   /// Track 2에서 아직 한 번도 풀이하지 않은 문장인지 여부.
   final bool isUnattempted;
+
+  /// Track 2에서 가장 최근 풀이를 정답으로 완료했는지 여부.
+  final bool isMastered;
 }
 
 /// Track 1 단어 학습 기록(오답·학습 완료)을 기반으로 Track 2 구문 문장의
@@ -52,6 +56,7 @@ final class RecommendGrammarSentencesUseCase {
   static const double _studiedWordWeight = 1.5;
   static const double _unattemptedSentenceBonus = 2.0;
   static const double _wrongAttemptSentenceBonus = 2.5;
+  static const double _masteredSentencePenalty = -10.0;
 
   final GrammarRepository _grammarRepository;
   final StudyProgressRepository _studyProgressRepository;
@@ -137,10 +142,13 @@ final class RecommendGrammarSentencesUseCase {
     }
 
     final isUnattempted = attempt == null;
+    final isMastered = attempt != null && attempt.isCorrect;
     if (isUnattempted) {
       score += _unattemptedSentenceBonus;
-    } else if (!attempt.isCorrect || attempt.wrongCount > 0) {
+    } else if (!attempt.isCorrect) {
       score += _wrongAttemptSentenceBonus;
+    } else {
+      score += _masteredSentencePenalty;
     }
 
     return RecommendedGrammarSentence(
@@ -149,6 +157,7 @@ final class RecommendGrammarSentencesUseCase {
       matchedWeakWordIds: List<String>.unmodifiable(weakWordIds),
       matchedStudiedWordIds: List<String>.unmodifiable(studiedWordIds),
       isUnattempted: isUnattempted,
+      isMastered: isMastered,
     );
   }
 }
