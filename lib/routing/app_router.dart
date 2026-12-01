@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
+import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_track_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 하단 3탭(홈 / 단어 학습 / 구문·문법) 상태를 보존하는 [GoRouter] 인스턴스를 제공합니다.
@@ -27,11 +28,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: AppRoutes.vocabTrack,
-                builder: (context, state) => const _TabPlaceholderScreen(
-                  title: '단어 학습',
-                  subtitle: 'Track 1 수준별 단어 학습이 이곳에 표시됩니다.',
-                  icon: Icons.style_rounded,
-                ),
+                builder: (context, state) => const VocabTrackScreen(),
               ),
             ],
           ),

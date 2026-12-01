@@ -28,7 +28,7 @@ void main() {
 
     await tester.tap(find.text('단어 학습'));
     await tester.pumpAndSettle();
-    expect(find.text('Track 1 수준별 단어 학습이 이곳에 표시됩니다.'), findsOneWidget);
+    expect(find.text('학습할 단어가 없습니다'), findsOneWidget);
 
     await tester.tap(find.text('구문·문법'));
     await tester.pumpAndSettle();
