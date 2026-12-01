@@ -88,6 +88,7 @@ _NOISE_GLOSS_SUBSTRINGS: Final[tuple[str, ...]] = (
     "성씨",
     "남자 이름",
     "여자 이름",
+    "관련된 의미",
 )
 
 
@@ -217,11 +218,17 @@ def parse_ko_wiktionary_for_targets(
     result: dict[str, tuple[WordSense, ...]] = {}
     for lookup_key, candidates in candidates_by_key.items():
         sorted_candidates = sorted(candidates, key=lambda item: (item[0], item[1]))
-        selected = tuple(
-            sense for _, _, sense in sorted_candidates[:MAX_KO_SENSES_PER_WORD]
-        )
-        if selected:
-            result[lookup_key] = selected
+        # 품사별로 최대 MAX_KO_SENSES_PER_WORD개까지 보존해, 이후 단계에서
+        # 영문 Wiktionary 주품사 빈도순으로 최종 3개를 정확히 재정렬할 수 있게 합니다.
+        per_pos_counts: dict[str, int] = defaultdict(int)
+        selected_list: list[WordSense] = []
+        for _, _, sense in sorted_candidates:
+            if per_pos_counts[sense.part_of_speech] >= MAX_KO_SENSES_PER_WORD:
+                continue
+            per_pos_counts[sense.part_of_speech] += 1
+            selected_list.append(sense)
+        if selected_list:
+            result[lookup_key] = tuple(selected_list)
 
     return result
 

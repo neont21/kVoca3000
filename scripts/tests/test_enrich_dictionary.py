@@ -278,3 +278,150 @@ def test_three_tier_ko_wiktionary_pos_priority_and_hyphenated_ipa(
     assert report.words_with_ipa == 3
     assert by_headword["twenty-third"].phonetic_ipa == "/ˈtwɛnti θɜːrd/"
 
+
+def test_dominant_pos_from_en_wiktionary_supplements_missing_primary_pos_in_ko(
+    tmp_path: Path,
+) -> None:
+    """한국어판에 주변 품사(sock=verb)만 있을 때 영문판 주 품사(noun=양말)를 최우선 보충한다."""
+    words = (WordEntry(id="w_2400", headword="sock", level=WordLevel.ELEMENTARY),)
+
+    kaikki_file = tmp_path / "kaikki_sock.jsonl"
+    kaikki_rows: list[dict[str, object]] = [
+        {
+            "word": "sock",
+            "pos": "noun",
+            "sounds": [{"ipa": "/sɑk/", "tags": ["US"]}],
+            "senses": [
+                {"translations": [{"lang_code": "ko", "word": "양말"}]},
+                {"glosses": ["covering for the foot"]},
+            ],
+        },
+        {
+            "word": "sock",
+            "pos": "verb",
+            "senses": [{"glosses": ["to hit"]}],
+        },
+    ]
+    kaikki_file.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in kaikki_rows),
+        encoding="utf-8",
+    )
+
+    ko_file = tmp_path / "ko_sock.jsonl"
+    ko_file.write_text(
+        json.dumps(
+            {
+                "word": "sock",
+                "lang_code": "en",
+                "pos": "verb",
+                "senses": [{"glosses": ["쥐어박다, 때리다"]}],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    target_keys = collect_target_lookup_keys(words)
+    kaikki_records = parse_kaikki_jsonl_for_targets(kaikki_file, target_keys)
+    ko_senses = parse_ko_wiktionary_for_targets(ko_file, target_keys)
+
+    enriched, _ = enrich_vocabulary_entries(
+        words,
+        kaikki_records=kaikki_records,
+        ko_wiktionary_senses=ko_senses,
+    )
+    assert enriched[0].senses == (
+        WordSense(part_of_speech="noun", korean_meaning="양말"),
+        WordSense(part_of_speech="verb", korean_meaning="쥐어박다, 때리다"),
+    )
+
+
+def test_senses_ranked_by_word_pos_frequency_and_closed_class_preserved(
+    tmp_path: Path,
+) -> None:
+    """단어별 영문 품사 빈도순으로 정렬하고, 수사 등 닫힌 품사는 명사 보충으로 덮지 않는다."""
+    words = (
+        WordEntry(id="w_0300", headword="book", level=WordLevel.ELEMENTARY),
+        WordEntry(id="w_2700", headword="two", level=WordLevel.ELEMENTARY),
+    )
+
+    kaikki_file = tmp_path / "kaikki_rank.jsonl"
+    kaikki_rows: list[dict[str, object]] = [
+        {
+            "word": "book",
+            "pos": "noun",
+            "senses": [{"glosses": ["a"]}, {"glosses": ["b"]}, {"glosses": ["c"]}],
+        },
+        {
+            "word": "book",
+            "pos": "verb",
+            "senses": [{"glosses": ["reserve"]}],
+        },
+        {
+            "word": "two",
+            "pos": "noun",
+            "senses": [
+                {"translations": [{"lang_code": "ko", "word": "2달러 지폐"}]},
+                {"glosses": ["bill"]},
+                {"glosses": ["card"]},
+            ],
+        },
+        {
+            "word": "two",
+            "pos": "num",
+            "senses": [{"glosses": ["2"]}],
+        },
+    ]
+    kaikki_file.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in kaikki_rows),
+        encoding="utf-8",
+    )
+
+    ko_file = tmp_path / "ko_rank.jsonl"
+    ko_rows: list[dict[str, object]] = [
+        {
+            "word": "book",
+            "lang_code": "en",
+            "pos": "verb",
+            "senses": [{"glosses": ["예약하다"]}],
+        },
+        {
+            "word": "book",
+            "lang_code": "en",
+            "pos": "noun",
+            "senses": [{"glosses": ["'도서와 관련된 의미'"]}, {"glosses": ["책"]}],
+        },
+        {
+            "word": "two",
+            "lang_code": "en",
+            "pos": "num",
+            "senses": [{"glosses": ["둘, 이"]}],
+        },
+    ]
+    ko_file.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False) for row in ko_rows),
+        encoding="utf-8",
+    )
+
+    target_keys = collect_target_lookup_keys(words)
+    kaikki_records = parse_kaikki_jsonl_for_targets(kaikki_file, target_keys)
+    ko_senses = parse_ko_wiktionary_for_targets(ko_file, target_keys)
+
+    enriched, _ = enrich_vocabulary_entries(
+        words,
+        kaikki_records=kaikki_records,
+        ko_wiktionary_senses=ko_senses,
+    )
+    by_headword = {word.headword: word for word in enriched}
+
+    # book은 noun 빈도가 verb보다 높으므로 책이 예약하다보다 먼저 배치되고 메타 헤더는 제거됨
+    assert by_headword["book"].senses == (
+        WordSense(part_of_speech="noun", korean_meaning="책"),
+        WordSense(part_of_speech="verb", korean_meaning="예약하다"),
+    )
+    # two는 닫힌 품사(numeral)가 확보되어 있으므로 2달러 지폐(noun)가 앞을 덮지 않음
+    assert by_headword["two"].senses == (
+        WordSense(part_of_speech="numeral", korean_meaning="둘, 이"),
+    )
+
+

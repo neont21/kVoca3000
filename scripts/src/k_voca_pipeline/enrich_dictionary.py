@@ -426,6 +426,40 @@ def enrich_vocabulary_entries(
     return tuple(enriched_words), report
 
 
+_CLOSED_CLASS_POS: Final[frozenset[str]] = frozenset(
+    {
+        "article",
+        "conjunction",
+        "interjection",
+        "numeral",
+        "preposition",
+        "pronoun",
+    }
+)
+
+
+def _rank_senses_by_pos_frequency(
+    senses: tuple[WordSense, ...],
+    pos_sense_counts: tuple[tuple[str, int], ...],
+) -> tuple[WordSense, ...]:
+    """영문 Wiktionary 품사별 의미 수 순위에 따라 뜻을 정렬합니다."""
+    if not pos_sense_counts:
+        return senses
+
+    pos_rank = {pos: rank for rank, (pos, _) in enumerate(pos_sense_counts)}
+    indexed = list(enumerate(senses))
+    indexed.sort(
+        key=lambda item: (
+            pos_rank.get(
+                item[1].part_of_speech,
+                50 + POS_PRIORITY_MAP.get(item[1].part_of_speech, 99),
+            ),
+            item[0],
+        )
+    )
+    return tuple(sense for _, sense in indexed)
+
+
 def _select_three_tier_senses(
     *,
     candidate_keys: tuple[str, ...],
@@ -434,15 +468,21 @@ def _select_three_tier_senses(
     english_wiktionary_senses: tuple[WordSense, ...],
     pos_sense_counts: tuple[tuple[str, int], ...],
 ) -> tuple[WordSense, ...]:
-    """보완 사전 -> 한국어 위키낱말사전 -> 영문 위키낱말사전 순으로 한국어 뜻을 선택합니다."""
+    """3계층(보완 사전 -> 한국어 위키낱말사전 -> 영문 위키낱말사전) 순으로 뜻을 선택합니다.
+
+    단어별 영문 Wiktionary 품사 빈도순으로 뜻을 재정렬하며, 한국어 위키낱말사전에
+    주 품사가 누락된 경우 영문 위키낱말사전 뜻으로 보충합니다.
+    """
     for key in candidate_keys:
         if key in overrides:
             return overrides[key][:MAX_SENSES_PER_WORD]
 
+    dominant_pos = pos_sense_counts[0][0] if pos_sense_counts else None
+
     for key in candidate_keys:
         ko_senses = ko_senses_map.get(key)
         if ko_senses:
-            return tuple(
+            inferred_ko = tuple(
                 WordSense(
                     part_of_speech=(
                         infer_korean_sense_pos(sense.korean_meaning, pos_sense_counts)
@@ -451,10 +491,44 @@ def _select_three_tier_senses(
                     ),
                     korean_meaning=sense.korean_meaning,
                 )
-                for sense in ko_senses[:MAX_SENSES_PER_WORD]
+                for sense in ko_senses
             )
+            ranked_ko = _rank_senses_by_pos_frequency(inferred_ko, pos_sense_counts)
+            resolved_ko = ranked_ko[:MAX_SENSES_PER_WORD]
 
-    return english_wiktionary_senses[:MAX_SENSES_PER_WORD]
+            # 수사·전치사·접속사 등 닫힌 품사가 이미 확보된 경우(예: two -> numeral: 둘)는
+            # 영문판 명사 파생 뜻(예: 2달러 지폐)이 앞을 덮지 않도록 보충을 생략합니다.
+            has_closed_class = any(
+                sense.part_of_speech in _CLOSED_CLASS_POS for sense in resolved_ko
+            )
+            if (
+                dominant_pos is not None
+                and not has_closed_class
+                and not any(sense.part_of_speech == dominant_pos for sense in resolved_ko)
+            ):
+                dominant_en_senses = tuple(
+                    sense
+                    for sense in english_wiktionary_senses
+                    if sense.part_of_speech == dominant_pos
+                )[:2]
+                if dominant_en_senses:
+                    merged: list[WordSense] = []
+                    seen_meanings: set[str] = set()
+                    for sense in (*dominant_en_senses, *resolved_ko):
+                        if sense.korean_meaning in seen_meanings:
+                            continue
+                        seen_meanings.add(sense.korean_meaning)
+                        merged.append(sense)
+                        if len(merged) >= MAX_SENSES_PER_WORD:
+                            break
+                    return tuple(merged)
+
+            return resolved_ko
+
+    return _rank_senses_by_pos_frequency(
+        english_wiktionary_senses,
+        pos_sense_counts,
+    )[:MAX_SENSES_PER_WORD]
 
 
 def _compose_hyphenated_ipa(

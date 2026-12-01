@@ -65,6 +65,30 @@
       "koreanMeaning": "권고하다, 알리다"
     }
   ],
+  "after": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~후에, ~뒤에"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~한 후에"
+    },
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "뒤에, 나중에"
+    }
+  ],
+  "against": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~에 반대하여, ~에 맞서"
+    },
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~에 기대어, ~에 부딪혀"
+    }
+  ],
   "aggress": [
     {
       "partOfSpeech": "verb",
@@ -91,6 +115,12 @@
       "koreanMeaning": "괜찮게, 좋아요"
     }
   ],
+  "ancient": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "고대의, 아주 오래된"
+    }
+  ],
   "anniversary": [
     {
       "partOfSpeech": "noun",
@@ -103,6 +133,20 @@
       "koreanMeaning": "사과"
     }
   ],
+  "as": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~로서"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~할 때, ~하면서, ~때문에"
+    },
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "~만큼, 똑같이"
+    }
+  ],
   "assign": [
     {
       "partOfSpeech": "verb",
@@ -113,16 +157,86 @@
       "koreanMeaning": "맡기다, 임명하다"
     }
   ],
+  "at": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~에서, ~에"
+    },
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~을 향하여, ~을 보고"
+    }
+  ],
+  "back": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "뒤, 등, 뒷면"
+    },
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "뒤로, 다시, 돌아와"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "지지하다, 후원하다"
+    }
+  ],
   "basketball": [
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "농구"
     }
   ],
+  "bath": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "목욕, 욕조"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "목욕시키다"
+    }
+  ],
+  "bear": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "곰"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "참다, 견디다"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "낳다, 열매를 맺다"
+    }
+  ],
+  "because": [
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~때문에"
+    }
+  ],
+  "bed": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "침대, 잠자리"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "화단, 강바닥"
+    }
+  ],
   "beside": [
     {
       "partOfSpeech": "preposition",
       "koreanMeaning": "~의 옆에, ~와 나란히"
+    }
+  ],
+  "between": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~의 사이에"
     }
   ],
   "beyond": [
@@ -247,6 +361,12 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "지니다, 전달하다"
+    }
+  ],
+  "chocolate": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "초콜릿"
     }
   ],
   "clash": [
@@ -425,6 +545,18 @@
       "koreanMeaning": "상대방, 상응하는 사람·사물"
     }
   ],
+  "county": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "군, 주(州) 아래의 행정 구역"
+    }
+  ],
+  "cousin": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "사촌"
+    }
+  ],
   "craze": [
     {
       "partOfSpeech": "noun",
@@ -459,6 +591,16 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "붐비다, 몰려들다"
+    }
+  ],
+  "currency": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "통화, 화폐"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "통용, 유통"
     }
   ],
   "cut": [
@@ -639,6 +781,16 @@
       "koreanMeaning": "진화, 발전, 전개"
     }
   ],
+  "except": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~을 제외하고"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "다만 ~을 제외하면"
+    }
+  ],
   "exit": [
     {
       "partOfSpeech": "noun",
@@ -669,6 +821,12 @@
       "koreanMeaning": "폭로하다"
     }
   ],
+  "fact": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "사실, 진실"
+    }
+  ],
   "family": [
     {
       "partOfSpeech": "noun",
@@ -677,6 +835,16 @@
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "집단, 과(생물 분류)"
+    }
+  ],
+  "fat": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "뚱뚱한, 살찐"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "지방, 비계"
     }
   ],
   "fellow": [
@@ -689,16 +857,64 @@
       "koreanMeaning": "동료의, 같은 처지의"
     }
   ],
+  "few": [
+    {
+      "partOfSpeech": "determiner",
+      "koreanMeaning": "거의 없는, 소수의"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "소수, 몇몇"
+    }
+  ],
   "fiber": [
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "섬유, 섬유질"
     }
   ],
+  "field": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "들판, 밭"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "분야, 영역"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "경기장"
+    }
+  ],
+  "fine": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "좋은, 괜찮은, 건강한"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "미세한, 정교한"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "벌금"
+    }
+  ],
   "finite": [
     {
       "partOfSpeech": "adjective",
       "koreanMeaning": "유한한, 한정된"
+    }
+  ],
+  "fly": [
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "날다, 비행하다"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "파리"
     }
   ],
   "fog": [
@@ -711,6 +927,20 @@
     {
       "partOfSpeech": "adjective",
       "koreanMeaning": "좋아하는, 다정한"
+    }
+  ],
+  "for": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~을 위해, ~에게"
+    },
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~동안"
+    },
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~때문에, ~을 향해"
     }
   ],
   "format": [
@@ -765,6 +995,16 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "이행하다, 충족시키다, 달성하다"
+    }
+  ],
+  "full": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "가득 찬, 완전한"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "배부른"
     }
   ],
   "furnish": [
@@ -829,10 +1069,46 @@
       "koreanMeaning": "작별 인사"
     }
   ],
+  "great": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "위대한, 훌륭한, 멋진"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "큰, 엄청난"
+    }
+  ],
+  "green": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "초록색의, 녹색의"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "초록색, 녹색"
+    }
+  ],
   "grocery": [
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "식료품점, 식료품"
+    }
+  ],
+  "gross": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "총~, 전체의"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "역겨운, 끔찍한"
+    }
+  ],
+  "he": [
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "그, 그 남자"
     }
   ],
   "head": [
@@ -875,6 +1151,16 @@
     {
       "partOfSpeech": "pronoun",
       "koreanMeaning": "나, 내가"
+    }
+  ],
+  "if": [
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "만약 ~라면"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~인지 아닌지"
     }
   ],
   "illude": [
@@ -936,7 +1222,7 @@
   "it": [
     {
       "partOfSpeech": "pronoun",
-      "koreanMeaning": "그것, 그것을"
+      "koreanMeaning": "그것"
     }
   ],
   "jog": [
@@ -965,6 +1251,12 @@
       "koreanMeaning": "도구 세트, 장비, 키트"
     }
   ],
+  "lady": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "숙녀, 여성, 귀부인"
+    }
+  ],
   "lawn": [
     {
       "partOfSpeech": "noun",
@@ -979,6 +1271,54 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "임대하다, 빌리다"
+    }
+  ],
+  "light": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "빛, 조명"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "가벼운, 밝은"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "불을 붙이다, 비추다"
+    }
+  ],
+  "like": [
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "좋아하다"
+    },
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~처럼, ~같은"
+    }
+  ],
+  "live": [
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "살다, 거주하다"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "살아 있는, 생방송의"
+    }
+  ],
+  "long": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "긴, 오랜"
+    },
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "오래, 오랫동안"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "간절히 바라다"
     }
   ],
   "loose": [
@@ -1039,6 +1379,16 @@
       "koreanMeaning": "최소한의, 아주 적은"
     }
   ],
+  "miss": [
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "놓치다, 빠뜨리다"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "그리워하다"
+    }
+  ],
   "moon": [
     {
       "partOfSpeech": "noun",
@@ -1091,6 +1441,16 @@
       "koreanMeaning": "이웃, 이웃 사람"
     }
   ],
+  "neither": [
+    {
+      "partOfSpeech": "determiner",
+      "koreanMeaning": "어느 쪽도 ~아닌"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~도 아니고 ~도 아닌"
+    }
+  ],
   "newspaper": [
     {
       "partOfSpeech": "noun",
@@ -1101,6 +1461,16 @@
     {
       "partOfSpeech": "conjunction",
       "koreanMeaning": "~도 또한 ~않다"
+    }
+  ],
+  "nurse": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "간호사"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "간호하다, 돌보다"
     }
   ],
   "obsess": [
@@ -1117,6 +1487,26 @@
     {
       "partOfSpeech": "interjection",
       "koreanMeaning": "좋아요, 알았어요"
+    }
+  ],
+  "old": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "오래된, 낡은"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "늙은, ~살인"
+    }
+  ],
+  "once": [
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "한 번, 예전에"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "일단 ~하면"
     }
   ],
   "one": [
@@ -1139,6 +1529,16 @@
     {
       "partOfSpeech": "conjunction",
       "koreanMeaning": "또는, 혹은, 그렇지 않으면"
+    }
+  ],
+  "orange": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "오렌지, 주황색"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "주황색의"
     }
   ],
   "orient": [
@@ -1177,6 +1577,16 @@
       "koreanMeaning": "격분시키다"
     }
   ],
+  "over": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~위에, ~을 넘어, ~이상"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "끝난, 완료된"
+    }
+  ],
   "overlook": [
     {
       "partOfSpeech": "verb",
@@ -1213,6 +1623,16 @@
       "koreanMeaning": "서류, 논문, 시험지"
     }
   ],
+  "park": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "공원"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "주차하다"
+    }
+  ],
   "pat": [
     {
       "partOfSpeech": "verb",
@@ -1243,6 +1663,26 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "소풍을 가다"
+    }
+  ],
+  "pilot": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "조종사, 파일럿"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "조종하다, 시험 운영하다"
+    }
+  ],
+  "please": [
+    {
+      "partOfSpeech": "interjection",
+      "koreanMeaning": "제발, 부탁합니다"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "기쁘게 하다, 만족시키다"
     }
   ],
   "poll": [
@@ -1333,6 +1773,26 @@
       "koreanMeaning": "당혹하게 하다, 어리둥절하게 하다"
     }
   ],
+  "quite": [
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "꽤, 상당히, 완전히"
+    }
+  ],
+  "race": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "경주, 달리기, 경쟁"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "인종, 민족"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "경주하다, 질주하다"
+    }
+  ],
   "rain": [
     {
       "partOfSpeech": "noun",
@@ -1351,6 +1811,16 @@
     {
       "partOfSpeech": "adjective",
       "koreanMeaning": "가공하지 않은, 미숙한"
+    }
+  ],
+  "rebel": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "반역자, 반항아"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "반역하다, 반항하다"
     }
   ],
   "refer": [
@@ -1473,6 +1943,12 @@
       "koreanMeaning": "몫, 지분, 주식"
     }
   ],
+  "she": [
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "그녀, 그 여자"
+    }
+  ],
   "shore": [
     {
       "partOfSpeech": "noun",
@@ -1483,6 +1959,16 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "모의실험하다, 흉내 내다"
+    }
+  ],
+  "since": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~이래로, ~이후부터"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~이기 때문에, ~한 이래로"
     }
   ],
   "sky": [
@@ -1523,10 +2009,34 @@
       "koreanMeaning": "주문, 마법, 한동안"
     }
   ],
+  "stand": [
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "서다, 서 있다"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "참다, 견디다"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "가판대, 받침대"
+    }
+  ],
   "statistic": [
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "통계, 통계 자료"
+    }
+  ],
+  "store": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "가게, 상점"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "저장하다, 보관하다"
     }
   ],
   "suite": [
@@ -1593,10 +2103,56 @@
       "koreanMeaning": "아주 멋진, 굉장한"
     }
   ],
+  "textbook": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "교과서"
+    }
+  ],
+  "than": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~보다"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~보다"
+    }
+  ],
+  "that": [
+    {
+      "partOfSpeech": "determiner",
+      "koreanMeaning": "저, 그"
+    },
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "저것, 그것"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~라는 것"
+    }
+  ],
+  "the": [
+    {
+      "partOfSpeech": "article",
+      "koreanMeaning": "그, 저 (정관사)"
+    }
+  ],
   "they": [
     {
       "partOfSpeech": "pronoun",
       "koreanMeaning": "그들, 그것들"
+    }
+  ],
+  "this": [
+    {
+      "partOfSpeech": "determiner",
+      "koreanMeaning": "이, 이번의"
+    },
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "이것"
     }
   ],
   "thorough": [
@@ -1621,10 +2177,32 @@
       "koreanMeaning": "엄지손가락"
     }
   ],
+  "tin": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "주석, 양철, 깡통"
+    }
+  ],
+  "to": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~로, ~에게, ~까지"
+    }
+  ],
   "towel": [
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "수건, 타월"
+    }
+  ],
+  "train": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "기차, 열차"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "훈련하다, 교육하다"
     }
   ],
   "transfer": [
@@ -1665,6 +2243,12 @@
       "koreanMeaning": "스물세 번째의, 제23의"
     }
   ],
+  "under": [
+    {
+      "partOfSpeech": "preposition",
+      "koreanMeaning": "~의 아래에, ~미만의"
+    }
+  ],
   "unify": [
     {
       "partOfSpeech": "verb",
@@ -1685,6 +2269,12 @@
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "최신 정보, 업데이트"
+    }
+  ],
+  "vegetable": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "채소, 야채"
     }
   ],
   "very": [
@@ -1737,6 +2327,22 @@
       "koreanMeaning": "창고, 저장소"
     }
   ],
+  "warm": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "따뜻한, 온화한"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "따뜻하게 하다, 데우다"
+    }
+  ],
+  "we": [
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "우리"
+    }
+  ],
   "weather": [
     {
       "partOfSpeech": "noun",
@@ -1749,10 +2355,66 @@
       "koreanMeaning": "결혼식, 혼례"
     }
   ],
+  "weekend": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "주말"
+    }
+  ],
+  "well": [
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "잘, 좋게, 충분히"
+    },
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "건강한, 양호한"
+    },
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "우물"
+    }
+  ],
+  "wet": [
+    {
+      "partOfSpeech": "adjective",
+      "koreanMeaning": "젖은, 축축한, 비가 오는"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "적시다"
+    }
+  ],
+  "when": [
+    {
+      "partOfSpeech": "adverb",
+      "koreanMeaning": "언제"
+    },
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~할 때"
+    }
+  ],
   "whereas": [
     {
       "partOfSpeech": "conjunction",
       "koreanMeaning": "~인 반면에"
+    }
+  ],
+  "whether": [
+    {
+      "partOfSpeech": "conjunction",
+      "koreanMeaning": "~인지 아닌지"
+    }
+  ],
+  "which": [
+    {
+      "partOfSpeech": "determiner",
+      "koreanMeaning": "어느, 어떤"
+    },
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "어느 것"
     }
   ],
   "while": [
@@ -1765,6 +2427,12 @@
       "koreanMeaning": "잠시, 한동안"
     }
   ],
+  "who": [
+    {
+      "partOfSpeech": "pronoun",
+      "koreanMeaning": "누구"
+    }
+  ],
   "will": [
     {
       "partOfSpeech": "verb",
@@ -1773,6 +2441,16 @@
     {
       "partOfSpeech": "noun",
       "koreanMeaning": "의지, 유언장"
+    }
+  ],
+  "wind": [
+    {
+      "partOfSpeech": "noun",
+      "koreanMeaning": "바람"
+    },
+    {
+      "partOfSpeech": "verb",
+      "koreanMeaning": "감다, 구불구불 이어지다"
     }
   ],
   "withdraw": [
@@ -1793,6 +2471,12 @@
     {
       "partOfSpeech": "verb",
       "koreanMeaning": "~해 주시겠어요? (정중한 요청)"
+    }
+  ],
+  "yes": [
+    {
+      "partOfSpeech": "interjection",
+      "koreanMeaning": "네, 예"
     }
   ],
   "you": [
