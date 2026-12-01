@@ -80,12 +80,14 @@ final class HomeViewModel extends AsyncNotifier<HomeUiState> {
         throw error;
     }
 
-    // 5. Track 2 추천 구문 수 조회
+    // 5. Track 2 끊어 읽기 퀴즈 대상 구문 수 조회 (chunks가 있는 공식 구문만 집계)
     final recommendResult = await recommendUseCase.execute();
     final int recommendedSentenceCount;
     switch (recommendResult) {
       case Ok(:final value):
-        recommendedSentenceCount = value.length;
+        recommendedSentenceCount = value
+            .where((item) => item.sentence.chunks.isNotEmpty)
+            .length;
       case Error(:final error):
         throw error;
     }

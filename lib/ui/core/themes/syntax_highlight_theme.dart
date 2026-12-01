@@ -18,22 +18,32 @@ final class SyntaxHighlightTheme extends ThemeExtension<SyntaxHighlightTheme> {
     required this.modifierContainer,
   });
 
-  /// 주어진 Material 3 [colorScheme]으로부터 조화로운 끊어 읽기 색상 토큰을 파생합니다.
+  /// 주어진 Material 3 [colorScheme]으로부터 조화롭고 뚜렷하게 구분되는
+  /// 4개 색상 계열의 끊어 읽기 토큰을 파생합니다.
   ///
-  /// - 주어(Subject): `primary` 계열
-  /// - 동사(Verb): `error` 계열 (문장 핵심 서술어 강조)
-  /// - 목적어·보어(Object/Complement): `tertiary` 계열
-  /// - 수식어구 괄호(Modifier): `secondary` / `surfaceContainerHighest` 계열
+  /// - 주어(Subject): 파랑/인디고 계열 (`primary`)
+  /// - 동사(Verb): 빨강/코랄 계열 (`error`)
+  /// - 목적어·보어(Object/Complement): 초록/에메랄드 계열
+  /// - 수식어구 괄호(Modifier): 앰버/노랑 계열 (주어와 명확히 구분)
   factory SyntaxHighlightTheme.fromColorScheme(ColorScheme colorScheme) {
+    final objectComplementScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF15803D),
+      brightness: colorScheme.brightness,
+    );
+    final modifierScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFFB45309),
+      brightness: colorScheme.brightness,
+    );
+
     return SyntaxHighlightTheme(
       subjectForeground: colorScheme.onPrimaryContainer,
       subjectContainer: colorScheme.primaryContainer,
       verbForeground: colorScheme.onErrorContainer,
       verbContainer: colorScheme.errorContainer,
-      objectComplementForeground: colorScheme.onTertiaryContainer,
-      objectComplementContainer: colorScheme.tertiaryContainer,
-      modifierForeground: colorScheme.onSecondaryContainer,
-      modifierContainer: colorScheme.secondaryContainer,
+      objectComplementForeground: objectComplementScheme.onPrimaryContainer,
+      objectComplementContainer: objectComplementScheme.primaryContainer,
+      modifierForeground: modifierScheme.onPrimaryContainer,
+      modifierContainer: modifierScheme.primaryContainer,
     );
   }
 

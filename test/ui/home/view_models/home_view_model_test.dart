@@ -83,6 +83,24 @@ void main() {
           curriculumFormName: 'Sentence Patterns',
           recommendedSchoolLevel: SchoolLevel.elementary,
           linkedWordIds: <String>['w_0012'],
+          chunks: <ChunkToken>[
+            ChunkToken(
+              startIndex: 0,
+              endIndex: 3,
+              role: ChunkRole.verb,
+              label: 'V',
+            ),
+          ],
+        ),
+        GrammarSentence(
+          id: 's_0002',
+          englishText: 'Act carefully.',
+          koreanTranslation: '신중히 행동하라.',
+          grammarCategory: GrammarCategory.sentencePatternsAndVoice,
+          curriculumFormId: 10,
+          curriculumFormName: 'Sentence Patterns',
+          recommendedSchoolLevel: SchoolLevel.elementary,
+          linkedWordIds: <String>['w_0012'],
         ),
       ]),
     );
