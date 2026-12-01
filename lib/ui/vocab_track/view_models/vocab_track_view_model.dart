@@ -22,6 +22,7 @@ vocabTrackViewModelProvider =
 final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
   Set<WordLevel> _selectedLevels = WordLevel.values.toSet();
   bool _onlyWrongWords = false;
+  bool _hideMasteredWords = false;
   VocabStudyMode _studyMode = VocabStudyMode.flashcard;
   List<Word> _levelWordPool = const <Word>[];
 
@@ -30,9 +31,18 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     return _buildSession(levels: _selectedLevels, allowFreeReview: false);
   }
 
-  /// 누적 오답 단어(`lapses > 0`)만 모아 복습하는 필터를 토글합니다.
+  /// 미해결 오답 단어만 모아 복습하는 필터를 토글합니다.
   Future<void> toggleWrongOnlyFilter() async {
     _onlyWrongWords = !_onlyWrongWords;
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+      () => _buildSession(levels: _selectedLevels, allowFreeReview: false),
+    );
+  }
+
+  /// `확실함`/`쉬움`으로 평가한 단어를 향후 학습에서 완전히 숨기는 옵션을 토글합니다.
+  Future<void> toggleHideMasteredWords() async {
+    _hideMasteredWords = !_hideMasteredWords;
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
       () => _buildSession(levels: _selectedLevels, allowFreeReview: false),
@@ -112,8 +122,17 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
         currentState.wrongWordCount > 0 ? currentState.wrongWordCount - 1 : 0,
       _ => currentState.wrongWordCount,
     };
+    final newlyExcluded =
+        _hideMasteredWords &&
+        rating == ReviewRating.easy &&
+        !currentCard.progress.isExcluded;
     _advanceToNextCard(
-      currentState: currentState.copyWith(wrongWordCount: nextWrongCount),
+      currentState: currentState.copyWith(
+        wrongWordCount: nextWrongCount,
+        excludedWordCount: newlyExcluded
+            ? currentState.excludedWordCount + 1
+            : currentState.excludedWordCount,
+      ),
       incrementCompleted: true,
     );
   }
@@ -184,9 +203,18 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     final nextWrongCount = wasWrong && currentState.wrongWordCount > 0
         ? currentState.wrongWordCount - 1
         : currentState.wrongWordCount;
+    final newlyExcluded =
+        _hideMasteredWords &&
+        rating == ReviewRating.easy &&
+        !currentCard.progress.isExcluded;
 
     _advanceToNextCard(
-      currentState: currentState.copyWith(wrongWordCount: nextWrongCount),
+      currentState: currentState.copyWith(
+        wrongWordCount: nextWrongCount,
+        excludedWordCount: newlyExcluded
+            ? currentState.excludedWordCount + 1
+            : currentState.excludedWordCount,
+      ),
       incrementCompleted: true,
     );
   }
@@ -229,11 +257,13 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     final progressRepository = ref.read(studyProgressRepositoryProvider);
     final now = DateTime.now().toUtc();
 
-    final updatedProgress = scheduler.reviewCard(
-      current: card.progress,
-      rating: rating,
-      reviewedAt: now,
-    );
+    final updatedProgress = scheduler
+        .reviewCard(current: card.progress, rating: rating, reviewedAt: now)
+        .copyWith(
+          isExcluded: rating == ReviewRating.easy && _hideMasteredWords
+              ? true
+              : (rating == ReviewRating.again ? false : card.progress.isExcluded),
+        );
 
     final saveResult = await progressRepository.saveProgress(updatedProgress);
     switch (saveResult) {
@@ -313,9 +343,16 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     final upcomingStudiedEntries = <(Word, StudyProgress)>[];
     final wrongEntries = <(Word, StudyProgress)>[];
     var totalUnstudiedCount = 0;
+    var excludedWordCount = 0;
 
     for (final word in words) {
       final existingProgress = progressMap[word.id];
+      if (existingProgress != null && existingProgress.isExcluded) {
+        excludedWordCount += 1;
+        if (_hideMasteredWords) {
+          continue;
+        }
+      }
       if (existingProgress != null && _isWrongProgress(existingProgress)) {
         wrongEntries.add((word, existingProgress));
       }
@@ -422,6 +459,8 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       selectedLevels: Set<WordLevel>.unmodifiable(levels),
       onlyWrongWords: _onlyWrongWords,
       wrongWordCount: wrongEntries.length,
+      hideMasteredWords: _hideMasteredWords,
+      excludedWordCount: excludedWordCount,
       studyMode: _studyMode,
       queue: queue,
       currentIndex: 0,

@@ -60,6 +60,8 @@ final class VocabTrackUiState {
     required this.selectedLevels,
     required this.onlyWrongWords,
     required this.wrongWordCount,
+    required this.hideMasteredWords,
+    required this.excludedWordCount,
     required this.studyMode,
     required this.queue,
     required this.currentIndex,
@@ -75,11 +77,17 @@ final class VocabTrackUiState {
   /// 현재 선택된 수준 범위 필터 집합.
   final Set<WordLevel> selectedLevels;
 
-  /// 누적 오답 단어(`lapses > 0`)만 필터링해서 복습하는지 여부.
+  /// 미해결 오답 단어만 필터링해서 복습하는지 여부.
   final bool onlyWrongWords;
 
-  /// 선택 수준 내 누적 오답 단어 수.
+  /// 선택 수준 내 미해결 오답 단어 수.
   final int wrongWordCount;
+
+  /// `확실함`/`쉬움`으로 표시한 단어를 향후 학습에서 완전히 숨길지 여부 (기본값: `false`).
+  final bool hideMasteredWords;
+
+  /// 선택 수준 내 확실히 아는 단어로 제외(`isExcluded == true`)된 단어 수.
+  final int excludedWordCount;
 
   /// 현재 활성화된 학습 모드 (플래시카드 / 4지선다 퀴즈).
   final VocabStudyMode studyMode;
@@ -135,6 +143,8 @@ final class VocabTrackUiState {
     Set<WordLevel>? selectedLevels,
     bool? onlyWrongWords,
     int? wrongWordCount,
+    bool? hideMasteredWords,
+    int? excludedWordCount,
     VocabStudyMode? studyMode,
     List<VocabStudyCard>? queue,
     int? currentIndex,
@@ -151,6 +161,8 @@ final class VocabTrackUiState {
       selectedLevels: selectedLevels ?? this.selectedLevels,
       onlyWrongWords: onlyWrongWords ?? this.onlyWrongWords,
       wrongWordCount: wrongWordCount ?? this.wrongWordCount,
+      hideMasteredWords: hideMasteredWords ?? this.hideMasteredWords,
+      excludedWordCount: excludedWordCount ?? this.excludedWordCount,
       studyMode: studyMode ?? this.studyMode,
       queue: queue ?? this.queue,
       currentIndex: currentIndex ?? this.currentIndex,

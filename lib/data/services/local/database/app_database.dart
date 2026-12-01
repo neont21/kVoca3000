@@ -42,10 +42,18 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.addColumn(
+          studyProgressRecords,
+          studyProgressRecords.isExcluded,
+        );
+      }
+    },
     beforeOpen: (details) async {
       // SQLite는 기본적으로 외래 키 제약이 꺼져 있으므로 명시 활성화
       await customStatement('PRAGMA foreign_keys = ON');

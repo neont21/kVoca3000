@@ -42,6 +42,9 @@ class StudyProgressRecords extends Table {
   /// 클라우드 미동기화 변경 여부 (`true`이면 다음 동기화 배치 대상).
   BoolColumn get isDirty => boolean().withDefault(const Constant(true))();
 
+  /// 사용자가 확실히 아는 단어로 표시해 반복 출제에서 제외할지 여부.
+  BoolColumn get isExcluded => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {wordId};
 }

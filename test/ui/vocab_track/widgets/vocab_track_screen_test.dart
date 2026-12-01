@@ -135,4 +135,64 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(secondHeadword), findsOneWidget);
   });
+
+  testWidgets('확실한 단어 숨기기 옵션 활성화 시 확실함으로 평가한 단어가 제외된다', (
+    WidgetTester tester,
+  ) async {
+    final testDatabase = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        assetBundleLoaderServiceProvider.overrideWithValue(
+          AssetBundleLoaderService(
+            assetBundle: FakeAssetBundle.sampleCoreBundle(),
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(contentSyncRepositoryProvider).seedFromAssetsIfNeeded();
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const VocabTrackScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 확실한 단어 숨기기 칩 활성화 + 4지선다 퀴즈 전환
+    await tester.tap(find.text('확실한 단어 숨기기'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('4지선다 퀴즈'));
+    await tester.pumpAndSettle();
+
+    final isActFirst = find.text('act').evaluate().isNotEmpty;
+    final firstMeaning = isActFirst ? '행동하다' : '구성하다';
+    final secondHeadword = isActFirst ? 'compose' : 'act';
+    final secondMeaning = isActFirst ? '구성하다' : '행동하다';
+
+    // 첫 단어를 정답 + '확실함'으로 평가 -> 제외 카운트 (1) 반영
+    await tester.tap(find.text(firstMeaning));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('확실함'));
+    await tester.pumpAndSettle();
+    expect(find.text('확실한 단어 숨기기 (1)'), findsOneWidget);
+
+    // 두 번째 단어를 정답 + '보통'으로 평가 -> 세션 완료 후 자유 복습 시 두 번째 단어만 재출제됨
+    await tester.tap(find.text(secondMeaning));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('보통'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('자유 복습 계속하기'));
+    await tester.pumpAndSettle();
+    expect(find.text(secondHeadword), findsOneWidget);
+  });
 }

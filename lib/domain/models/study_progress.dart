@@ -61,6 +61,7 @@ abstract class StudyProgress with _$StudyProgress {
     DateTime? lastReviewedAt,
     required DateTime updatedAt,
     @Default(true) bool isDirty,
+    @Default(false) bool isExcluded,
   }) = _StudyProgress;
 
   /// 아직 학습 이력이 없는 단어의 초기 [StudyProgress]를 생성합니다.

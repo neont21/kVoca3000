@@ -22,6 +22,7 @@ _StudyProgress _$StudyProgressFromJson(Map<String, dynamic> json) =>
           : DateTime.parse(json['lastReviewedAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),
       isDirty: json['isDirty'] as bool? ?? true,
+      isExcluded: json['isExcluded'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$StudyProgressToJson(_StudyProgress instance) =>
@@ -38,6 +39,7 @@ Map<String, dynamic> _$StudyProgressToJson(_StudyProgress instance) =>
       'lastReviewedAt': instance.lastReviewedAt?.toIso8601String(),
       'updatedAt': instance.updatedAt.toIso8601String(),
       'isDirty': instance.isDirty,
+      'isExcluded': instance.isExcluded,
     };
 
 const _$FsrsStateEnumMap = {

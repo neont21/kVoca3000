@@ -1882,6 +1882,21 @@ class $StudyProgressRecordsTable extends StudyProgressRecords
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _isExcludedMeta = const VerificationMeta(
+    'isExcluded',
+  );
+  @override
+  late final GeneratedColumn<bool> isExcluded = GeneratedColumn<bool>(
+    'is_excluded',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_excluded" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     wordId,
@@ -1896,6 +1911,7 @@ class $StudyProgressRecordsTable extends StudyProgressRecords
     lastReviewedAt,
     updatedAt,
     isDirty,
+    isExcluded,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2013,6 +2029,12 @@ class $StudyProgressRecordsTable extends StudyProgressRecords
         isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
       );
     }
+    if (data.containsKey('is_excluded')) {
+      context.handle(
+        _isExcludedMeta,
+        isExcluded.isAcceptableOrUnknown(data['is_excluded']!, _isExcludedMeta),
+      );
+    }
     return context;
   }
 
@@ -2070,6 +2092,10 @@ class $StudyProgressRecordsTable extends StudyProgressRecords
         DriftSqlType.bool,
         data['${effectivePrefix}is_dirty'],
       )!,
+      isExcluded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_excluded'],
+      )!,
     );
   }
 
@@ -2116,6 +2142,9 @@ class StudyProgressRecord extends DataClass
 
   /// 클라우드 미동기화 변경 여부 (`true`이면 다음 동기화 배치 대상).
   final bool isDirty;
+
+  /// 사용자가 확실히 아는 단어로 표시해 반복 출제에서 제외할지 여부.
+  final bool isExcluded;
   const StudyProgressRecord({
     required this.wordId,
     required this.stability,
@@ -2129,6 +2158,7 @@ class StudyProgressRecord extends DataClass
     this.lastReviewedAt,
     required this.updatedAt,
     required this.isDirty,
+    required this.isExcluded,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2147,6 +2177,7 @@ class StudyProgressRecord extends DataClass
     }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['is_dirty'] = Variable<bool>(isDirty);
+    map['is_excluded'] = Variable<bool>(isExcluded);
     return map;
   }
 
@@ -2166,6 +2197,7 @@ class StudyProgressRecord extends DataClass
           : Value(lastReviewedAt),
       updatedAt: Value(updatedAt),
       isDirty: Value(isDirty),
+      isExcluded: Value(isExcluded),
     );
   }
 
@@ -2187,6 +2219,7 @@ class StudyProgressRecord extends DataClass
       lastReviewedAt: serializer.fromJson<DateTime?>(json['lastReviewedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       isDirty: serializer.fromJson<bool>(json['isDirty']),
+      isExcluded: serializer.fromJson<bool>(json['isExcluded']),
     );
   }
   @override
@@ -2205,6 +2238,7 @@ class StudyProgressRecord extends DataClass
       'lastReviewedAt': serializer.toJson<DateTime?>(lastReviewedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'isDirty': serializer.toJson<bool>(isDirty),
+      'isExcluded': serializer.toJson<bool>(isExcluded),
     };
   }
 
@@ -2221,6 +2255,7 @@ class StudyProgressRecord extends DataClass
     Value<DateTime?> lastReviewedAt = const Value.absent(),
     DateTime? updatedAt,
     bool? isDirty,
+    bool? isExcluded,
   }) => StudyProgressRecord(
     wordId: wordId ?? this.wordId,
     stability: stability ?? this.stability,
@@ -2236,6 +2271,7 @@ class StudyProgressRecord extends DataClass
         : this.lastReviewedAt,
     updatedAt: updatedAt ?? this.updatedAt,
     isDirty: isDirty ?? this.isDirty,
+    isExcluded: isExcluded ?? this.isExcluded,
   );
   StudyProgressRecord copyWithCompanion(StudyProgressRecordsCompanion data) {
     return StudyProgressRecord(
@@ -2261,6 +2297,9 @@ class StudyProgressRecord extends DataClass
           : this.lastReviewedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+      isExcluded: data.isExcluded.present
+          ? data.isExcluded.value
+          : this.isExcluded,
     );
   }
 
@@ -2278,7 +2317,8 @@ class StudyProgressRecord extends DataClass
           ..write('dueAt: $dueAt, ')
           ..write('lastReviewedAt: $lastReviewedAt, ')
           ..write('updatedAt: $updatedAt, ')
-          ..write('isDirty: $isDirty')
+          ..write('isDirty: $isDirty, ')
+          ..write('isExcluded: $isExcluded')
           ..write(')'))
         .toString();
   }
@@ -2297,6 +2337,7 @@ class StudyProgressRecord extends DataClass
     lastReviewedAt,
     updatedAt,
     isDirty,
+    isExcluded,
   );
   @override
   bool operator ==(Object other) =>
@@ -2313,7 +2354,8 @@ class StudyProgressRecord extends DataClass
           other.dueAt == this.dueAt &&
           other.lastReviewedAt == this.lastReviewedAt &&
           other.updatedAt == this.updatedAt &&
-          other.isDirty == this.isDirty);
+          other.isDirty == this.isDirty &&
+          other.isExcluded == this.isExcluded);
 }
 
 class StudyProgressRecordsCompanion
@@ -2330,6 +2372,7 @@ class StudyProgressRecordsCompanion
   final Value<DateTime?> lastReviewedAt;
   final Value<DateTime> updatedAt;
   final Value<bool> isDirty;
+  final Value<bool> isExcluded;
   final Value<int> rowid;
   const StudyProgressRecordsCompanion({
     this.wordId = const Value.absent(),
@@ -2344,6 +2387,7 @@ class StudyProgressRecordsCompanion
     this.lastReviewedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.isDirty = const Value.absent(),
+    this.isExcluded = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   StudyProgressRecordsCompanion.insert({
@@ -2359,6 +2403,7 @@ class StudyProgressRecordsCompanion
     this.lastReviewedAt = const Value.absent(),
     required DateTime updatedAt,
     this.isDirty = const Value.absent(),
+    this.isExcluded = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : wordId = Value(wordId),
        stability = Value(stability),
@@ -2383,6 +2428,7 @@ class StudyProgressRecordsCompanion
     Expression<DateTime>? lastReviewedAt,
     Expression<DateTime>? updatedAt,
     Expression<bool>? isDirty,
+    Expression<bool>? isExcluded,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2398,6 +2444,7 @@ class StudyProgressRecordsCompanion
       if (lastReviewedAt != null) 'last_reviewed_at': lastReviewedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (isDirty != null) 'is_dirty': isDirty,
+      if (isExcluded != null) 'is_excluded': isExcluded,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2415,6 +2462,7 @@ class StudyProgressRecordsCompanion
     Value<DateTime?>? lastReviewedAt,
     Value<DateTime>? updatedAt,
     Value<bool>? isDirty,
+    Value<bool>? isExcluded,
     Value<int>? rowid,
   }) {
     return StudyProgressRecordsCompanion(
@@ -2430,6 +2478,7 @@ class StudyProgressRecordsCompanion
       lastReviewedAt: lastReviewedAt ?? this.lastReviewedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       isDirty: isDirty ?? this.isDirty,
+      isExcluded: isExcluded ?? this.isExcluded,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2473,6 +2522,9 @@ class StudyProgressRecordsCompanion
     if (isDirty.present) {
       map['is_dirty'] = Variable<bool>(isDirty.value);
     }
+    if (isExcluded.present) {
+      map['is_excluded'] = Variable<bool>(isExcluded.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2494,6 +2546,7 @@ class StudyProgressRecordsCompanion
           ..write('lastReviewedAt: $lastReviewedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('isDirty: $isDirty, ')
+          ..write('isExcluded: $isExcluded, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4595,6 +4648,7 @@ typedef $$StudyProgressRecordsTableCreateCompanionBuilder =
       Value<DateTime?> lastReviewedAt,
       required DateTime updatedAt,
       Value<bool> isDirty,
+      Value<bool> isExcluded,
       Value<int> rowid,
     });
 typedef $$StudyProgressRecordsTableUpdateCompanionBuilder =
@@ -4611,6 +4665,7 @@ typedef $$StudyProgressRecordsTableUpdateCompanionBuilder =
       Value<DateTime?> lastReviewedAt,
       Value<DateTime> updatedAt,
       Value<bool> isDirty,
+      Value<bool> isExcluded,
       Value<int> rowid,
     });
 
@@ -4709,6 +4764,11 @@ class $$StudyProgressRecordsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<bool> get isExcluded => $composableBuilder(
+    column: $table.isExcluded,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$WordsTableFilterComposer get wordId {
     final $$WordsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -4797,6 +4857,11 @@ class $$StudyProgressRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isExcluded => $composableBuilder(
+    column: $table.isExcluded,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$WordsTableOrderingComposer get wordId {
     final $$WordsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -4873,6 +4938,11 @@ class $$StudyProgressRecordsTableAnnotationComposer
   GeneratedColumn<bool> get isDirty =>
       $composableBuilder(column: $table.isDirty, builder: (column) => column);
 
+  GeneratedColumn<bool> get isExcluded => $composableBuilder(
+    column: $table.isExcluded,
+    builder: (column) => column,
+  );
+
   $$WordsTableAnnotationComposer get wordId {
     final $$WordsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -4945,6 +5015,7 @@ class $$StudyProgressRecordsTableTableManager
                 Value<DateTime?> lastReviewedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<bool> isDirty = const Value.absent(),
+                Value<bool> isExcluded = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => StudyProgressRecordsCompanion(
                 wordId: wordId,
@@ -4959,6 +5030,7 @@ class $$StudyProgressRecordsTableTableManager
                 lastReviewedAt: lastReviewedAt,
                 updatedAt: updatedAt,
                 isDirty: isDirty,
+                isExcluded: isExcluded,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4975,6 +5047,7 @@ class $$StudyProgressRecordsTableTableManager
                 Value<DateTime?> lastReviewedAt = const Value.absent(),
                 required DateTime updatedAt,
                 Value<bool> isDirty = const Value.absent(),
+                Value<bool> isExcluded = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => StudyProgressRecordsCompanion.insert(
                 wordId: wordId,
@@ -4989,6 +5062,7 @@ class $$StudyProgressRecordsTableTableManager
                 lastReviewedAt: lastReviewedAt,
                 updatedAt: updatedAt,
                 isDirty: isDirty,
+                isExcluded: isExcluded,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

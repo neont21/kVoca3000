@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$StudyProgress {
 
- String get wordId; double get stability; double get difficulty; int get elapsedDays; int get scheduledDays; int get repetitions; int get lapses; FsrsState get state; DateTime get dueAt; DateTime? get lastReviewedAt; DateTime get updatedAt; bool get isDirty;
+ String get wordId; double get stability; double get difficulty; int get elapsedDays; int get scheduledDays; int get repetitions; int get lapses; FsrsState get state; DateTime get dueAt; DateTime? get lastReviewedAt; DateTime get updatedAt; bool get isDirty; bool get isExcluded;
 /// Create a copy of StudyProgress
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $StudyProgressCopyWith<StudyProgress> get copyWith => _$StudyProgressCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as StudyProgress;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StudyProgress&&(identical(other.wordId, _this.wordId) || other.wordId == _this.wordId)&&(identical(other.stability, _this.stability) || other.stability == _this.stability)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.elapsedDays, _this.elapsedDays) || other.elapsedDays == _this.elapsedDays)&&(identical(other.scheduledDays, _this.scheduledDays) || other.scheduledDays == _this.scheduledDays)&&(identical(other.repetitions, _this.repetitions) || other.repetitions == _this.repetitions)&&(identical(other.lapses, _this.lapses) || other.lapses == _this.lapses)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.dueAt, _this.dueAt) || other.dueAt == _this.dueAt)&&(identical(other.lastReviewedAt, _this.lastReviewedAt) || other.lastReviewedAt == _this.lastReviewedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.isDirty, _this.isDirty) || other.isDirty == _this.isDirty));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StudyProgress&&(identical(other.wordId, _this.wordId) || other.wordId == _this.wordId)&&(identical(other.stability, _this.stability) || other.stability == _this.stability)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.elapsedDays, _this.elapsedDays) || other.elapsedDays == _this.elapsedDays)&&(identical(other.scheduledDays, _this.scheduledDays) || other.scheduledDays == _this.scheduledDays)&&(identical(other.repetitions, _this.repetitions) || other.repetitions == _this.repetitions)&&(identical(other.lapses, _this.lapses) || other.lapses == _this.lapses)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.dueAt, _this.dueAt) || other.dueAt == _this.dueAt)&&(identical(other.lastReviewedAt, _this.lastReviewedAt) || other.lastReviewedAt == _this.lastReviewedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.isDirty, _this.isDirty) || other.isDirty == _this.isDirty)&&(identical(other.isExcluded, _this.isExcluded) || other.isExcluded == _this.isExcluded));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as StudyProgress;
-  return Object.hash(runtimeType,_this.wordId,_this.stability,_this.difficulty,_this.elapsedDays,_this.scheduledDays,_this.repetitions,_this.lapses,_this.state,_this.dueAt,_this.lastReviewedAt,_this.updatedAt,_this.isDirty);
+  return Object.hash(runtimeType,_this.wordId,_this.stability,_this.difficulty,_this.elapsedDays,_this.scheduledDays,_this.repetitions,_this.lapses,_this.state,_this.dueAt,_this.lastReviewedAt,_this.updatedAt,_this.isDirty,_this.isExcluded);
 }
 
 @override
 String toString() {
   final _this = this as StudyProgress;
-  return 'StudyProgress(wordId: ${_this.wordId}, stability: ${_this.stability}, difficulty: ${_this.difficulty}, elapsedDays: ${_this.elapsedDays}, scheduledDays: ${_this.scheduledDays}, repetitions: ${_this.repetitions}, lapses: ${_this.lapses}, state: ${_this.state}, dueAt: ${_this.dueAt}, lastReviewedAt: ${_this.lastReviewedAt}, updatedAt: ${_this.updatedAt}, isDirty: ${_this.isDirty})';
+  return 'StudyProgress(wordId: ${_this.wordId}, stability: ${_this.stability}, difficulty: ${_this.difficulty}, elapsedDays: ${_this.elapsedDays}, scheduledDays: ${_this.scheduledDays}, repetitions: ${_this.repetitions}, lapses: ${_this.lapses}, state: ${_this.state}, dueAt: ${_this.dueAt}, lastReviewedAt: ${_this.lastReviewedAt}, updatedAt: ${_this.updatedAt}, isDirty: ${_this.isDirty}, isExcluded: ${_this.isExcluded})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $StudyProgressCopyWith<$Res>  {
   factory $StudyProgressCopyWith(StudyProgress value, $Res Function(StudyProgress) _then) = _$StudyProgressCopyWithImpl;
 @useResult
 $Res call({
- String wordId, double stability, double difficulty, int elapsedDays, int scheduledDays, int repetitions, int lapses, FsrsState state, DateTime dueAt, DateTime? lastReviewedAt, DateTime updatedAt, bool isDirty
+ String wordId, double stability, double difficulty, int elapsedDays, int scheduledDays, int repetitions, int lapses, FsrsState state, DateTime dueAt, DateTime? lastReviewedAt, DateTime updatedAt, bool isDirty, bool isExcluded
 });
 
 
@@ -71,7 +71,7 @@ class _$StudyProgressCopyWithImpl<$Res>
 
 /// Create a copy of StudyProgress
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? wordId = null,Object? stability = null,Object? difficulty = null,Object? elapsedDays = null,Object? scheduledDays = null,Object? repetitions = null,Object? lapses = null,Object? state = null,Object? dueAt = null,Object? lastReviewedAt = freezed,Object? updatedAt = null,Object? isDirty = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? wordId = null,Object? stability = null,Object? difficulty = null,Object? elapsedDays = null,Object? scheduledDays = null,Object? repetitions = null,Object? lapses = null,Object? state = null,Object? dueAt = null,Object? lastReviewedAt = freezed,Object? updatedAt = null,Object? isDirty = null,Object? isExcluded = null,}) {
   return _then(StudyProgress(
 wordId: null == wordId ? _self.wordId : wordId // ignore: cast_nullable_to_non_nullable
 as String,stability: null == stability ? _self.stability : stability // ignore: cast_nullable_to_non_nullable
@@ -85,6 +85,7 @@ as FsrsState,dueAt: null == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable
 as DateTime,lastReviewedAt: freezed == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,isDirty: null == isDirty ? _self.isDirty : isDirty // ignore: cast_nullable_to_non_nullable
+as bool,isExcluded: null == isExcluded ? _self.isExcluded : isExcluded // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -170,10 +171,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String wordId,  double stability,  double difficulty,  int elapsedDays,  int scheduledDays,  int repetitions,  int lapses,  FsrsState state,  DateTime dueAt,  DateTime? lastReviewedAt,  DateTime updatedAt,  bool isDirty)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String wordId,  double stability,  double difficulty,  int elapsedDays,  int scheduledDays,  int repetitions,  int lapses,  FsrsState state,  DateTime dueAt,  DateTime? lastReviewedAt,  DateTime updatedAt,  bool isDirty,  bool isExcluded)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StudyProgress() when $default != null:
-return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,_that.scheduledDays,_that.repetitions,_that.lapses,_that.state,_that.dueAt,_that.lastReviewedAt,_that.updatedAt,_that.isDirty);case _:
+return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,_that.scheduledDays,_that.repetitions,_that.lapses,_that.state,_that.dueAt,_that.lastReviewedAt,_that.updatedAt,_that.isDirty,_that.isExcluded);case _:
   return orElse();
 
 }
@@ -191,10 +192,10 @@ return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String wordId,  double stability,  double difficulty,  int elapsedDays,  int scheduledDays,  int repetitions,  int lapses,  FsrsState state,  DateTime dueAt,  DateTime? lastReviewedAt,  DateTime updatedAt,  bool isDirty)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String wordId,  double stability,  double difficulty,  int elapsedDays,  int scheduledDays,  int repetitions,  int lapses,  FsrsState state,  DateTime dueAt,  DateTime? lastReviewedAt,  DateTime updatedAt,  bool isDirty,  bool isExcluded)  $default,) {final _that = this;
 switch (_that) {
 case _StudyProgress():
-return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,_that.scheduledDays,_that.repetitions,_that.lapses,_that.state,_that.dueAt,_that.lastReviewedAt,_that.updatedAt,_that.isDirty);case _:
+return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,_that.scheduledDays,_that.repetitions,_that.lapses,_that.state,_that.dueAt,_that.lastReviewedAt,_that.updatedAt,_that.isDirty,_that.isExcluded);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +212,10 @@ return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String wordId,  double stability,  double difficulty,  int elapsedDays,  int scheduledDays,  int repetitions,  int lapses,  FsrsState state,  DateTime dueAt,  DateTime? lastReviewedAt,  DateTime updatedAt,  bool isDirty)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String wordId,  double stability,  double difficulty,  int elapsedDays,  int scheduledDays,  int repetitions,  int lapses,  FsrsState state,  DateTime dueAt,  DateTime? lastReviewedAt,  DateTime updatedAt,  bool isDirty,  bool isExcluded)?  $default,) {final _that = this;
 switch (_that) {
 case _StudyProgress() when $default != null:
-return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,_that.scheduledDays,_that.repetitions,_that.lapses,_that.state,_that.dueAt,_that.lastReviewedAt,_that.updatedAt,_that.isDirty);case _:
+return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,_that.scheduledDays,_that.repetitions,_that.lapses,_that.state,_that.dueAt,_that.lastReviewedAt,_that.updatedAt,_that.isDirty,_that.isExcluded);case _:
   return null;
 
 }
@@ -226,7 +227,7 @@ return $default(_that.wordId,_that.stability,_that.difficulty,_that.elapsedDays,
 @JsonSerializable()
 
 class _StudyProgress implements StudyProgress {
-  const _StudyProgress({required this.wordId, required this.stability, required this.difficulty, required this.elapsedDays, required this.scheduledDays, required this.repetitions, required this.lapses, required this.state, required this.dueAt, this.lastReviewedAt, required this.updatedAt, this.isDirty = true});
+  const _StudyProgress({required this.wordId, required this.stability, required this.difficulty, required this.elapsedDays, required this.scheduledDays, required this.repetitions, required this.lapses, required this.state, required this.dueAt, this.lastReviewedAt, required this.updatedAt, this.isDirty = true, this.isExcluded = false});
   factory _StudyProgress.fromJson(Map<String, dynamic> json) => _$StudyProgressFromJson(json);
 
 @override final  String wordId;
@@ -241,6 +242,7 @@ class _StudyProgress implements StudyProgress {
 @override final  DateTime? lastReviewedAt;
 @override final  DateTime updatedAt;
 @override@JsonKey() final  bool isDirty;
+@override@JsonKey() final  bool isExcluded;
 
 /// Create a copy of StudyProgress
 /// with the given fields replaced by the non-null parameter values.
@@ -255,18 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StudyProgress&&(identical(other.wordId, wordId) || other.wordId == wordId)&&(identical(other.stability, stability) || other.stability == stability)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.elapsedDays, elapsedDays) || other.elapsedDays == elapsedDays)&&(identical(other.scheduledDays, scheduledDays) || other.scheduledDays == scheduledDays)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.lapses, lapses) || other.lapses == lapses)&&(identical(other.state, state) || other.state == state)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.isDirty, isDirty) || other.isDirty == isDirty));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StudyProgress&&(identical(other.wordId, wordId) || other.wordId == wordId)&&(identical(other.stability, stability) || other.stability == stability)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.elapsedDays, elapsedDays) || other.elapsedDays == elapsedDays)&&(identical(other.scheduledDays, scheduledDays) || other.scheduledDays == scheduledDays)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.lapses, lapses) || other.lapses == lapses)&&(identical(other.state, state) || other.state == state)&&(identical(other.dueAt, dueAt) || other.dueAt == dueAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.isDirty, isDirty) || other.isDirty == isDirty)&&(identical(other.isExcluded, isExcluded) || other.isExcluded == isExcluded));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,wordId,stability,difficulty,elapsedDays,scheduledDays,repetitions,lapses,state,dueAt,lastReviewedAt,updatedAt,isDirty);
+    return Object.hash(runtimeType,wordId,stability,difficulty,elapsedDays,scheduledDays,repetitions,lapses,state,dueAt,lastReviewedAt,updatedAt,isDirty,isExcluded);
 }
 
 @override
 String toString() {
-    return 'StudyProgress(wordId: $wordId, stability: $stability, difficulty: $difficulty, elapsedDays: $elapsedDays, scheduledDays: $scheduledDays, repetitions: $repetitions, lapses: $lapses, state: $state, dueAt: $dueAt, lastReviewedAt: $lastReviewedAt, updatedAt: $updatedAt, isDirty: $isDirty)';
+    return 'StudyProgress(wordId: $wordId, stability: $stability, difficulty: $difficulty, elapsedDays: $elapsedDays, scheduledDays: $scheduledDays, repetitions: $repetitions, lapses: $lapses, state: $state, dueAt: $dueAt, lastReviewedAt: $lastReviewedAt, updatedAt: $updatedAt, isDirty: $isDirty, isExcluded: $isExcluded)';
 }
 
 
@@ -277,7 +279,7 @@ abstract mixin class _$StudyProgressCopyWith<$Res> implements $StudyProgressCopy
   factory _$StudyProgressCopyWith(_StudyProgress value, $Res Function(_StudyProgress) _then) = __$StudyProgressCopyWithImpl;
 @override @useResult
 $Res call({
- String wordId, double stability, double difficulty, int elapsedDays, int scheduledDays, int repetitions, int lapses, FsrsState state, DateTime dueAt, DateTime? lastReviewedAt, DateTime updatedAt, bool isDirty
+ String wordId, double stability, double difficulty, int elapsedDays, int scheduledDays, int repetitions, int lapses, FsrsState state, DateTime dueAt, DateTime? lastReviewedAt, DateTime updatedAt, bool isDirty, bool isExcluded
 });
 
 
@@ -294,7 +296,7 @@ class __$StudyProgressCopyWithImpl<$Res>
 
 /// Create a copy of StudyProgress
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? wordId = null,Object? stability = null,Object? difficulty = null,Object? elapsedDays = null,Object? scheduledDays = null,Object? repetitions = null,Object? lapses = null,Object? state = null,Object? dueAt = null,Object? lastReviewedAt = freezed,Object? updatedAt = null,Object? isDirty = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? wordId = null,Object? stability = null,Object? difficulty = null,Object? elapsedDays = null,Object? scheduledDays = null,Object? repetitions = null,Object? lapses = null,Object? state = null,Object? dueAt = null,Object? lastReviewedAt = freezed,Object? updatedAt = null,Object? isDirty = null,Object? isExcluded = null,}) {
   return _then(_StudyProgress(
 wordId: null == wordId ? _self.wordId : wordId // ignore: cast_nullable_to_non_nullable
 as String,stability: null == stability ? _self.stability : stability // ignore: cast_nullable_to_non_nullable
@@ -308,6 +310,7 @@ as FsrsState,dueAt: null == dueAt ? _self.dueAt : dueAt // ignore: cast_nullable
 as DateTime,lastReviewedAt: freezed == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,isDirty: null == isDirty ? _self.isDirty : isDirty // ignore: cast_nullable_to_non_nullable
+as bool,isExcluded: null == isExcluded ? _self.isExcluded : isExcluded // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

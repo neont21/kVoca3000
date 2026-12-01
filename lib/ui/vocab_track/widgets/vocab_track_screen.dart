@@ -58,6 +58,9 @@ final class _VocabTrackBody extends ConsumerWidget {
             onlyWrongWords: session.onlyWrongWords,
             wrongWordCount: session.wrongWordCount,
             onToggleWrongOnly: notifier.toggleWrongOnlyFilter,
+            hideMasteredWords: session.hideMasteredWords,
+            excludedWordCount: session.excludedWordCount,
+            onToggleHideMastered: notifier.toggleHideMasteredWords,
           ),
           const SizedBox(height: AppDimensions.spacingMedium),
           SegmentedButton<VocabStudyMode>(

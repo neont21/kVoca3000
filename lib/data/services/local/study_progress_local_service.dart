@@ -71,6 +71,7 @@ final class StudyProgressLocalService {
           lastReviewedAt: Value(progress.lastReviewedAt?.toUtc()),
           updatedAt: Value(progress.updatedAt.toUtc()),
           isDirty: Value(progress.isDirty),
+          isExcluded: Value(progress.isExcluded),
         ),
       );
     });
@@ -122,6 +123,7 @@ final class StudyProgressLocalService {
       lastReviewedAt: row.lastReviewedAt,
       updatedAt: row.updatedAt,
       isDirty: row.isDirty,
+      isExcluded: row.isExcluded,
     );
   }
 }
