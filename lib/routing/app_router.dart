@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/routing/routes.dart';
-import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
 import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_track_screen.dart';
+import 'package:k_voca_3000/ui/grammar_track/widgets/grammar_track_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 하단 3탭(홈 / 단어 학습 / 구문·문법) 상태를 보존하는 [GoRouter] 인스턴스를 제공합니다.
@@ -36,11 +36,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
             routes: <RouteBase>[
               GoRoute(
                 path: AppRoutes.grammarTrack,
-                builder: (context, state) => const _TabPlaceholderScreen(
-                  title: '구문·문법',
-                  subtitle: 'Track 2 단어 연계 구문·문법 학습이 이곳에 표시됩니다.',
-                  icon: Icons.menu_book_rounded,
-                ),
+                builder: (context, state) => const GrammarTrackScreen(),
               ),
             ],
           ),
@@ -88,27 +84,6 @@ final class _AppShellScaffold extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// 각 탭의 본 화면 연결 전 라우팅 검증을 위한 임시 플레이스홀더 화면입니다.
-final class _TabPlaceholderScreen extends StatelessWidget {
-  const _TabPlaceholderScreen({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-  });
-
-  final String title;
-  final String subtitle;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: EmptyStateView(icon: icon, title: title, subtitle: subtitle),
     );
   }
 }
