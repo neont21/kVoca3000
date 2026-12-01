@@ -16,12 +16,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
-from k_voca_pipeline.extract_vocab import extract_vocabulary_from_pdf, save_extracted_vocabulary
+from k_voca_pipeline.ko_wiktionary import POS_PRIORITY_MAP, infer_korean_sense_pos
 from k_voca_pipeline.schemas import WordEntry, WordSense
 
 MAX_SENSES_PER_WORD: Final[int] = 3
 
-# [별표 3] 원문의 붙여쓰기 예외 표기를 사전 표준 표제어로 매핑
+# 원문의 붙여쓰기 예외 표기를 사전 표준 표제어로 매핑
 HEADWORD_LOOKUP_ALIASES: Final[dict[str, str]] = {
     "livingroom": "living room",
 }
@@ -47,10 +47,12 @@ _PAREN_ANNOTATION_PATTERN: Final[re.Pattern[str]] = re.compile(r"\s*\([^)]*\)")
 
 @dataclass(frozen=True)
 class DictionaryRecord:
-    """오픈소스 사전에서 추출한 단일 표제어의 발음기호 및 품사별 한국어 뜻 후보."""
+    """오픈소스 사전에서 추출한 단일 표제어의 발음기호, 품사별 의미 수 및 한국어 뜻 후보."""
 
     phonetic_ipa: str | None
     senses: tuple[WordSense, ...]
+    primary_pos: str | None = None
+    pos_sense_counts: tuple[tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -135,8 +137,12 @@ def parse_kaikki_jsonl_for_targets(
 
     us_ipa_by_key: dict[str, str] = {}
     fallback_ipa_by_key: dict[str, str] = {}
-    senses_by_key: dict[str, list[WordSense]] = defaultdict(list)
+    pos_sense_counts_by_key: dict[str, dict[str, int]] = defaultdict(
+        lambda: defaultdict(int)
+    )
+    sense_candidates_by_key: dict[str, list[tuple[int, int, WordSense]]] = defaultdict(list)
     seen_sense_pairs: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    insertion_order = 0
 
     with kaikki_jsonl_path.open("r", encoding="utf-8") as file_handle:
         for raw_line in file_handle:
@@ -153,25 +159,52 @@ def parse_kaikki_jsonl_for_targets(
             if lookup_key not in target_lookup_keys:
                 continue
 
+            raw_pos = str(record.get("pos", "")).lower().strip()
+            normalized_pos = POS_NORMALIZATION_MAP.get(raw_pos)
+            if normalized_pos is not None:
+                raw_senses = record.get("senses")
+                sense_weight = (
+                    len(raw_senses)
+                    if isinstance(raw_senses, list) and raw_senses
+                    else 1
+                )
+                pos_sense_counts_by_key[lookup_key][normalized_pos] += sense_weight
+
             _extract_ipa_from_kaikki_record(
                 record=record,
                 lookup_key=lookup_key,
                 us_ipa_by_key=us_ipa_by_key,
                 fallback_ipa_by_key=fallback_ipa_by_key,
             )
-            _extract_korean_senses_from_kaikki_record(
+            insertion_order = _extract_korean_senses_from_kaikki_record(
                 record=record,
                 lookup_key=lookup_key,
-                senses_by_key=senses_by_key,
+                sense_candidates_by_key=sense_candidates_by_key,
                 seen_sense_pairs=seen_sense_pairs,
+                insertion_order=insertion_order,
             )
 
     result: dict[str, DictionaryRecord] = {}
     for lookup_key in target_lookup_keys:
         phonetic_ipa = us_ipa_by_key.get(lookup_key) or fallback_ipa_by_key.get(lookup_key)
-        senses = tuple(senses_by_key.get(lookup_key, [])[:MAX_SENSES_PER_WORD])
-        if phonetic_ipa is not None or senses:
-            result[lookup_key] = DictionaryRecord(phonetic_ipa=phonetic_ipa, senses=senses)
+        raw_candidates = sense_candidates_by_key.get(lookup_key, [])
+        sorted_candidates = sorted(raw_candidates, key=lambda item: (item[0], item[1]))
+        senses = tuple(sense for _, _, sense in sorted_candidates[:MAX_SENSES_PER_WORD])
+        counts_map = pos_sense_counts_by_key.get(lookup_key, {})
+        sorted_pos_counts = tuple(
+            sorted(
+                counts_map.items(),
+                key=lambda item: (-item[1], POS_PRIORITY_MAP.get(item[0], 99)),
+            )
+        )
+        primary_pos = sorted_pos_counts[0][0] if sorted_pos_counts else None
+        if phonetic_ipa is not None or senses or primary_pos is not None:
+            result[lookup_key] = DictionaryRecord(
+                phonetic_ipa=phonetic_ipa,
+                senses=senses,
+                primary_pos=primary_pos,
+                pos_sense_counts=sorted_pos_counts,
+            )
 
     return result
 
@@ -211,54 +244,95 @@ def _extract_korean_senses_from_kaikki_record(
     *,
     record: dict[str, object],
     lookup_key: str,
-    senses_by_key: dict[str, list[WordSense]],
+    sense_candidates_by_key: dict[str, list[tuple[int, int, WordSense]]],
     seen_sense_pairs: dict[str, set[tuple[str, str]]],
-) -> None:
-    """Kaikki 레코드의 `translations`에서 한국어(`ko`) 번역어를 최대 3개까지 추출합니다."""
-    if len(senses_by_key[lookup_key]) >= MAX_SENSES_PER_WORD:
-        return
+    insertion_order: int,
+) -> int:
+    """Kaikki 레코드에서 한국어(`ko`) 번역어 후보를 품사 우선순위와 함께 수집합니다.
 
+    Kaikki 후처리 JSONL은 의미 구분이 완료된 번역을 각 `senses` 항목 내부의
+    `translations`로 이동시키며, 미분류 번역만 최상위 `translations`에 남깁니다.
+    특정 품사가 먼저 등장해 핵심 품사를 밀어내는 현상을 방지하기 위해 레코드별
+    최대 3개 후보를 수집한 뒤 호출부에서 `POS_PRIORITY_MAP`으로 최종 정렬합니다.
+    """
     raw_pos = str(record.get("pos", "")).lower().strip()
     part_of_speech = POS_NORMALIZATION_MAP.get(raw_pos)
     if part_of_speech is None:
-        return
+        return insertion_order
 
-    translations = record.get("translations")
-    if not isinstance(translations, list):
-        return
+    pos_priority = POS_PRIORITY_MAP.get(part_of_speech, 99)
 
-    for translation in translations:
-        if len(senses_by_key[lookup_key]) >= MAX_SENSES_PER_WORD:
-            break
-        if not isinstance(translation, dict):
-            continue
-        if translation.get("lang_code") != "ko":
-            continue
+    translation_groups: list[list[object]] = []
+    raw_senses = record.get("senses")
+    if isinstance(raw_senses, list):
+        for sense in raw_senses:
+            if isinstance(sense, dict):
+                sense_translations = sense.get("translations")
+                if isinstance(sense_translations, list):
+                    translation_groups.append(sense_translations)
 
-        raw_korean = translation.get("word")
-        if not isinstance(raw_korean, str):
-            continue
+    top_level_translations = record.get("translations")
+    if isinstance(top_level_translations, list):
+        translation_groups.append(top_level_translations)
 
-        cleaned_korean = clean_korean_translation(raw_korean)
-        if cleaned_korean is None:
-            continue
+    added_for_record = 0
+    for translations in translation_groups:
+        for translation in translations:
+            if added_for_record >= MAX_SENSES_PER_WORD:
+                return insertion_order
+            if not isinstance(translation, dict):
+                continue
+            if (
+                translation.get("lang_code") != "ko"
+                and translation.get("code") != "ko"
+            ):
+                continue
 
-        sense_pair = (part_of_speech, cleaned_korean)
-        if sense_pair in seen_sense_pairs[lookup_key]:
-            continue
+            raw_tags = translation.get("tags")
+            if isinstance(raw_tags, list) and any(
+                str(tag).lower() == "north-korea" for tag in raw_tags
+            ):
+                continue
 
-        seen_sense_pairs[lookup_key].add(sense_pair)
-        senses_by_key[lookup_key].append(
-            WordSense(part_of_speech=part_of_speech, korean_meaning=cleaned_korean)
-        )
+            raw_korean = translation.get("word")
+            if not isinstance(raw_korean, str):
+                continue
+
+            cleaned_korean = clean_korean_translation(raw_korean)
+            if cleaned_korean is None:
+                continue
+
+            sense_pair = (part_of_speech, cleaned_korean)
+            if sense_pair in seen_sense_pairs[lookup_key]:
+                continue
+
+            seen_sense_pairs[lookup_key].add(sense_pair)
+            sense_candidates_by_key[lookup_key].append(
+                (
+                    pos_priority,
+                    insertion_order,
+                    WordSense(
+                        part_of_speech=part_of_speech,
+                        korean_meaning=cleaned_korean,
+                    ),
+                )
+            )
+            insertion_order += 1
+            added_for_record += 1
+
+    return insertion_order
 
 
 def collect_target_lookup_keys(words: tuple[WordEntry, ...]) -> frozenset[str]:
-    """3,000단어의 표제어, 이형 표기, 별칭을 모두 포함하는 조회 키 집합을 생성합니다."""
+    """3,000단어의 표제어, 이형, 별칭 및 하이픈 구성 단어를 포함한 조회 키 집합을 생성합니다."""
     lookup_keys: set[str] = set()
     for word in words:
         lowered_headword = word.headword.lower()
         lookup_keys.add(lowered_headword)
+        if "-" in lowered_headword:
+            for part in lowered_headword.split("-"):
+                if part:
+                    lookup_keys.add(part)
         alias = HEADWORD_LOOKUP_ALIASES.get(lowered_headword)
         if alias is not None:
             lookup_keys.add(alias)
@@ -271,10 +345,18 @@ def enrich_vocabulary_entries(
     words: tuple[WordEntry, ...],
     *,
     kaikki_records: dict[str, DictionaryRecord],
+    ko_wiktionary_senses: dict[str, tuple[WordSense, ...]] | None = None,
     ipa_fallback_map: dict[str, str] | None = None,
     korean_overrides: dict[str, tuple[WordSense, ...]] | None = None,
 ) -> tuple[tuple[WordEntry, ...], DictionaryEnrichmentReport]:
-    """3,000단어 튜플에 발음기호(IPA) 및 품사별 한국어 뜻을 매핑해 새 불변 튜플을 반환합니다."""
+    """3,000단어 튜플에 발음기호(IPA) 및 3계층 한국어 뜻을 매핑해 새 불변 튜플을 반환합니다.
+
+    한국어 뜻 우선순위:
+    1. 수동 검수 보완 사전(`korean_overrides`)
+    2. 한국어 위키낱말사전(`ko_wiktionary_senses`, 미분류 품사는 영문 사전 대표 품사로 보완)
+    3. 영문 위키낱말사전(`kaikki_records`, 품사 우선순위 정렬 적용)
+    """
+    ko_senses_map = ko_wiktionary_senses or {}
     fallback_ipa = ipa_fallback_map or {}
     overrides = korean_overrides or {}
 
@@ -286,15 +368,18 @@ def enrich_vocabulary_entries(
         candidate_keys = _build_lookup_candidates_for_word(word)
 
         matched_ipa: str | None = None
-        matched_senses: tuple[WordSense, ...] = ()
+        matched_pos_counts: tuple[tuple[str, int], ...] = ()
+        english_wiktionary_senses: tuple[WordSense, ...] = ()
 
         for key in candidate_keys:
             record = kaikki_records.get(key)
             if record is not None:
                 if matched_ipa is None and record.phonetic_ipa is not None:
                     matched_ipa = record.phonetic_ipa
-                if not matched_senses and record.senses:
-                    matched_senses = record.senses
+                if not matched_pos_counts and record.pos_sense_counts:
+                    matched_pos_counts = record.pos_sense_counts
+                if not english_wiktionary_senses and record.senses:
+                    english_wiktionary_senses = record.senses
 
         if matched_ipa is None:
             for key in candidate_keys:
@@ -302,11 +387,20 @@ def enrich_vocabulary_entries(
                     matched_ipa = fallback_ipa[key]
                     break
 
-        # 수동 검수 보완 사전이 존재하면 최우선 적용
-        for key in candidate_keys:
-            if key in overrides:
-                matched_senses = overrides[key][:MAX_SENSES_PER_WORD]
-                break
+        if matched_ipa is None:
+            matched_ipa = _compose_hyphenated_ipa(
+                word.headword.lower(),
+                kaikki_records=kaikki_records,
+                ipa_fallback_map=fallback_ipa,
+            )
+
+        matched_senses = _select_three_tier_senses(
+            candidate_keys=candidate_keys,
+            overrides=overrides,
+            ko_senses_map=ko_senses_map,
+            english_wiktionary_senses=english_wiktionary_senses,
+            pos_sense_counts=matched_pos_counts,
+        )
 
         if matched_ipa is None:
             missing_ipa.append(word.headword)
@@ -332,6 +426,70 @@ def enrich_vocabulary_entries(
     return tuple(enriched_words), report
 
 
+def _select_three_tier_senses(
+    *,
+    candidate_keys: tuple[str, ...],
+    overrides: dict[str, tuple[WordSense, ...]],
+    ko_senses_map: dict[str, tuple[WordSense, ...]],
+    english_wiktionary_senses: tuple[WordSense, ...],
+    pos_sense_counts: tuple[tuple[str, int], ...],
+) -> tuple[WordSense, ...]:
+    """보완 사전 -> 한국어 위키낱말사전 -> 영문 위키낱말사전 순으로 한국어 뜻을 선택합니다."""
+    for key in candidate_keys:
+        if key in overrides:
+            return overrides[key][:MAX_SENSES_PER_WORD]
+
+    for key in candidate_keys:
+        ko_senses = ko_senses_map.get(key)
+        if ko_senses:
+            return tuple(
+                WordSense(
+                    part_of_speech=(
+                        infer_korean_sense_pos(sense.korean_meaning, pos_sense_counts)
+                        if sense.part_of_speech == "unknown"
+                        else sense.part_of_speech
+                    ),
+                    korean_meaning=sense.korean_meaning,
+                )
+                for sense in ko_senses[:MAX_SENSES_PER_WORD]
+            )
+
+    return english_wiktionary_senses[:MAX_SENSES_PER_WORD]
+
+
+def _compose_hyphenated_ipa(
+    lowered_headword: str,
+    *,
+    kaikki_records: dict[str, DictionaryRecord],
+    ipa_fallback_map: dict[str, str],
+) -> str | None:
+    """하이픈 복합어(예: `twenty-third`)의 구성 단어 IPA를 결합해 폴백 발음기호를 생성합니다."""
+    if "-" not in lowered_headword:
+        return None
+
+    parts = [part for part in lowered_headword.split("-") if part]
+    if len(parts) < 2:
+        return None
+
+    component_ipas: list[str] = []
+    for part in parts:
+        record = kaikki_records.get(part)
+        part_ipa = (
+            record.phonetic_ipa
+            if record is not None and record.phonetic_ipa is not None
+            else ipa_fallback_map.get(part)
+        )
+        if part_ipa is None:
+            return None
+        first_token = part_ipa.strip().split()[0]
+        stripped_ipa = first_token.strip("/[]")
+        if not stripped_ipa:
+            return None
+        component_ipas.append(stripped_ipa)
+
+    return f"/{' '.join(component_ipas)}/"
+
+
 def _build_lookup_candidates_for_word(word: WordEntry) -> tuple[str, ...]:
     """표제어 -> 별칭(예: livingroom -> living room) -> 이형 표기 순으로 조회 후보를 생성합니다."""
     lowered_headword = word.headword.lower()
@@ -342,30 +500,3 @@ def _build_lookup_candidates_for_word(word: WordEntry) -> tuple[str, ...]:
     for variant in word.variants:
         candidates.append(variant.lower())
     return tuple(candidates)
-
-
-if __name__ == "__main__":
-    source_pdf = Path("raw_data/source.pdf")
-    kaikki_path = Path("raw_data/kaikki.org-dictionary-English.jsonl")
-    ipa_dict_path = Path("raw_data/en_US.txt")
-    overrides_path = Path("raw_data/korean_overrides.json")
-    output_path = Path("raw_data/enriched_words_3000.json")
-
-    base_words = extract_vocabulary_from_pdf(source_pdf)
-    target_keys = collect_target_lookup_keys(base_words)
-    kaikki_data = parse_kaikki_jsonl_for_targets(kaikki_path, target_keys)
-    ipa_fallback = load_ipa_dict_fallback(ipa_dict_path)
-    overrides_data = load_korean_overrides(overrides_path)
-
-    enriched, enrichment_report = enrich_vocabulary_entries(
-        base_words,
-        kaikki_records=kaikki_data,
-        ipa_fallback_map=ipa_fallback,
-        korean_overrides=overrides_data,
-    )
-    save_extracted_vocabulary(enriched, output_path)
-    print(
-        f"사전 매핑 완료: total={enrichment_report.total_words}, "
-        f"ipa={enrichment_report.words_with_ipa}, "
-        f"senses={enrichment_report.words_with_senses}"
-    )

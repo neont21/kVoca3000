@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-k-voca-pipeline = "k_voca_pipeline:main"
+k-voca-pipeline = "k_voca_pipeline.run_pipeline:main"
 
 [build-system]
 requires = ["uv_build>=0.11.5,<0.12.0"]
