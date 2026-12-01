@@ -182,6 +182,13 @@ CONTRACTION_EXPANSIONS: Final[dict[str, tuple[str, ...]]] = {
     "she'd": ("she", "would"),
     "we'd": ("we", "would"),
     "they'd": ("they", "would"),
+    # 기본 어휘 2개가 공백 없이 결합된 표준 복합 기능어
+    "cannot": ("can", "not"),
+    "anything": ("any", "thing"),
+    "everyone": ("every", "one"),
+    "nobody": ("no", "body"),
+    "something": ("some", "thing"),
+    "whoever": ("who", "ever"),
 }
 
 # [별표 3] 21~22쪽 예외 규칙 화이트리스트 (소문자 정규화 기준)
@@ -224,6 +231,10 @@ EXEMPT_PROPER_NOUN_LEXICON: Final[frozenset[str]] = frozenset(
         "korea", "seoul", "jeju", "jejudo", "asia", "europe", "africa", "america",
         "london", "paris", "spain", "canada", "egypt", "florida", "brazil", "california",
         "pacific", "bulgogi", "gimbap", "kimchi", "samullori", "pungsokdo",
+        # 교육부 공식 예문 문두 인명 고유명사
+        "andy", "ann", "betty", "bill", "billy", "chris", "cindy", "cooper", "dan",
+        "emma", "jane", "jasmin", "joe", "john", "joshua", "kate", "mary", "melissa",
+        "mike", "nolan", "rachel", "ray", "robin", "ron", "ryan", "stella", "susan", "tom",
     }
 )
 

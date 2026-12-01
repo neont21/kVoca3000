@@ -8,8 +8,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
+from k_voca_pipeline.auto_chunker import (
+    build_chunks_from_spacy_doc,
+    load_english_nlp_model,
+)
 from k_voca_pipeline.build_bundle import build_static_bundle
 from k_voca_pipeline.build_examples import (
     bind_examples_to_vocabulary,
@@ -28,6 +33,7 @@ from k_voca_pipeline.enrich_dictionary import (
     load_korean_overrides,
     parse_kaikki_jsonl_for_targets,
 )
+from k_voca_pipeline.extract_grammar import extract_official_grammar_examples
 from k_voca_pipeline.extract_vocab import extract_vocabulary_from_pdf
 from k_voca_pipeline.ko_wiktionary import (
     parse_ko_wiktionary_for_targets,
@@ -265,23 +271,84 @@ def build_featured_chunked_sentences(
     return tuple(sentences)
 
 
+def build_verified_official_grammar_sentences(
+    *,
+    pdf_path: Path,
+    translations_path: Path,
+    validator: VocabularyCoverageValidator,
+    starting_sequence: int = 9,
+) -> tuple[GrammarSentence, ...]:
+    """검수된 교육부 공식 문법 예문에 한국어 해석과 spaCy 청킹을 결합해 Track 2 풀을 생성합니다."""
+    if not translations_path.is_file():
+        return ()
+
+    raw_translations = json.loads(translations_path.read_text(encoding="utf-8"))
+    if not isinstance(raw_translations, dict):
+        raise ValueError(f"번역 JSON 최상위는 객체(dict)여야 합니다: {translations_path}")
+
+    official_examples = extract_official_grammar_examples(pdf_path)
+    selected_examples = [
+        example for example in official_examples if example.id in raw_translations
+    ]
+    if not selected_examples:
+        return ()
+
+    nlp = load_english_nlp_model()
+    texts = [example.english_text for example in selected_examples]
+    sentences: list[GrammarSentence] = []
+
+    sequence = starting_sequence
+    for example, doc in zip(
+        selected_examples, nlp.pipe(texts, batch_size=64), strict=True
+    ):
+        coverage = validator.evaluate_sentence(example.english_text)
+        if not coverage.is_fully_covered:
+            continue
+        chunks = build_chunks_from_spacy_doc(doc)
+        if not chunks:
+            continue
+        scramble_tokens = build_scramble_tokens_from_chunks(
+            example.english_text,
+            chunks,
+        )
+        sentences.append(
+            GrammarSentence(
+                id=f"s_{sequence:04d}",
+                english_text=example.english_text,
+                korean_translation=str(raw_translations[example.id]),
+                grammar_category=example.grammar_category,
+                curriculum_form_id=example.curriculum_form_id,
+                curriculum_form_name=example.curriculum_form_name,
+                recommended_school_level=example.recommended_school_level,
+                linked_word_ids=coverage.linked_word_ids,
+                chunks=chunks,
+                scramble_tokens=scramble_tokens,
+            )
+        )
+        sequence += 1
+
+    return tuple(sentences)
+
+
 def run_full_pipeline(
     *,
     raw_data_dir: Path,
     output_dir: Path,
-    bundle_version: int = 1,
+    bundle_version: int = 2,
 ) -> None:
-    """원천 데이터 추출 → 오픈소스 사전 매핑 → 어휘 통제 예문 결합 → 번들 빌드를 실행합니다."""
+    """원천 추출 → 3계층 사전 매핑 → Track 2 공식 구문 + Track 1 예문 분리 결합 → 번들 빌드."""
     pdf_path = raw_data_dir / "source.pdf"
     kaikki_path = raw_data_dir / "kaikki.org-dictionary-English.jsonl"
     ko_wiktionary_path = resolve_ko_wiktionary_path(raw_data_dir)
     ipa_dict_path = raw_data_dir / "en_US.txt"
-    versioned_overrides_path = raw_data_dir.parent / "data" / "korean_overrides.json"
+    data_dir = raw_data_dir.parent / "data"
+    versioned_overrides_path = data_dir / "korean_overrides.json"
     overrides_path = (
         versioned_overrides_path
         if versioned_overrides_path.is_file()
         else raw_data_dir / "korean_overrides.json"
     )
+    official_translations_path = data_dir / "official_grammar_translations.json"
     tatoeba_path = raw_data_dir / "tatoeba_eng_kor.tsv"
     curated_path = raw_data_dir / "curated_sentences.json"
 
@@ -315,11 +382,23 @@ def run_full_pipeline(
         f"한국어 뜻 {dict_report.words_with_senses}/{dict_report.total_words}"
     )
 
-    print("[3/5] 어휘 통제 검증기 초기화 및 8대 문법 Chunking 시드 검증 중...")
+    print("[3/5] Track 2 전용 교육부 공식 문법 구문(검수 165문장) 생성 중...")
     validator = VocabularyCoverageValidator(enriched_words)
     featured_sentences = build_featured_chunked_sentences(validator)
+    official_grammar_sentences = build_verified_official_grammar_sentences(
+        pdf_path=pdf_path,
+        translations_path=official_translations_path,
+        validator=validator,
+        starting_sequence=len(featured_sentences) + 1,
+    )
     extra_curated, curated_rejected = load_curated_sentences(curated_path, validator)
-    curated_sentences = featured_sentences + extra_curated
+    curated_sentences = (
+        featured_sentences + official_grammar_sentences + extra_curated
+    )
+    print(
+        f"      Track 2 검수 구문 준비 완료: {len(curated_sentences)}문장 "
+        f"(대표 {len(featured_sentences)} + 공식 {len(official_grammar_sentences)})"
+    )
 
     already_covered_ids = frozenset(
         word_id
@@ -327,7 +406,7 @@ def run_full_pipeline(
         for word_id in sentence.linked_word_ids
     )
 
-    print("[4/5] Tatoeba 영한 코퍼스에서 어휘 통제 100% 예문 매칭 중...")
+    print("[4/5] Track 1 단어 예문용 Tatoeba 영한 코퍼스 어휘 통제 100% 매칭 중...")
     tatoeba_sentences, tatoeba_word_map, tatoeba_rejected = (
         match_tatoeba_controlled_examples(
             tatoeba_path,
@@ -345,10 +424,11 @@ def run_full_pipeline(
         tatoeba_word_map=tatoeba_word_map,
         rejected_sentence_count=curated_rejected + tatoeba_rejected,
     )
+    chunked_count = sum(1 for sentence in all_sentences if sentence.chunks)
     print(
-        f"      예문 매칭 완료: {example_report.words_with_example}/{example_report.total_words}"
-        f"단어 연결, 총 {example_report.total_sentences}문장 "
-        f"(어휘 통제 위반 제외: {example_report.rejected_sentence_count}건)"
+        f"      예문 결합 완료: Track 1 예문 연결 {example_report.words_with_example}/"
+        f"{example_report.total_words}단어, Track 2 구문 {chunked_count}문장, "
+        f"총 {example_report.total_sentences}문장"
     )
 
     print(f"[5/5] 최종 정적 JSON 번들 생성 중 -> {output_dir}")
@@ -384,8 +464,8 @@ def main() -> None:
     parser.add_argument(
         "--version",
         type=int,
-        default=1,
-        help="번들 정수 버전 코드 (기본값: 1)",
+        default=2,
+        help="번들 정수 버전 코드 (기본값: 2)",
     )
     arguments = parser.parse_args()
     run_full_pipeline(

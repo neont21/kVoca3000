@@ -11,6 +11,7 @@ dependencies = [
     "lemminflect>=0.2.3",
     "pdfplumber>=0.11.11",
     "pydantic>=2.14.4",
+    "spacy>=3.8.18",
 ]
 
 [project.scripts]
