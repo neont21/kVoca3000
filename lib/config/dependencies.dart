@@ -1,0 +1,151 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository.dart';
+import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository_local.dart';
+import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
+import 'package:k_voca_3000/data/repositories/grammar/grammar_repository_local.dart';
+import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository.dart';
+import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository_local.dart';
+import 'package:k_voca_3000/data/repositories/vocab/vocab_repository.dart';
+import 'package:k_voca_3000/data/repositories/vocab/vocab_repository_local.dart';
+import 'package:k_voca_3000/data/services/local/asset_bundle_loader_service.dart';
+import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart';
+import 'package:k_voca_3000/data/services/local/database/app_database.dart';
+import 'package:k_voca_3000/data/services/local/grammar_local_service.dart';
+import 'package:k_voca_3000/data/services/local/study_progress_local_service.dart';
+import 'package:k_voca_3000/data/services/local/vocab_local_service.dart';
+import 'package:k_voca_3000/data/services/remote/remote_services.dart';
+import 'package:k_voca_3000/domain/models/study_progress.dart';
+import 'package:k_voca_3000/domain/use_cases/fsrs_config.dart';
+import 'package:k_voca_3000/domain/use_cases/fsrs_scheduler_use_case.dart';
+import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
+
+// ---------------------------------------------------------------------------
+// Local & Remote Services
+// ---------------------------------------------------------------------------
+
+/// Drift 로컬 데이터베이스 싱글턴 Provider (컨테이너 해제 시 자동 close).
+final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((ref) {
+  final database = AppDatabase();
+  ref.onDispose(database.close);
+  return database;
+});
+
+/// 어휘 로컬 서비스 Provider.
+final Provider<VocabLocalService> vocabLocalServiceProvider =
+    Provider<VocabLocalService>(
+      (ref) => VocabLocalService(
+        vocabDao: ref.watch(appDatabaseProvider).vocabDao,
+      ),
+    );
+
+/// 구문·풀이 기록 로컬 서비스 Provider.
+final Provider<GrammarLocalService> grammarLocalServiceProvider =
+    Provider<GrammarLocalService>(
+      (ref) => GrammarLocalService(
+        grammarDao: ref.watch(appDatabaseProvider).grammarDao,
+      ),
+    );
+
+/// 학습 진도 로컬 서비스 Provider.
+final Provider<StudyProgressLocalService> studyProgressLocalServiceProvider =
+    Provider<StudyProgressLocalService>(
+      (ref) => StudyProgressLocalService(
+        studyProgressDao: ref.watch(appDatabaseProvider).studyProgressDao,
+      ),
+    );
+
+/// 정적 번들 시딩 로컬 서비스 Provider.
+final Provider<ContentSyncLocalService> contentSyncLocalServiceProvider =
+    Provider<ContentSyncLocalService>(
+      (ref) => ContentSyncLocalService(
+        contentSyncDao: ref.watch(appDatabaseProvider).contentSyncDao,
+      ),
+    );
+
+/// 앱 내장 정적 JSON 에셋 로더 Provider.
+final Provider<AssetBundleLoaderService> assetBundleLoaderServiceProvider =
+    Provider<AssetBundleLoaderService>((ref) => AssetBundleLoaderService());
+
+/// 사용자 인증 서비스 Provider (클라우드 연동 시 구현체 override).
+final Provider<AuthService> authServiceProvider = Provider<AuthService>(
+  (ref) => const NoOpAuthService(),
+);
+
+/// 클라우드 동기화 서비스 Provider (클라우드 연동 시 구현체 override).
+final Provider<SyncService> syncServiceProvider = Provider<SyncService>(
+  (ref) => const NoOpSyncService(),
+);
+
+/// 원격 콘텐츠 번들 서비스 Provider (클라우드 연동 시 구현체 override).
+final Provider<RemoteContentService> remoteContentServiceProvider =
+    Provider<RemoteContentService>((ref) => const NoOpRemoteContentService());
+
+// ---------------------------------------------------------------------------
+// Repositories (Drift 의존성 완전 격리 — LocalService만 주입)
+// ---------------------------------------------------------------------------
+
+/// 기본 어휘 Repository Provider.
+final Provider<VocabRepository> vocabRepositoryProvider =
+    Provider<VocabRepository>(
+      (ref) => VocabRepositoryLocal(
+        vocabLocalService: ref.watch(vocabLocalServiceProvider),
+      ),
+    );
+
+/// 구문·문법 Repository Provider.
+final Provider<GrammarRepository> grammarRepositoryProvider =
+    Provider<GrammarRepository>(
+      (ref) => GrammarRepositoryLocal(
+        grammarLocalService: ref.watch(grammarLocalServiceProvider),
+      ),
+    );
+
+/// FSRS 학습 진도 Repository Provider.
+final Provider<StudyProgressRepository> studyProgressRepositoryProvider =
+    Provider<StudyProgressRepository>(
+      (ref) => StudyProgressRepositoryLocal(
+        studyProgressLocalService: ref.watch(studyProgressLocalServiceProvider),
+      ),
+    );
+
+/// 학습 진도 변경 사항을 전 계층에 단방향으로 전파하는 반응형 StreamProvider입니다.
+final StreamProvider<Map<String, StudyProgress>> studyProgressStreamProvider =
+    StreamProvider<Map<String, StudyProgress>>(
+      (ref) => ref.watch(studyProgressRepositoryProvider).watchAllProgressMap(),
+    );
+
+/// 정적 콘텐츠 시딩 Repository Provider.
+final Provider<ContentSyncRepository> contentSyncRepositoryProvider =
+    Provider<ContentSyncRepository>(
+      (ref) => ContentSyncRepositoryLocal(
+        contentSyncLocalService: ref.watch(contentSyncLocalServiceProvider),
+        assetLoader: ref.watch(assetBundleLoaderServiceProvider),
+      ),
+    );
+
+// ---------------------------------------------------------------------------
+// Domain Use Cases
+// ---------------------------------------------------------------------------
+
+/// FSRS-5 기본 설정 Provider.
+final Provider<FsrsConfig> fsrsConfigProvider = Provider<FsrsConfig>(
+  (ref) => const FsrsConfig(),
+);
+
+/// FSRS-5 복습 스케줄러 UseCase Provider.
+final Provider<FsrsSchedulerUseCase> fsrsSchedulerUseCaseProvider =
+    Provider<FsrsSchedulerUseCase>(
+      (ref) => FsrsSchedulerUseCase(
+        defaultConfig: ref.watch(fsrsConfigProvider),
+      ),
+    );
+
+/// Track 1 → Track 2 연계 구문 추천 UseCase Provider.
+final Provider<RecommendGrammarSentencesUseCase>
+recommendGrammarSentencesUseCaseProvider =
+    Provider<RecommendGrammarSentencesUseCase>(
+      (ref) => RecommendGrammarSentencesUseCase(
+        grammarRepository: ref.watch(grammarRepositoryProvider),
+        studyProgressRepository: ref.watch(studyProgressRepositoryProvider),
+      ),
+    );
