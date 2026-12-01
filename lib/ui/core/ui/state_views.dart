@@ -95,12 +95,13 @@ final class ErrorStateView extends StatelessWidget {
 
 /// 표시할 학습 항목이 없을 때 안내하는 공용 빈 상태 위젯입니다.
 final class EmptyStateView extends StatelessWidget {
-  /// 아이콘 [icon], 제목 [title], 선택적 설명 [subtitle]로 생성합니다.
+  /// 아이콘 [icon], 제목 [title], 선택적 설명 [subtitle], 선택적 액션 위젯 [action]으로 생성합니다.
   const EmptyStateView({
     super.key,
     required this.icon,
     required this.title,
     this.subtitle,
+    this.action,
   });
 
   /// 빈 상태를 대표하는 아이콘.
@@ -111,6 +112,9 @@ final class EmptyStateView extends StatelessWidget {
 
   /// 추가 안내 설명 문구.
   final String? subtitle;
+
+  /// 빈 상태 하단에 표시할 선택적 액션 버튼 위젯.
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +148,10 @@ final class EmptyStateView extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
+            ],
+            if (action != null) ...<Widget>[
+              const SizedBox(height: AppDimensions.spacingLarge),
+              action!,
             ],
           ],
         ),

@@ -11,6 +11,9 @@ final class FsrsRatingBar extends StatelessWidget {
     super.key,
     required this.intervalPreviews,
     required this.onRate,
+    this.ratings = ReviewRating.values,
+    this.customLabels = const <ReviewRating, String>{},
+    this.showInterval = true,
   });
 
   /// 각 평점별 예상 다음 복습 대기 시간 맵.
@@ -19,20 +22,40 @@ final class FsrsRatingBar extends StatelessWidget {
   /// 사용자가 평점 버튼을 탭했을 때 호출할 콜백.
   final ValueChanged<ReviewRating> onRate;
 
+  /// 표시할 평점 목록. 기본값은 전체 4단계입니다.
+  final List<ReviewRating> ratings;
+
+  /// 특정 평점의 기본 라벨을 대체할 사용자 친화적 라벨 맵 (예: 퀴즈 확신도).
+  final Map<ReviewRating, String> customLabels;
+
+  /// 버튼 하단에 예상 다음 복습 간격을 표시할지 여부.
+  ///
+  /// `true`라도 표시 대상 평점들의 간격 문자열이 모두 동일하면(예: 당일 재복습 시 모두 `1일`)
+  /// 무의미한 중복 표기를 피하기 위해 자동으로 숨깁니다.
+  final bool showInterval;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final learningTheme = theme.extension<LearningSemanticTheme>()!;
+    final formattedIntervals = <ReviewRating, String>{
+      for (final rating in ratings)
+        rating: _formatDuration(intervalPreviews[rating]),
+    };
+    final hasDistinctIntervals = formattedIntervals.values.toSet().length > 1;
+    final shouldShowInterval = showInterval && hasDistinctIntervals;
 
     return Row(
       children: <Widget>[
-        for (final rating in ReviewRating.values) ...<Widget>[
-          if (rating != ReviewRating.values.first)
+        for (final rating in ratings) ...<Widget>[
+          if (rating != ratings.first)
             const SizedBox(width: AppDimensions.spacingSmall),
           Expanded(
             child: _RatingButton(
-              rating: rating,
-              intervalLabel: _formatDuration(intervalPreviews[rating]),
+              label: customLabels[rating] ?? rating.displayLabel,
+              intervalLabel: shouldShowInterval
+                  ? formattedIntervals[rating]
+                  : null,
               foregroundColor: _foregroundFor(learningTheme, rating),
               backgroundColor: _containerFor(learningTheme, rating),
               onPressed: () => onRate(rating),
@@ -77,15 +100,15 @@ final class FsrsRatingBar extends StatelessWidget {
 
 final class _RatingButton extends StatelessWidget {
   const _RatingButton({
-    required this.rating,
+    required this.label,
     required this.intervalLabel,
     required this.foregroundColor,
     required this.backgroundColor,
     required this.onPressed,
   });
 
-  final ReviewRating rating;
-  final String intervalLabel;
+  final String label;
+  final String? intervalLabel;
   final Color foregroundColor;
   final Color backgroundColor;
   final VoidCallback onPressed;
@@ -108,14 +131,16 @@ final class _RatingButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(
-            rating.displayLabel,
+            label,
             style: textTheme.labelLarge?.copyWith(color: foregroundColor),
           ),
-          const SizedBox(height: AppDimensions.spacingExtraSmall),
-          Text(
-            intervalLabel,
-            style: textTheme.labelSmall?.copyWith(color: foregroundColor),
-          ),
+          if (intervalLabel != null) ...<Widget>[
+            const SizedBox(height: AppDimensions.spacingExtraSmall),
+            Text(
+              intervalLabel!,
+              style: textTheme.labelSmall?.copyWith(color: foregroundColor),
+            ),
+          ],
         ],
       ),
     );

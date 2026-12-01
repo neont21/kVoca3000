@@ -27,7 +27,7 @@ enum ReviewRating {
   hard(gradeValue: 2, displayLabel: '어려움'),
 
   /// 적절히 기억남 (3).
-  good(gradeValue: 3, displayLabel: '알맞음'),
+  good(gradeValue: 3, displayLabel: '보통'),
 
   /// 매우 쉽게 기억남 (4).
   easy(gradeValue: 4, displayLabel: '쉬움');

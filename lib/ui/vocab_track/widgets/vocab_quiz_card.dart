@@ -1,0 +1,258 @@
+import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
+import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Track 1 4지선다 객관식 어휘 퀴즈 카드 위젯입니다.
+///
+/// 상단에 영어 표제어와 발음기호를 표시하고, 하단에 4개의 한국어 뜻 보기를 제시합니다.
+/// 사용자가 보기를 선택하면 정답·오답 하이라이트와 연결된 예문을 즉시 공개합니다.
+final class VocabQuizCard extends StatelessWidget {
+  /// [VocabQuizCard] 인스턴스를 생성합니다.
+  const VocabQuizCard({
+    super.key,
+    required this.card,
+    required this.options,
+    required this.selectedOptionIndex,
+    required this.onSelectOption,
+  });
+
+  /// 현재 출제 중인 단어 학습 카드.
+  final VocabStudyCard card;
+
+  /// 4지선다 보기 목록.
+  final List<VocabQuizOption> options;
+
+  /// 사용자가 선택한 보기 인덱스. 미응답이면 `null`입니다.
+  final int? selectedOptionIndex;
+
+  /// 보기 탭 시 호출되는 콜백.
+  final ValueChanged<int> onSelectOption;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+    final semanticTheme = theme.extension<LearningSemanticTheme>();
+    final hasAnswered = selectedOptionIndex != null;
+    final isCorrectAnswer =
+        hasAnswered &&
+        selectedOptionIndex! >= 0 &&
+        selectedOptionIndex! < options.length &&
+        options[selectedOptionIndex!].isCorrect;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppDimensions.spacingExtraLarge),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                LevelBadge(level: card.word.level),
+                Text(
+                  '복습 ${card.progress.repetitions}회',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppDimensions.spacingLarge),
+            Text(
+              card.word.headword,
+              style: textTheme.headlineMedium,
+              textAlign: TextAlign.center,
+            ),
+            if (card.word.phoneticIpa != null &&
+                card.word.phoneticIpa!.isNotEmpty) ...<Widget>[
+              const SizedBox(height: AppDimensions.spacingExtraSmall),
+              Text(
+                card.word.phoneticIpa!,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+            const SizedBox(height: AppDimensions.spacingLarge),
+            for (var index = 0; index < options.length; index++) ...<Widget>[
+              _QuizOptionButton(
+                index: index,
+                option: options[index],
+                hasAnswered: hasAnswered,
+                isSelected: selectedOptionIndex == index,
+                onTap: hasAnswered ? null : () => onSelectOption(index),
+              ),
+              if (index < options.length - 1)
+                const SizedBox(height: AppDimensions.spacingSmall),
+            ],
+            if (hasAnswered) ...<Widget>[
+              const SizedBox(height: AppDimensions.spacingLarge),
+              Container(
+                padding: const EdgeInsets.all(AppDimensions.spacingMedium),
+                decoration: BoxDecoration(
+                  color: isCorrectAnswer
+                      ? (semanticTheme?.correctContainer ??
+                            colorScheme.secondaryContainer)
+                      : (semanticTheme?.incorrectContainer ??
+                            colorScheme.errorContainer),
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.radiusMedium,
+                  ),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      isCorrectAnswer
+                          ? Icons.check_circle_rounded
+                          : Icons.cancel_rounded,
+                      color: isCorrectAnswer
+                          ? (semanticTheme?.correctForeground ??
+                                colorScheme.secondary)
+                          : (semanticTheme?.incorrectForeground ??
+                                colorScheme.error),
+                    ),
+                    const SizedBox(width: AppDimensions.spacingSmall),
+                    Expanded(
+                      child: Text(
+                        isCorrectAnswer
+                            ? '정답입니다! 아래에서 확신도를 선택해 주세요.'
+                            : '오답입니다! 다시 학습 대상에 등록되었습니다.',
+                        style: textTheme.labelLarge?.copyWith(
+                          color: isCorrectAnswer
+                              ? (semanticTheme?.correctForeground ??
+                                    colorScheme.onSecondaryContainer)
+                              : (semanticTheme?.incorrectForeground ??
+                                    colorScheme.onErrorContainer),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (card.exampleSentence != null) ...<Widget>[
+                const SizedBox(height: AppDimensions.spacingMedium),
+                Container(
+                  padding: const EdgeInsets.all(AppDimensions.spacingMedium),
+                  decoration: BoxDecoration(
+                    color: colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radiusMedium,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        card.exampleSentence!.englishText,
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: AppDimensions.spacingExtraSmall),
+                      Text(
+                        card.exampleSentence!.koreanTranslation,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+final class _QuizOptionButton extends StatelessWidget {
+  const _QuizOptionButton({
+    required this.index,
+    required this.option,
+    required this.hasAnswered,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final int index;
+  final VocabQuizOption option;
+  final bool hasAnswered;
+  final bool isSelected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+    final semanticTheme = theme.extension<LearningSemanticTheme>();
+
+    Color backgroundColor = colorScheme.surface;
+    Color borderColor = colorScheme.outlineVariant;
+    Color foregroundColor = colorScheme.onSurface;
+    IconData? trailingIcon;
+
+    if (hasAnswered) {
+      if (option.isCorrect) {
+        backgroundColor =
+            semanticTheme?.correctContainer ?? colorScheme.secondaryContainer;
+        borderColor = semanticTheme?.correctForeground ?? colorScheme.secondary;
+        foregroundColor =
+            semanticTheme?.correctForeground ??
+            colorScheme.onSecondaryContainer;
+        trailingIcon = Icons.check_circle_outline_rounded;
+      } else if (isSelected) {
+        backgroundColor =
+            semanticTheme?.incorrectContainer ?? colorScheme.errorContainer;
+        borderColor = semanticTheme?.incorrectForeground ?? colorScheme.error;
+        foregroundColor =
+            semanticTheme?.incorrectForeground ?? colorScheme.onErrorContainer;
+        trailingIcon = Icons.highlight_off_rounded;
+      }
+    }
+
+    return Material(
+      color: backgroundColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
+        side: BorderSide(color: borderColor),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.spacingMedium,
+            vertical: AppDimensions.spacingMedium,
+          ),
+          child: Row(
+            children: <Widget>[
+              Text(
+                '${index + 1}.',
+                style: textTheme.labelLarge?.copyWith(color: foregroundColor),
+              ),
+              const SizedBox(width: AppDimensions.spacingSmall),
+              Expanded(
+                child: Text(
+                  option.label,
+                  style: textTheme.bodyLarge?.copyWith(color: foregroundColor),
+                ),
+              ),
+              if (trailingIcon != null) ...<Widget>[
+                const SizedBox(width: AppDimensions.spacingSmall),
+                Icon(trailingIcon, color: borderColor),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
