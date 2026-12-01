@@ -57,6 +57,12 @@ void main() {
       find.textContaining('"Act" 부분은 주어(S)로 표시했지만'),
       findsOneWidget,
     );
+    expect(find.text('오답 복습 (1)'), findsOneWidget);
+
+    // 오답 복습 칩 탭 -> 틀린 문장(Act now.)만 단독 필터링되어 유지됨
+    await tester.tap(find.text('오답 복습 (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Act'), findsOneWidget);
 
     // 2. '동사(V)' 브러시로 수정해 다시 제출 -> 정답 판정 및 완료 카운트 증가
     await tester.tap(find.text('동사(V)').first);
@@ -72,6 +78,12 @@ void main() {
     );
     expect(find.text('지금 행동하라.'), findsOneWidget);
     expect(find.text('완료 1/2'), findsOneWidget);
+
+    // 마지막 오답 문장 졸업 후 '다음 구문' 탭 -> 기존 항목 재노출 없이 빈 오답 상태 표시
+    await tester.tap(find.textContaining('다음 구문'));
+    await tester.pumpAndSettle();
+    expect(find.text('오답 복습할 구문이 없습니다'), findsOneWidget);
+    expect(find.text('전체 구문으로 돌아가기'), findsOneWidget);
 
     // Drift .watch() 스트림 구독을 먼저 해제한 뒤 DB 종료
     await tester.pumpWidget(const SizedBox.shrink());

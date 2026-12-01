@@ -104,14 +104,16 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       return;
     }
 
-    final becameWrong =
-        rating == ReviewRating.again && !_isWrongProgress(currentCard.progress);
+    final wasWrong = _isWrongProgress(currentCard.progress);
+    final isNowWrong = rating == ReviewRating.again;
+    final nextWrongCount = switch ((wasWrong, isNowWrong)) {
+      (false, true) => currentState.wrongWordCount + 1,
+      (true, false) =>
+        currentState.wrongWordCount > 0 ? currentState.wrongWordCount - 1 : 0,
+      _ => currentState.wrongWordCount,
+    };
     _advanceToNextCard(
-      currentState: currentState.copyWith(
-        wrongWordCount: becameWrong
-            ? currentState.wrongWordCount + 1
-            : currentState.wrongWordCount,
-      ),
+      currentState: currentState.copyWith(wrongWordCount: nextWrongCount),
       incrementCompleted: true,
     );
   }
@@ -178,8 +180,13 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       return;
     }
 
+    final wasWrong = _isWrongProgress(currentCard.progress);
+    final nextWrongCount = wasWrong && currentState.wrongWordCount > 0
+        ? currentState.wrongWordCount - 1
+        : currentState.wrongWordCount;
+
     _advanceToNextCard(
-      currentState: currentState,
+      currentState: currentState.copyWith(wrongWordCount: nextWrongCount),
       incrementCompleted: true,
     );
   }
@@ -428,8 +435,12 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     );
   }
 
+  /// 가장 최근 평가가 오답(`Again`)이어서 재학습 대기 중인 미해결 오답인지 판별합니다.
+  ///
+  /// 다시 풀어 정답(`review` 상태 복귀)으로 통과하면 오답 복습 목록에서 졸업합니다.
   bool _isWrongProgress(StudyProgress progress) {
-    return progress.lapses > 0 || progress.state == FsrsState.relearning;
+    return progress.state == FsrsState.relearning ||
+        (progress.state == FsrsState.learning && progress.lapses > 0);
   }
 
   List<VocabQuizOption> _buildQuizOptionsForCard(

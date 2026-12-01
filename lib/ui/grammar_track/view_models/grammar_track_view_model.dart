@@ -20,6 +20,7 @@ grammarTrackViewModelProvider =
 /// 청크 단위 오답 이유 자동 해설을 관리하는 ViewModel입니다.
 final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
   Set<GrammarCategory> _selectedCategories = GrammarCategory.values.toSet();
+  bool _onlyWrongSentences = false;
 
   @override
   Future<GrammarTrackUiState> build() async {
@@ -36,6 +37,15 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
       unawaited(refresh());
     });
     return _loadRecommendations(_selectedCategories);
+  }
+
+  /// 누적 오답 이력이 있는 구문만 모아 복습하는 필터를 토글합니다.
+  Future<void> toggleWrongOnlyFilter() async {
+    _onlyWrongSentences = !_onlyWrongSentences;
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(
+      () => _loadRecommendations(_selectedCategories),
+    );
   }
 
   /// 사용자가 선택한 문법 카테고리 집합 [categories]를 일괄 적용하고 추천 구문을 다시 불러옵니다.
@@ -151,6 +161,15 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
             assignedBuckets: currentState.assignedBuckets,
           );
     final newlyMastered = isAllCorrect && !currentItem.isMastered;
+    final wasWrong = _isWrongItem(currentItem);
+    final nextWrongCount = switch ((isAllCorrect, wasWrong)) {
+      (true, true) =>
+        currentState.wrongSentenceCount > 0
+            ? currentState.wrongSentenceCount - 1
+            : 0,
+      (false, false) => currentState.wrongSentenceCount + 1,
+      _ => currentState.wrongSentenceCount,
+    };
 
     state = AsyncValue.data(
       currentState.copyWith(
@@ -161,16 +180,56 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
         masteredCount: newlyMastered
             ? currentState.masteredCount + 1
             : currentState.masteredCount,
+        wrongSentenceCount: nextWrongCount,
       ),
     );
   }
 
   /// 다음 추천 문장으로 이동합니다.
+  ///
+  /// 오답 복습 모드에서 현재 문장을 정답으로 졸업한 경우 목록에서 즉시 제외하며,
+  /// 남은 오답 문장이 없으면 빈 상태('오답 복습할 구문이 없습니다')로 전환합니다.
   void moveToNextSentence() {
     final currentState = state.value;
     if (currentState == null || currentState.recommendations.isEmpty) {
       return;
     }
+
+    if (currentState.onlyWrongSentences &&
+        currentState.quizFeedback == QuizFeedback.correct) {
+      final remaining = List<RecommendedGrammarSentence>.of(
+        currentState.recommendations,
+      )..removeAt(currentState.currentIndex);
+      if (remaining.isEmpty) {
+        state = AsyncValue.data(
+          currentState.copyWith(
+            recommendations: const <RecommendedGrammarSentence>[],
+            currentIndex: 0,
+            quizWordTokens: const <QuizWordToken>[],
+            assignedBuckets: const <int, ChunkHighlightBucket>{},
+            quizFeedback: QuizFeedback.pending,
+            mistakeExplanations: const <ChunkMistakeExplanation>[],
+          ),
+        );
+        return;
+      }
+      final nextIndex = currentState.currentIndex % remaining.length;
+      final nextSentence = remaining[nextIndex].sentence;
+      state = AsyncValue.data(
+        currentState.copyWith(
+          recommendations: List<RecommendedGrammarSentence>.unmodifiable(
+            remaining,
+          ),
+          currentIndex: nextIndex,
+          quizWordTokens: _tokenizeSentenceForQuiz(nextSentence),
+          assignedBuckets: const <int, ChunkHighlightBucket>{},
+          quizFeedback: QuizFeedback.pending,
+          mistakeExplanations: const <ChunkMistakeExplanation>[],
+        ),
+      );
+      return;
+    }
+
     final nextIndex =
         (currentState.currentIndex + 1) % currentState.recommendations.length;
     final nextSentence = currentState.recommendations[nextIndex].sentence;
@@ -243,17 +302,27 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
     }
 
     // 끊어 읽기 메타데이터(chunks)가 있는 구문 문장만 Track 2 퀴즈 대상으로 필터링하고,
-    // 아직 정답 완료하지 않은(미풀이·오답) 문장을 우선 큐에 배치해 재시작 시에도 진도가 이어지게 합니다.
+    // 오답 복습 모드일 때는 오답 이력 문장만, 일반 모드에서는 미완료(미풀이·오답) 문장을 우선 배치합니다.
     final chunkedItems = rawRecommendations
         .where((item) => item.sentence.chunks.isNotEmpty)
         .toList(growable: false);
+    final wrongItems = chunkedItems.where(_isWrongItem).toList()
+      ..sort((first, second) {
+        final wrongDiff = second.wrongCount.compareTo(first.wrongCount);
+        if (wrongDiff != 0) {
+          return wrongDiff;
+        }
+        return second.priorityScore.compareTo(first.priorityScore);
+      });
     final pendingItems = chunkedItems
         .where((item) => !item.isMastered)
         .toList(growable: false);
     final masteredCount = chunkedItems.length - pendingItems.length;
 
     final activeQueue = List<RecommendedGrammarSentence>.unmodifiable(
-      pendingItems.isNotEmpty ? pendingItems : chunkedItems,
+      _onlyWrongSentences
+          ? wrongItems
+          : (pendingItems.isNotEmpty ? pendingItems : chunkedItems),
     );
     final initialWordTokens = activeQueue.isEmpty
         ? const <QuizWordToken>[]
@@ -261,6 +330,8 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
 
     return GrammarTrackUiState(
       selectedCategories: Set<GrammarCategory>.unmodifiable(categories),
+      onlyWrongSentences: _onlyWrongSentences,
+      wrongSentenceCount: wrongItems.length,
       recommendations: activeQueue,
       currentIndex: 0,
       activeBrush: ChunkHighlightBucket.subject,
@@ -271,6 +342,13 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
       masteredCount: masteredCount,
       totalSentenceCount: chunkedItems.length,
     );
+  }
+
+  /// 가장 최근 풀이가 오답인 미해결 문장인지 판별합니다.
+  ///
+  /// 다시 풀어 정답을 맞히면(`isMastered == true`) 오답 복습 목록에서 졸업합니다.
+  bool _isWrongItem(RecommendedGrammarSentence item) {
+    return !item.isUnattempted && !item.isMastered;
   }
 
   /// 문장을 공백 기준 개별 단어 토큰으로 분해하고, 각 단어에 매칭되는 정답 구문 역할과 청크 인덱스를 계산합니다.
