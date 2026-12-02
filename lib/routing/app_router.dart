@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/routing/routes.dart';
-import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
-import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_track_screen.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/grammar_track_screen.dart';
+import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
+import 'package:k_voca_3000/ui/vocab_list/widgets/vocab_list_screen.dart';
+import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_track_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 하단 3탭(홈 / 단어 학습 / 구문·문법) 상태를 보존하는 [GoRouter] 인스턴스를 제공합니다.
@@ -21,6 +23,19 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (context, state) => const HomeScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: AppRoutes.levelWordsSegment,
+                    builder: (context, state) {
+                      final levelName = state.pathParameters['levelName'];
+                      final level = WordLevel.values.firstWhere(
+                        (candidate) => candidate.name == levelName,
+                        orElse: () => WordLevel.elementary,
+                      );
+                      return VocabListScreen(level: level);
+                    },
+                  ),
+                ],
               ),
             ],
           ),

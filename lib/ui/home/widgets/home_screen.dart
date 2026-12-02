@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_ui_state.dart';
@@ -68,7 +70,11 @@ final class _HomeDashboardBody extends StatelessWidget {
           ),
           const SizedBox(height: AppDimensions.spacingMedium),
           for (final summary in dashboard.levelSummaries) ...<Widget>[
-            LevelProgressCard(summary: summary),
+            LevelProgressCard(
+              summary: summary,
+              onTap: () =>
+                  context.push(AppRoutes.levelWordsPath(summary.level)),
+            ),
             const SizedBox(height: AppDimensions.spacingSmall),
           ],
         ],
