@@ -1,0 +1,33 @@
+import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/utils/result.dart';
+
+/// 사용자 학습 옵션([UserPreferences]) 및 일별 학습 잔디 기록([DailyStudyLog])에 대한
+/// Repository 계약 인터페이스입니다.
+abstract interface class UserActivityRepository {
+  /// 저장된 사용자 학습 옵션을 조회합니다. 저장 이력이 없으면 기본값을 반환합니다.
+  Future<Result<UserPreferences>> getPreferences();
+
+  /// 사용자 학습 옵션 [preferences]를 영구 저장합니다.
+  Future<Result<void>> savePreferences(UserPreferences preferences);
+
+  /// 기준 일자([minDateKey]) 이후의 일별 학습 기록 맵을 조회합니다.
+  Future<Result<Map<String, DailyStudyLog>>> getDailyLogsSince(
+    String minDateKey,
+  );
+
+  /// 기준 일자([minDateKey]) 이후의 일별 학습 기록 변경을 실시간 스트림으로 관찰합니다.
+  Stream<Map<String, DailyStudyLog>> watchDailyLogsSince(String minDateKey);
+
+  /// 오늘 날짜 기준 단어·구문 학습 횟수를 누적 기록합니다.
+  Future<Result<void>> recordStudyActivity({
+    required DateTime studiedAt,
+    int vocabDelta = 0,
+    int grammarDelta = 0,
+  });
+
+  /// 클라우드 미동기화(`isDirty == true`) 일별 학습 기록을 조회합니다.
+  Future<Result<List<DailyStudyLog>>> getDirtyDailyLogs();
+
+  /// 동기화 완료된 일별 학습 기록([dateKeys])의 `isDirty` 플래그를 해제합니다.
+  Future<Result<void>> markDailyLogsAsSynced(Iterable<String> dateKeys);
+}

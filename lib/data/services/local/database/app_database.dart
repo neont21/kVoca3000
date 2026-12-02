@@ -3,12 +3,15 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:k_voca_3000/data/services/local/database/daos/content_sync_dao.dart';
 import 'package:k_voca_3000/data/services/local/database/daos/grammar_dao.dart';
 import 'package:k_voca_3000/data/services/local/database/daos/study_progress_dao.dart';
+import 'package:k_voca_3000/data/services/local/database/daos/user_activity_dao.dart';
 import 'package:k_voca_3000/data/services/local/database/daos/vocab_dao.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/content_versions_table.dart';
+import 'package:k_voca_3000/data/services/local/database/tables/daily_study_logs_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/grammar_attempts_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/grammar_sentences_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/sentence_word_links_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/study_progress_records_table.dart';
+import 'package:k_voca_3000/data/services/local/database/tables/user_preferences_records_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/words_table.dart';
 
 part 'app_database.g.dart';
@@ -25,12 +28,15 @@ part 'app_database.g.dart';
     SentenceWordLinks,
     StudyProgressRecords,
     GrammarAttempts,
+    UserPreferencesRecords,
+    DailyStudyLogs,
   ],
   daos: <Type>[
     VocabDao,
     GrammarDao,
     StudyProgressDao,
     ContentSyncDao,
+    UserActivityDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -42,7 +48,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -52,6 +58,10 @@ class AppDatabase extends _$AppDatabase {
           studyProgressRecords,
           studyProgressRecords.isExcluded,
         );
+      }
+      if (from < 3) {
+        await migrator.createTable(userPreferencesRecords);
+        await migrator.createTable(dailyStudyLogs);
       }
     },
     beforeOpen: (details) async {

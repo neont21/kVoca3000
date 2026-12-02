@@ -3000,6 +3000,861 @@ class GrammarAttemptsCompanion extends UpdateCompanion<GrammarAttempt> {
   }
 }
 
+class $UserPreferencesRecordsTable extends UserPreferencesRecords
+    with TableInfo<$UserPreferencesRecordsTable, UserPreferencesRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserPreferencesRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _selectedWordLevelsJsonMeta =
+      const VerificationMeta('selectedWordLevelsJson');
+  @override
+  late final GeneratedColumn<String> selectedWordLevelsJson =
+      GeneratedColumn<String>(
+        'selected_word_levels_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _hideMasteredWordsMeta = const VerificationMeta(
+    'hideMasteredWords',
+  );
+  @override
+  late final GeneratedColumn<bool> hideMasteredWords = GeneratedColumn<bool>(
+    'hide_mastered_words',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("hide_mastered_words" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _selectedGrammarCategoriesJsonMeta =
+      const VerificationMeta('selectedGrammarCategoriesJson');
+  @override
+  late final GeneratedColumn<String> selectedGrammarCategoriesJson =
+      GeneratedColumn<String>(
+        'selected_grammar_categories_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    selectedWordLevelsJson,
+    hideMasteredWords,
+    selectedGrammarCategoriesJson,
+    updatedAt,
+    isDirty,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_preferences_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserPreferencesRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('selected_word_levels_json')) {
+      context.handle(
+        _selectedWordLevelsJsonMeta,
+        selectedWordLevelsJson.isAcceptableOrUnknown(
+          data['selected_word_levels_json']!,
+          _selectedWordLevelsJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_selectedWordLevelsJsonMeta);
+    }
+    if (data.containsKey('hide_mastered_words')) {
+      context.handle(
+        _hideMasteredWordsMeta,
+        hideMasteredWords.isAcceptableOrUnknown(
+          data['hide_mastered_words']!,
+          _hideMasteredWordsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('selected_grammar_categories_json')) {
+      context.handle(
+        _selectedGrammarCategoriesJsonMeta,
+        selectedGrammarCategoriesJson.isAcceptableOrUnknown(
+          data['selected_grammar_categories_json']!,
+          _selectedGrammarCategoriesJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_selectedGrammarCategoriesJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UserPreferencesRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserPreferencesRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      selectedWordLevelsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selected_word_levels_json'],
+      )!,
+      hideMasteredWords: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hide_mastered_words'],
+      )!,
+      selectedGrammarCategoriesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selected_grammar_categories_json'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+    );
+  }
+
+  @override
+  $UserPreferencesRecordsTable createAlias(String alias) {
+    return $UserPreferencesRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class UserPreferencesRecord extends DataClass
+    implements Insertable<UserPreferencesRecord> {
+  /// 단일 설정 레코드 고정 키 (`'default'`).
+  final String id;
+
+  /// 선택된 Track 1 단어 수준 목록 JSON 배열.
+  final String selectedWordLevelsJson;
+
+  /// 확실히 아는 단어(`확실함`/`쉬움`) 숨기기 옵션 활성화 여부.
+  final bool hideMasteredWords;
+
+  /// 선택된 Track 2 문법 카테고리 목록 JSON 배열.
+  final String selectedGrammarCategoriesJson;
+
+  /// 클라우드 LWW 병합용 최종 수정 시각 (UTC).
+  final DateTime updatedAt;
+
+  /// 클라우드 미동기화 변경 여부.
+  final bool isDirty;
+  const UserPreferencesRecord({
+    required this.id,
+    required this.selectedWordLevelsJson,
+    required this.hideMasteredWords,
+    required this.selectedGrammarCategoriesJson,
+    required this.updatedAt,
+    required this.isDirty,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['selected_word_levels_json'] = Variable<String>(selectedWordLevelsJson);
+    map['hide_mastered_words'] = Variable<bool>(hideMasteredWords);
+    map['selected_grammar_categories_json'] = Variable<String>(
+      selectedGrammarCategoriesJson,
+    );
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['is_dirty'] = Variable<bool>(isDirty);
+    return map;
+  }
+
+  UserPreferencesRecordsCompanion toCompanion(bool nullToAbsent) {
+    return UserPreferencesRecordsCompanion(
+      id: Value(id),
+      selectedWordLevelsJson: Value(selectedWordLevelsJson),
+      hideMasteredWords: Value(hideMasteredWords),
+      selectedGrammarCategoriesJson: Value(selectedGrammarCategoriesJson),
+      updatedAt: Value(updatedAt),
+      isDirty: Value(isDirty),
+    );
+  }
+
+  factory UserPreferencesRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserPreferencesRecord(
+      id: serializer.fromJson<String>(json['id']),
+      selectedWordLevelsJson: serializer.fromJson<String>(
+        json['selectedWordLevelsJson'],
+      ),
+      hideMasteredWords: serializer.fromJson<bool>(json['hideMasteredWords']),
+      selectedGrammarCategoriesJson: serializer.fromJson<String>(
+        json['selectedGrammarCategoriesJson'],
+      ),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'selectedWordLevelsJson': serializer.toJson<String>(
+        selectedWordLevelsJson,
+      ),
+      'hideMasteredWords': serializer.toJson<bool>(hideMasteredWords),
+      'selectedGrammarCategoriesJson': serializer.toJson<String>(
+        selectedGrammarCategoriesJson,
+      ),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+    };
+  }
+
+  UserPreferencesRecord copyWith({
+    String? id,
+    String? selectedWordLevelsJson,
+    bool? hideMasteredWords,
+    String? selectedGrammarCategoriesJson,
+    DateTime? updatedAt,
+    bool? isDirty,
+  }) => UserPreferencesRecord(
+    id: id ?? this.id,
+    selectedWordLevelsJson:
+        selectedWordLevelsJson ?? this.selectedWordLevelsJson,
+    hideMasteredWords: hideMasteredWords ?? this.hideMasteredWords,
+    selectedGrammarCategoriesJson:
+        selectedGrammarCategoriesJson ?? this.selectedGrammarCategoriesJson,
+    updatedAt: updatedAt ?? this.updatedAt,
+    isDirty: isDirty ?? this.isDirty,
+  );
+  UserPreferencesRecord copyWithCompanion(
+    UserPreferencesRecordsCompanion data,
+  ) {
+    return UserPreferencesRecord(
+      id: data.id.present ? data.id.value : this.id,
+      selectedWordLevelsJson: data.selectedWordLevelsJson.present
+          ? data.selectedWordLevelsJson.value
+          : this.selectedWordLevelsJson,
+      hideMasteredWords: data.hideMasteredWords.present
+          ? data.hideMasteredWords.value
+          : this.hideMasteredWords,
+      selectedGrammarCategoriesJson: data.selectedGrammarCategoriesJson.present
+          ? data.selectedGrammarCategoriesJson.value
+          : this.selectedGrammarCategoriesJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserPreferencesRecord(')
+          ..write('id: $id, ')
+          ..write('selectedWordLevelsJson: $selectedWordLevelsJson, ')
+          ..write('hideMasteredWords: $hideMasteredWords, ')
+          ..write(
+            'selectedGrammarCategoriesJson: $selectedGrammarCategoriesJson, ',
+          )
+          ..write('updatedAt: $updatedAt, ')
+          ..write('isDirty: $isDirty')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    selectedWordLevelsJson,
+    hideMasteredWords,
+    selectedGrammarCategoriesJson,
+    updatedAt,
+    isDirty,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserPreferencesRecord &&
+          other.id == this.id &&
+          other.selectedWordLevelsJson == this.selectedWordLevelsJson &&
+          other.hideMasteredWords == this.hideMasteredWords &&
+          other.selectedGrammarCategoriesJson ==
+              this.selectedGrammarCategoriesJson &&
+          other.updatedAt == this.updatedAt &&
+          other.isDirty == this.isDirty);
+}
+
+class UserPreferencesRecordsCompanion
+    extends UpdateCompanion<UserPreferencesRecord> {
+  final Value<String> id;
+  final Value<String> selectedWordLevelsJson;
+  final Value<bool> hideMasteredWords;
+  final Value<String> selectedGrammarCategoriesJson;
+  final Value<DateTime> updatedAt;
+  final Value<bool> isDirty;
+  final Value<int> rowid;
+  const UserPreferencesRecordsCompanion({
+    this.id = const Value.absent(),
+    this.selectedWordLevelsJson = const Value.absent(),
+    this.hideMasteredWords = const Value.absent(),
+    this.selectedGrammarCategoriesJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserPreferencesRecordsCompanion.insert({
+    required String id,
+    required String selectedWordLevelsJson,
+    this.hideMasteredWords = const Value.absent(),
+    required String selectedGrammarCategoriesJson,
+    required DateTime updatedAt,
+    this.isDirty = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       selectedWordLevelsJson = Value(selectedWordLevelsJson),
+       selectedGrammarCategoriesJson = Value(selectedGrammarCategoriesJson),
+       updatedAt = Value(updatedAt);
+  static Insertable<UserPreferencesRecord> custom({
+    Expression<String>? id,
+    Expression<String>? selectedWordLevelsJson,
+    Expression<bool>? hideMasteredWords,
+    Expression<String>? selectedGrammarCategoriesJson,
+    Expression<DateTime>? updatedAt,
+    Expression<bool>? isDirty,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (selectedWordLevelsJson != null)
+        'selected_word_levels_json': selectedWordLevelsJson,
+      if (hideMasteredWords != null) 'hide_mastered_words': hideMasteredWords,
+      if (selectedGrammarCategoriesJson != null)
+        'selected_grammar_categories_json': selectedGrammarCategoriesJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserPreferencesRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? selectedWordLevelsJson,
+    Value<bool>? hideMasteredWords,
+    Value<String>? selectedGrammarCategoriesJson,
+    Value<DateTime>? updatedAt,
+    Value<bool>? isDirty,
+    Value<int>? rowid,
+  }) {
+    return UserPreferencesRecordsCompanion(
+      id: id ?? this.id,
+      selectedWordLevelsJson:
+          selectedWordLevelsJson ?? this.selectedWordLevelsJson,
+      hideMasteredWords: hideMasteredWords ?? this.hideMasteredWords,
+      selectedGrammarCategoriesJson:
+          selectedGrammarCategoriesJson ?? this.selectedGrammarCategoriesJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      isDirty: isDirty ?? this.isDirty,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (selectedWordLevelsJson.present) {
+      map['selected_word_levels_json'] = Variable<String>(
+        selectedWordLevelsJson.value,
+      );
+    }
+    if (hideMasteredWords.present) {
+      map['hide_mastered_words'] = Variable<bool>(hideMasteredWords.value);
+    }
+    if (selectedGrammarCategoriesJson.present) {
+      map['selected_grammar_categories_json'] = Variable<String>(
+        selectedGrammarCategoriesJson.value,
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserPreferencesRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('selectedWordLevelsJson: $selectedWordLevelsJson, ')
+          ..write('hideMasteredWords: $hideMasteredWords, ')
+          ..write(
+            'selectedGrammarCategoriesJson: $selectedGrammarCategoriesJson, ',
+          )
+          ..write('updatedAt: $updatedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DailyStudyLogsTable extends DailyStudyLogs
+    with TableInfo<$DailyStudyLogsTable, DailyStudyLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyStudyLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dateKeyMeta = const VerificationMeta(
+    'dateKey',
+  );
+  @override
+  late final GeneratedColumn<String> dateKey = GeneratedColumn<String>(
+    'date_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _vocabCountMeta = const VerificationMeta(
+    'vocabCount',
+  );
+  @override
+  late final GeneratedColumn<int> vocabCount = GeneratedColumn<int>(
+    'vocab_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _grammarCountMeta = const VerificationMeta(
+    'grammarCount',
+  );
+  @override
+  late final GeneratedColumn<int> grammarCount = GeneratedColumn<int>(
+    'grammar_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    dateKey,
+    vocabCount,
+    grammarCount,
+    updatedAt,
+    isDirty,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_study_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyStudyLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('date_key')) {
+      context.handle(
+        _dateKeyMeta,
+        dateKey.isAcceptableOrUnknown(data['date_key']!, _dateKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateKeyMeta);
+    }
+    if (data.containsKey('vocab_count')) {
+      context.handle(
+        _vocabCountMeta,
+        vocabCount.isAcceptableOrUnknown(data['vocab_count']!, _vocabCountMeta),
+      );
+    }
+    if (data.containsKey('grammar_count')) {
+      context.handle(
+        _grammarCountMeta,
+        grammarCount.isAcceptableOrUnknown(
+          data['grammar_count']!,
+          _grammarCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {dateKey};
+  @override
+  DailyStudyLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyStudyLogRow(
+      dateKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_key'],
+      )!,
+      vocabCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}vocab_count'],
+      )!,
+      grammarCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}grammar_count'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyStudyLogsTable createAlias(String alias) {
+    return $DailyStudyLogsTable(attachedDatabase, alias);
+  }
+}
+
+class DailyStudyLogRow extends DataClass
+    implements Insertable<DailyStudyLogRow> {
+  /// 로컬 기준 날짜 키 (`YYYY-MM-DD`).
+  final String dateKey;
+
+  /// 해당 날짜에 학습(평가) 완료한 Track 1 단어 수.
+  final int vocabCount;
+
+  /// 해당 날짜에 풀이 완료한 Track 2 구문 문장 수.
+  final int grammarCount;
+
+  /// 클라우드 LWW 병합용 최종 수정 시각 (UTC).
+  final DateTime updatedAt;
+
+  /// 클라우드 미동기화 변경 여부.
+  final bool isDirty;
+  const DailyStudyLogRow({
+    required this.dateKey,
+    required this.vocabCount,
+    required this.grammarCount,
+    required this.updatedAt,
+    required this.isDirty,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['date_key'] = Variable<String>(dateKey);
+    map['vocab_count'] = Variable<int>(vocabCount);
+    map['grammar_count'] = Variable<int>(grammarCount);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['is_dirty'] = Variable<bool>(isDirty);
+    return map;
+  }
+
+  DailyStudyLogsCompanion toCompanion(bool nullToAbsent) {
+    return DailyStudyLogsCompanion(
+      dateKey: Value(dateKey),
+      vocabCount: Value(vocabCount),
+      grammarCount: Value(grammarCount),
+      updatedAt: Value(updatedAt),
+      isDirty: Value(isDirty),
+    );
+  }
+
+  factory DailyStudyLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyStudyLogRow(
+      dateKey: serializer.fromJson<String>(json['dateKey']),
+      vocabCount: serializer.fromJson<int>(json['vocabCount']),
+      grammarCount: serializer.fromJson<int>(json['grammarCount']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'dateKey': serializer.toJson<String>(dateKey),
+      'vocabCount': serializer.toJson<int>(vocabCount),
+      'grammarCount': serializer.toJson<int>(grammarCount),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+    };
+  }
+
+  DailyStudyLogRow copyWith({
+    String? dateKey,
+    int? vocabCount,
+    int? grammarCount,
+    DateTime? updatedAt,
+    bool? isDirty,
+  }) => DailyStudyLogRow(
+    dateKey: dateKey ?? this.dateKey,
+    vocabCount: vocabCount ?? this.vocabCount,
+    grammarCount: grammarCount ?? this.grammarCount,
+    updatedAt: updatedAt ?? this.updatedAt,
+    isDirty: isDirty ?? this.isDirty,
+  );
+  DailyStudyLogRow copyWithCompanion(DailyStudyLogsCompanion data) {
+    return DailyStudyLogRow(
+      dateKey: data.dateKey.present ? data.dateKey.value : this.dateKey,
+      vocabCount: data.vocabCount.present
+          ? data.vocabCount.value
+          : this.vocabCount,
+      grammarCount: data.grammarCount.present
+          ? data.grammarCount.value
+          : this.grammarCount,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyStudyLogRow(')
+          ..write('dateKey: $dateKey, ')
+          ..write('vocabCount: $vocabCount, ')
+          ..write('grammarCount: $grammarCount, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('isDirty: $isDirty')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(dateKey, vocabCount, grammarCount, updatedAt, isDirty);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyStudyLogRow &&
+          other.dateKey == this.dateKey &&
+          other.vocabCount == this.vocabCount &&
+          other.grammarCount == this.grammarCount &&
+          other.updatedAt == this.updatedAt &&
+          other.isDirty == this.isDirty);
+}
+
+class DailyStudyLogsCompanion extends UpdateCompanion<DailyStudyLogRow> {
+  final Value<String> dateKey;
+  final Value<int> vocabCount;
+  final Value<int> grammarCount;
+  final Value<DateTime> updatedAt;
+  final Value<bool> isDirty;
+  final Value<int> rowid;
+  const DailyStudyLogsCompanion({
+    this.dateKey = const Value.absent(),
+    this.vocabCount = const Value.absent(),
+    this.grammarCount = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyStudyLogsCompanion.insert({
+    required String dateKey,
+    this.vocabCount = const Value.absent(),
+    this.grammarCount = const Value.absent(),
+    required DateTime updatedAt,
+    this.isDirty = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : dateKey = Value(dateKey),
+       updatedAt = Value(updatedAt);
+  static Insertable<DailyStudyLogRow> custom({
+    Expression<String>? dateKey,
+    Expression<int>? vocabCount,
+    Expression<int>? grammarCount,
+    Expression<DateTime>? updatedAt,
+    Expression<bool>? isDirty,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (dateKey != null) 'date_key': dateKey,
+      if (vocabCount != null) 'vocab_count': vocabCount,
+      if (grammarCount != null) 'grammar_count': grammarCount,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyStudyLogsCompanion copyWith({
+    Value<String>? dateKey,
+    Value<int>? vocabCount,
+    Value<int>? grammarCount,
+    Value<DateTime>? updatedAt,
+    Value<bool>? isDirty,
+    Value<int>? rowid,
+  }) {
+    return DailyStudyLogsCompanion(
+      dateKey: dateKey ?? this.dateKey,
+      vocabCount: vocabCount ?? this.vocabCount,
+      grammarCount: grammarCount ?? this.grammarCount,
+      updatedAt: updatedAt ?? this.updatedAt,
+      isDirty: isDirty ?? this.isDirty,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (dateKey.present) {
+      map['date_key'] = Variable<String>(dateKey.value);
+    }
+    if (vocabCount.present) {
+      map['vocab_count'] = Variable<int>(vocabCount.value);
+    }
+    if (grammarCount.present) {
+      map['grammar_count'] = Variable<int>(grammarCount.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyStudyLogsCompanion(')
+          ..write('dateKey: $dateKey, ')
+          ..write('vocabCount: $vocabCount, ')
+          ..write('grammarCount: $grammarCount, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3017,6 +3872,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $GrammarAttemptsTable grammarAttempts = $GrammarAttemptsTable(
     this,
   );
+  late final $UserPreferencesRecordsTable userPreferencesRecords =
+      $UserPreferencesRecordsTable(this);
+  late final $DailyStudyLogsTable dailyStudyLogs = $DailyStudyLogsTable(this);
   late final Index idxWordsLevel = Index(
     'idx_words_level',
     'CREATE INDEX idx_words_level ON words (level)',
@@ -3045,12 +3903,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_grammar_attempts_is_dirty',
     'CREATE INDEX idx_grammar_attempts_is_dirty ON grammar_attempts (is_dirty)',
   );
+  late final Index idxDailyStudyLogsIsDirty = Index(
+    'idx_daily_study_logs_is_dirty',
+    'CREATE INDEX idx_daily_study_logs_is_dirty ON daily_study_logs (is_dirty)',
+  );
   late final VocabDao vocabDao = VocabDao(this as AppDatabase);
   late final GrammarDao grammarDao = GrammarDao(this as AppDatabase);
   late final StudyProgressDao studyProgressDao = StudyProgressDao(
     this as AppDatabase,
   );
   late final ContentSyncDao contentSyncDao = ContentSyncDao(
+    this as AppDatabase,
+  );
+  late final UserActivityDao userActivityDao = UserActivityDao(
     this as AppDatabase,
   );
   @override
@@ -3064,6 +3929,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     sentenceWordLinks,
     studyProgressRecords,
     grammarAttempts,
+    userPreferencesRecords,
+    dailyStudyLogs,
     idxWordsLevel,
     idxWordsHeadword,
     idxGrammarCategory,
@@ -3071,6 +3938,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxStudyProgressDueAt,
     idxStudyProgressIsDirty,
     idxGrammarAttemptsIsDirty,
+    idxDailyStudyLogsIsDirty,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5478,6 +6346,484 @@ typedef $$GrammarAttemptsTableProcessedTableManager =
       GrammarAttempt,
       PrefetchHooks Function({bool sentenceId})
     >;
+typedef $$UserPreferencesRecordsTableCreateCompanionBuilder =
+    UserPreferencesRecordsCompanion Function({
+      required String id,
+      required String selectedWordLevelsJson,
+      Value<bool> hideMasteredWords,
+      required String selectedGrammarCategoriesJson,
+      required DateTime updatedAt,
+      Value<bool> isDirty,
+      Value<int> rowid,
+    });
+typedef $$UserPreferencesRecordsTableUpdateCompanionBuilder =
+    UserPreferencesRecordsCompanion Function({
+      Value<String> id,
+      Value<String> selectedWordLevelsJson,
+      Value<bool> hideMasteredWords,
+      Value<String> selectedGrammarCategoriesJson,
+      Value<DateTime> updatedAt,
+      Value<bool> isDirty,
+      Value<int> rowid,
+    });
+
+class $$UserPreferencesRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $UserPreferencesRecordsTable> {
+  $$UserPreferencesRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectedWordLevelsJson => $composableBuilder(
+    column: $table.selectedWordLevelsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hideMasteredWords => $composableBuilder(
+    column: $table.hideMasteredWords,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectedGrammarCategoriesJson => $composableBuilder(
+    column: $table.selectedGrammarCategoriesJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UserPreferencesRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $UserPreferencesRecordsTable> {
+  $$UserPreferencesRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectedWordLevelsJson => $composableBuilder(
+    column: $table.selectedWordLevelsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hideMasteredWords => $composableBuilder(
+    column: $table.hideMasteredWords,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectedGrammarCategoriesJson =>
+      $composableBuilder(
+        column: $table.selectedGrammarCategoriesJson,
+        builder: (column) => ColumnOrderings(column),
+      );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UserPreferencesRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UserPreferencesRecordsTable> {
+  $$UserPreferencesRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get selectedWordLevelsJson => $composableBuilder(
+    column: $table.selectedWordLevelsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get hideMasteredWords => $composableBuilder(
+    column: $table.hideMasteredWords,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get selectedGrammarCategoriesJson =>
+      $composableBuilder(
+        column: $table.selectedGrammarCategoriesJson,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+}
+
+class $$UserPreferencesRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UserPreferencesRecordsTable,
+          UserPreferencesRecord,
+          $$UserPreferencesRecordsTableFilterComposer,
+          $$UserPreferencesRecordsTableOrderingComposer,
+          $$UserPreferencesRecordsTableAnnotationComposer,
+          $$UserPreferencesRecordsTableCreateCompanionBuilder,
+          $$UserPreferencesRecordsTableUpdateCompanionBuilder,
+          (
+            UserPreferencesRecord,
+            BaseReferences<
+              _$AppDatabase,
+              $UserPreferencesRecordsTable,
+              UserPreferencesRecord
+            >,
+          ),
+          UserPreferencesRecord,
+          PrefetchHooks Function()
+        > {
+  $$UserPreferencesRecordsTableTableManager(
+    _$AppDatabase db,
+    $UserPreferencesRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserPreferencesRecordsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$UserPreferencesRecordsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$UserPreferencesRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> selectedWordLevelsJson = const Value.absent(),
+                Value<bool> hideMasteredWords = const Value.absent(),
+                Value<String> selectedGrammarCategoriesJson =
+                    const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserPreferencesRecordsCompanion(
+                id: id,
+                selectedWordLevelsJson: selectedWordLevelsJson,
+                hideMasteredWords: hideMasteredWords,
+                selectedGrammarCategoriesJson: selectedGrammarCategoriesJson,
+                updatedAt: updatedAt,
+                isDirty: isDirty,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String selectedWordLevelsJson,
+                Value<bool> hideMasteredWords = const Value.absent(),
+                required String selectedGrammarCategoriesJson,
+                required DateTime updatedAt,
+                Value<bool> isDirty = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserPreferencesRecordsCompanion.insert(
+                id: id,
+                selectedWordLevelsJson: selectedWordLevelsJson,
+                hideMasteredWords: hideMasteredWords,
+                selectedGrammarCategoriesJson: selectedGrammarCategoriesJson,
+                updatedAt: updatedAt,
+                isDirty: isDirty,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $UserPreferencesRecordsTable,
+                    UserPreferencesRecord
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $UserPreferencesRecordsTable,
+                    UserPreferencesRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UserPreferencesRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UserPreferencesRecordsTable,
+      UserPreferencesRecord,
+      $$UserPreferencesRecordsTableFilterComposer,
+      $$UserPreferencesRecordsTableOrderingComposer,
+      $$UserPreferencesRecordsTableAnnotationComposer,
+      $$UserPreferencesRecordsTableCreateCompanionBuilder,
+      $$UserPreferencesRecordsTableUpdateCompanionBuilder,
+      (
+        UserPreferencesRecord,
+        BaseReferences<
+          _$AppDatabase,
+          $UserPreferencesRecordsTable,
+          UserPreferencesRecord
+        >,
+      ),
+      UserPreferencesRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$DailyStudyLogsTableCreateCompanionBuilder =
+    DailyStudyLogsCompanion Function({
+      required String dateKey,
+      Value<int> vocabCount,
+      Value<int> grammarCount,
+      required DateTime updatedAt,
+      Value<bool> isDirty,
+      Value<int> rowid,
+    });
+typedef $$DailyStudyLogsTableUpdateCompanionBuilder =
+    DailyStudyLogsCompanion Function({
+      Value<String> dateKey,
+      Value<int> vocabCount,
+      Value<int> grammarCount,
+      Value<DateTime> updatedAt,
+      Value<bool> isDirty,
+      Value<int> rowid,
+    });
+
+class $$DailyStudyLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyStudyLogsTable> {
+  $$DailyStudyLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get dateKey => $composableBuilder(
+    column: $table.dateKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get vocabCount => $composableBuilder(
+    column: $table.vocabCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get grammarCount => $composableBuilder(
+    column: $table.grammarCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DailyStudyLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyStudyLogsTable> {
+  $$DailyStudyLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get dateKey => $composableBuilder(
+    column: $table.dateKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get vocabCount => $composableBuilder(
+    column: $table.vocabCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get grammarCount => $composableBuilder(
+    column: $table.grammarCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DailyStudyLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyStudyLogsTable> {
+  $$DailyStudyLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get dateKey =>
+      $composableBuilder(column: $table.dateKey, builder: (column) => column);
+
+  GeneratedColumn<int> get vocabCount => $composableBuilder(
+    column: $table.vocabCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get grammarCount => $composableBuilder(
+    column: $table.grammarCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+}
+
+class $$DailyStudyLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyStudyLogsTable,
+          DailyStudyLogRow,
+          $$DailyStudyLogsTableFilterComposer,
+          $$DailyStudyLogsTableOrderingComposer,
+          $$DailyStudyLogsTableAnnotationComposer,
+          $$DailyStudyLogsTableCreateCompanionBuilder,
+          $$DailyStudyLogsTableUpdateCompanionBuilder,
+          (
+            DailyStudyLogRow,
+            BaseReferences<
+              _$AppDatabase,
+              $DailyStudyLogsTable,
+              DailyStudyLogRow
+            >,
+          ),
+          DailyStudyLogRow,
+          PrefetchHooks Function()
+        > {
+  $$DailyStudyLogsTableTableManager(
+    _$AppDatabase db,
+    $DailyStudyLogsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyStudyLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyStudyLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyStudyLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> dateKey = const Value.absent(),
+                Value<int> vocabCount = const Value.absent(),
+                Value<int> grammarCount = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyStudyLogsCompanion(
+                dateKey: dateKey,
+                vocabCount: vocabCount,
+                grammarCount: grammarCount,
+                updatedAt: updatedAt,
+                isDirty: isDirty,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String dateKey,
+                Value<int> vocabCount = const Value.absent(),
+                Value<int> grammarCount = const Value.absent(),
+                required DateTime updatedAt,
+                Value<bool> isDirty = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyStudyLogsCompanion.insert(
+                dateKey: dateKey,
+                vocabCount: vocabCount,
+                grammarCount: grammarCount,
+                updatedAt: updatedAt,
+                isDirty: isDirty,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DailyStudyLogsTable, DailyStudyLogRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $DailyStudyLogsTable,
+                    DailyStudyLogRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DailyStudyLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyStudyLogsTable,
+      DailyStudyLogRow,
+      $$DailyStudyLogsTableFilterComposer,
+      $$DailyStudyLogsTableOrderingComposer,
+      $$DailyStudyLogsTableAnnotationComposer,
+      $$DailyStudyLogsTableCreateCompanionBuilder,
+      $$DailyStudyLogsTableUpdateCompanionBuilder,
+      (
+        DailyStudyLogRow,
+        BaseReferences<_$AppDatabase, $DailyStudyLogsTable, DailyStudyLogRow>,
+      ),
+      DailyStudyLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5494,4 +6840,11 @@ class $AppDatabaseManager {
       $$StudyProgressRecordsTableTableManager(_db, _db.studyProgressRecords);
   $$GrammarAttemptsTableTableManager get grammarAttempts =>
       $$GrammarAttemptsTableTableManager(_db, _db.grammarAttempts);
+  $$UserPreferencesRecordsTableTableManager get userPreferencesRecords =>
+      $$UserPreferencesRecordsTableTableManager(
+        _db,
+        _db.userPreferencesRecords,
+      );
+  $$DailyStudyLogsTableTableManager get dailyStudyLogs =>
+      $$DailyStudyLogsTableTableManager(_db, _db.dailyStudyLogs);
 }

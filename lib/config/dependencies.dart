@@ -5,6 +5,8 @@ import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
 import 'package:k_voca_3000/data/repositories/grammar/grammar_repository_local.dart';
 import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository.dart';
 import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository_local.dart';
+import 'package:k_voca_3000/data/repositories/user_activity/user_activity_repository.dart';
+import 'package:k_voca_3000/data/repositories/user_activity/user_activity_repository_local.dart';
 import 'package:k_voca_3000/data/repositories/vocab/vocab_repository.dart';
 import 'package:k_voca_3000/data/repositories/vocab/vocab_repository_local.dart';
 import 'package:k_voca_3000/data/services/local/asset_bundle_loader_service.dart';
@@ -12,9 +14,11 @@ import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart'
 import 'package:k_voca_3000/data/services/local/database/app_database.dart';
 import 'package:k_voca_3000/data/services/local/grammar_local_service.dart';
 import 'package:k_voca_3000/data/services/local/study_progress_local_service.dart';
+import 'package:k_voca_3000/data/services/local/user_activity_local_service.dart';
 import 'package:k_voca_3000/data/services/local/vocab_local_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
+import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_config.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_scheduler_use_case.dart';
 import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
@@ -59,6 +63,14 @@ final Provider<ContentSyncLocalService> contentSyncLocalServiceProvider =
     Provider<ContentSyncLocalService>(
       (ref) => ContentSyncLocalService(
         contentSyncDao: ref.watch(appDatabaseProvider).contentSyncDao,
+      ),
+    );
+
+/// 사용자 학습 옵션·일별 활동 로컬 서비스 Provider.
+final Provider<UserActivityLocalService> userActivityLocalServiceProvider =
+    Provider<UserActivityLocalService>(
+      (ref) => UserActivityLocalService(
+        userActivityDao: ref.watch(appDatabaseProvider).userActivityDao,
       ),
     );
 
@@ -122,6 +134,26 @@ final Provider<ContentSyncRepository> contentSyncRepositoryProvider =
         assetLoader: ref.watch(assetBundleLoaderServiceProvider),
       ),
     );
+
+/// 사용자 학습 옵션 및 일별 학습 잔디 Repository Provider.
+final Provider<UserActivityRepository> userActivityRepositoryProvider =
+    Provider<UserActivityRepository>(
+      (ref) => UserActivityRepositoryLocal(
+        localService: ref.watch(userActivityLocalServiceProvider),
+      ),
+    );
+
+/// 최근 12주(84일) 일별 학습 기록 변경을 홈 대시보드에 전파하는 반응형 StreamProvider입니다.
+final StreamProvider<Map<String, DailyStudyLog>> recentDailyLogsStreamProvider =
+    StreamProvider<Map<String, DailyStudyLog>>((ref) {
+      final today = DateTime.now();
+      final minDate = DateTime(today.year, today.month, today.day)
+          .subtract(const Duration(days: 119));
+      final minDateKey = DailyStudyLog.formatDateKey(minDate);
+      return ref
+          .watch(userActivityRepositoryProvider)
+          .watchDailyLogsSince(minDateKey);
+    });
 
 // ---------------------------------------------------------------------------
 // Domain Use Cases
