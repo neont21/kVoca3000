@@ -4,58 +4,64 @@
 
 ## 주요 기능
 
+### 홈 대시보드 및 어휘 탐색
+- 최근 16주 학습 기록 히트맵(단어 20개 ≈ 구문 5문장 = 1세트 기준 5단계 강도, 오늘 학습 진행률, 연속 학습일)
+- 수준별 어휘 진도 카드 및 수준별 사전순 어휘 목록(영단어·한국어 뜻 실시간 검색, 이해도 상태 필터링)
+- 단어 상세 바텀시트에서 발음기호(IPA), 전체 품사·뜻, 예문 확인 및 이해도 즉시 변경
+
 ### Track 1: 수준별 단어 학습
-- 교육부 고시 기준에 따라 초등 권장(800), 중·고 공통(1,200), 고교 선택(1,000)으로 범위 필터링
-- 3,000단어 범위 안의 어휘로만 구성한 예문 제공
-- FSRS(Free Spaced Repetition Scheduler) 알고리즘 기반 복습 간격 계산
+- 교육부 고시 기준 초등 권장(800), 중·고 공통(1,200), 고교 선택(1,000) 범위 필터링 (학습 세션 진행 중 수준 필터 잠금)
+- 플래시카드 및 4지선다 객관식 퀴즈(정답 후 3단계 확신도 평가), 미해결 오답 복습, `확실한 단어 숨기기` 옵션
+- 3,000단어 범위 안의 어휘로만 구성한 예문 제공 및 FSRS-5 알고리즘 기반 복습 간격 계산
 
 ### Track 2: 단어 연계 구문·문법 학습
-- Track 1에서 학습했거나 오답 처리한 단어를 우선 노출하는 수능형 복문 출제
-- 고교 문법 8대 카테고리별 필터링
-- 주어, 동사, 목적어·보어, 수식어구를 구분해 보는 끊어 읽기 토글
+- Track 1에서 학습했거나 오답 처리한 단어를 우선 노출하는 교육부 공식 문법 구문 출제
+- 주어(S), 동사(V), 목적어·보어(O/C), 수식어구를 단어 단위로 직접 표시하는 끊어 읽기 하이라이트 퀴즈 및 청크 단위 오답 이유 자동 해설
+- 고교 문법 8대 카테고리 필터링 및 미해결 오답 구문 복습
 
 ### 오프라인 지원 및 동기화
-- Android, iOS, Web 모두 로컬 데이터베이스 기반으로 오프라인에서 동작
-- 어휘·예문 번들 버전을 비교해 백그라운드에서 데이터 갱신
-- 로그인 시 개인 학습 기록을 클라우드와 동기화
+- Android, iOS, Web 모두 Drift 로컬 데이터베이스 기반으로 오프라인에서 동작
+- 어휘·예문 번들 버전 및 SHA-256 검증을 통한 자동 데이터 갱신
+- 로그인 시 개인 학습 진도, 구문 풀이 기록, 학습 옵션 및 일일 학습 기록을 클라우드와 동기화
 
 ## 기술 스택
 
-- **Flutter** (Dart SDK `^3.13.7`)
+- **Flutter `3.50.1`** (FVM, Dart SDK `^3.13.7`, `material_ui`)
 - **아키텍처:** [Flutter App Architecture](https://docs.flutter.dev/app-architecture) 기반 계층 분리 (UI / Domain / Data)
 - **상태 관리 및 의존성 주입:** `flutter_riverpod` (`Notifier`, `AsyncNotifier`)
 - **라우팅:** `go_router`
 - **로컬 데이터베이스:** `drift`, `drift_flutter` (모바일 SQLite FFI, 웹 `sqlite3.wasm`)
 - **클라우드 동기화:** Firebase Authentication, Cloud Firestore, Firebase Storage
-- **데이터 파이프라인:** Python (원천 어휘 추출, 오픈소스 사전 매핑, 어휘 범위 검증)
+- **데이터 파이프라인:** Python (`uv`, `spaCy` 구문 분석, 오픈소스 사전 매핑, 어휘 통제율 100% 검증)
 
 ## 디렉토리 구조
 
 ```text
 k_voca_3000/
 ├── assets/
-│   └── data/             # 정제된 어휘·구문 JSON 번들
-├── scripts/              # Python 데이터 수집·정제·검증 스크립트
+│   └── data/             # 정제된 어휘·구문 JSON 번들 (manifest, words_3000, grammar_sentences)
+├── scripts/              # Python 데이터 수집·정제·검증 파이프라인
 ├── lib/
 │   ├── config/           # 환경 설정, 상수, 의존성 구성
 │   ├── routing/          # go_router 라우팅 및 경로 정의
 │   ├── data/
 │   │   ├── repositories/ # Repository 인터페이스 및 구현체 (데이터 소스 조합, 모델 매핑, 동기화 정책)
-│   │   └── services/     # 인프라 래퍼 (Drift 로컬 DB, 에셋 로더, Firebase 연동)
+│   │   └── services/     # 인프라 래퍼 (Drift 로컬 DB·DAO, 에셋 로더, Firebase 연동)
 │   ├── domain/
-│   │   ├── models/       # 도메인 모델 (Word, GrammarSentence, ChunkToken, StudyProgress)
-│   │   └── use_cases/    # FSRS 스케줄러, Track 1·2 연계 추천 로직
+│   │   ├── models/       # 도메인 모델 (Word, GrammarSentence, ChunkToken, StudyProgress, UserActivity)
+│   │   └── use_cases/    # FSRS-5 스케줄러, Track 1·2 연계 추천 로직
 │   ├── ui/
 │   │   ├── core/         # 디자인 시스템(themes), 공통 위젯(ui)
-│   │   ├── home/         # 대시보드
-│   │   ├── vocab_track/  # Track 1: 수준별 단어 학습
-│   │   └── grammar_track/# Track 2: 구문·문법 학습
-│   ├── utils/            # 전 계층 공용 유틸리티 (Result 타입 등)
+│   │   ├── home/         # 홈 대시보드 (16주 학습 기록 히트맵, 수준별 진도)
+│   │   ├── vocab_list/   # 수준별 사전순 어휘 목록, 검색 및 상세/이해도 변경 시트
+│   │   ├── vocab_track/  # Track 1: 수준별 단어 학습 (플래시카드·4지선다 퀴즈)
+│   │   └── grammar_track/# Track 2: 구문·문법 학습 (단어 단위 끊어 읽기 퀴즈)
+│   ├── utils/            # 전 계층 공용 유틸리티 (Result 타입, AppException 등)
 │   └── main.dart
 └── test/                 # 단위 테스트 및 위젯 테스트
 ```
 
 ## 데이터 출처
 
-- **어휘 목록:** [대한민국 교육부 고시 제2022-33호 \[별책 14\] 《영어과 교육과정》](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458) [별표 3] 기본 어휘 목록
-- **사전 및 발음 데이터:** 상업용 사전 크롤링 없이 오픈소스·오픈 라이선스 데이터셋만 사용
+- **어휘·문법 목록:** [대한민국 교육부 고시 제2022-33호 \[별책 14\] 《영어과 교육과정》](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458) [별표 3] 기본 어휘 목록 및 [별표 2] 언어 형식
+- **사전·발음·예문 데이터:** 상업용 사전 크롤링 없이 오픈 라이선스 데이터셋(한국어·영어 Wiktionary CC-BY-SA 3.0, `ipa-dict` MIT, Tatoeba CC-BY 2.0) 및 3,000단어 전수 검수 보완 사전 사용
