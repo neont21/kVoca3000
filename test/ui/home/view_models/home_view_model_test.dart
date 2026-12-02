@@ -4,9 +4,11 @@ import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository.dart';
 import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
 import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository.dart';
+import 'package:k_voca_3000/data/repositories/user_activity/user_activity_repository.dart';
 import 'package:k_voca_3000/data/repositories/vocab/vocab_repository.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
+import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_view_model.dart';
 import 'package:k_voca_3000/utils/result.dart';
@@ -22,17 +24,22 @@ final class _MockStudyProgressRepository extends Mock
 
 final class _MockGrammarRepository extends Mock implements GrammarRepository {}
 
+final class _MockUserActivityRepository extends Mock
+    implements UserActivityRepository {}
+
 void main() {
   late _MockContentSyncRepository syncRepository;
   late _MockVocabRepository vocabRepository;
   late _MockStudyProgressRepository progressRepository;
   late _MockGrammarRepository grammarRepository;
+  late _MockUserActivityRepository activityRepository;
 
   setUp(() {
     syncRepository = _MockContentSyncRepository();
     vocabRepository = _MockVocabRepository();
     progressRepository = _MockStudyProgressRepository();
     grammarRepository = _MockGrammarRepository();
+    activityRepository = _MockUserActivityRepository();
   });
 
   test('HomeViewModel이 수준별 진도, 복습 도래 수, 추천 구문 수를 정확히 집계한다', () async {
@@ -108,12 +115,39 @@ void main() {
       () => grammarRepository.getAllAttemptsBySentenceId(),
     ).thenAnswer((_) async => const Result.ok(<String, GrammarAttempt>{}));
 
+    final localNow = DateTime.now();
+    final today = DateTime(localNow.year, localNow.month, localNow.day);
+    final yesterday = today.subtract(const Duration(days: 1));
+    final todayKey = DailyStudyLog.formatDateKey(today);
+    final yesterdayKey = DailyStudyLog.formatDateKey(yesterday);
+    final mockDailyLogs = <String, DailyStudyLog>{
+      todayKey: DailyStudyLog(
+        dateKey: todayKey,
+        vocabCount: 16,
+        grammarCount: 2,
+        updatedAt: now,
+      ),
+      yesterdayKey: DailyStudyLog(
+        dateKey: yesterdayKey,
+        vocabCount: 20,
+        grammarCount: 0,
+        updatedAt: now,
+      ),
+    };
+    when(
+      () => activityRepository.getDailyLogsSince(any()),
+    ).thenAnswer((_) async => Result.ok(mockDailyLogs));
+    when(
+      () => activityRepository.watchDailyLogsSince(any()),
+    ).thenAnswer((_) => Stream<Map<String, DailyStudyLog>>.value(mockDailyLogs));
+
     final container = ProviderContainer(
       overrides: [
         contentSyncRepositoryProvider.overrideWithValue(syncRepository),
         vocabRepositoryProvider.overrideWithValue(vocabRepository),
         studyProgressRepositoryProvider.overrideWithValue(progressRepository),
         grammarRepositoryProvider.overrideWithValue(grammarRepository),
+        userActivityRepositoryProvider.overrideWithValue(activityRepository),
       ],
     );
     addTearDown(container.dispose);
@@ -126,5 +160,13 @@ void main() {
     expect(state.totalStudiedWords, 1);
     expect(state.levelSummaries.first.level, WordLevel.elementary);
     expect(state.levelSummaries.first.progressRatio, 1.0);
+    expect(state.todayVocabCount, 16);
+    expect(state.todayGrammarCount, 2);
+    // 16 + (2 * 4) = 24점 -> 1세트 달성(2단계), 어제+오늘 연속 2일
+    expect(state.hasMetDailyGoal, isTrue);
+    expect(state.currentStreakDays, 2);
+    expect(state.heatmapDays.length, 112);
+    final todayCell = state.heatmapDays.firstWhere((day) => day.isToday);
+    expect(todayCell.heatmapLevel, 2);
   });
 }

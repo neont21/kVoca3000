@@ -23,6 +23,9 @@ abstract final class AppDimensions {
   /// 초대형 간격 (32pt) — 플래시카드 상하 여유 공간, 빈 상태 뷰 여백.
   static const double spacingDoubleExtraLarge = 32;
 
+  /// 초소형 모서리 곡률 (4pt) — 학습 잔디 히트맵 셀.
+  static const double radiusExtraSmall = 4;
+
   /// 소형 모서리 곡률 (8pt) — 인라인 구문 하이라이트 배지.
   static const double radiusSmall = 8;
 
@@ -63,6 +66,9 @@ abstract final class AppDimensions {
   );
 
   /// 기본 BorderRadius 프리셋.
+  static const BorderRadius borderRadiusExtraSmall = BorderRadius.all(
+    Radius.circular(radiusExtraSmall),
+  );
   static const BorderRadius borderRadiusSmall = BorderRadius.all(
     Radius.circular(radiusSmall),
   );

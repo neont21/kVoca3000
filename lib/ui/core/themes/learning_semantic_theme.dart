@@ -27,6 +27,11 @@ final class LearningSemanticTheme extends ThemeExtension<LearningSemanticTheme> 
     required this.correctContainer,
     required this.incorrectForeground,
     required this.incorrectContainer,
+    required this.heatmapLevel0,
+    required this.heatmapLevel1,
+    required this.heatmapLevel2,
+    required this.heatmapLevel3,
+    required this.heatmapLevel4,
   });
 
   /// 현재 [colorScheme]의 밝기(라이트/다크)에 조화된 도메인 시맨틱 색상 토큰을 생성합니다.
@@ -68,6 +73,20 @@ final class LearningSemanticTheme extends ThemeExtension<LearningSemanticTheme> 
       correctContainer: successScheme.primaryContainer,
       incorrectForeground: colorScheme.onErrorContainer,
       incorrectContainer: colorScheme.errorContainer,
+      // 홈 대시보드 12주 학습 잔디 히트맵 5단계 강도
+      heatmapLevel0: colorScheme.surfaceContainerHighest,
+      heatmapLevel1: successScheme.primaryContainer,
+      heatmapLevel2: _lerpColor(
+        successScheme.primaryContainer,
+        successScheme.primary,
+        0.45,
+      ),
+      heatmapLevel3: _lerpColor(
+        successScheme.primaryContainer,
+        successScheme.primary,
+        0.78,
+      ),
+      heatmapLevel4: successScheme.primary,
     );
   }
 
@@ -92,6 +111,23 @@ final class LearningSemanticTheme extends ThemeExtension<LearningSemanticTheme> 
   final Color incorrectForeground;
   final Color incorrectContainer;
 
+  final Color heatmapLevel0;
+  final Color heatmapLevel1;
+  final Color heatmapLevel2;
+  final Color heatmapLevel3;
+  final Color heatmapLevel4;
+
+  /// 히트맵 단계(0~4)에 대응하는 시맨틱 색상을 반환합니다.
+  Color heatmapColorForLevel(int level) {
+    return switch (level) {
+      <= 0 => heatmapLevel0,
+      1 => heatmapLevel1,
+      2 => heatmapLevel2,
+      3 => heatmapLevel3,
+      _ => heatmapLevel4,
+    };
+  }
+
   @override
   LearningSemanticTheme copyWith({
     Color? ratingAgainForeground,
@@ -112,6 +148,11 @@ final class LearningSemanticTheme extends ThemeExtension<LearningSemanticTheme> 
     Color? correctContainer,
     Color? incorrectForeground,
     Color? incorrectContainer,
+    Color? heatmapLevel0,
+    Color? heatmapLevel1,
+    Color? heatmapLevel2,
+    Color? heatmapLevel3,
+    Color? heatmapLevel4,
   }) {
     return LearningSemanticTheme(
       ratingAgainForeground:
@@ -138,6 +179,11 @@ final class LearningSemanticTheme extends ThemeExtension<LearningSemanticTheme> 
       correctContainer: correctContainer ?? this.correctContainer,
       incorrectForeground: incorrectForeground ?? this.incorrectForeground,
       incorrectContainer: incorrectContainer ?? this.incorrectContainer,
+      heatmapLevel0: heatmapLevel0 ?? this.heatmapLevel0,
+      heatmapLevel1: heatmapLevel1 ?? this.heatmapLevel1,
+      heatmapLevel2: heatmapLevel2 ?? this.heatmapLevel2,
+      heatmapLevel3: heatmapLevel3 ?? this.heatmapLevel3,
+      heatmapLevel4: heatmapLevel4 ?? this.heatmapLevel4,
     );
   }
 
@@ -238,6 +284,31 @@ final class LearningSemanticTheme extends ThemeExtension<LearningSemanticTheme> 
       incorrectContainer: _lerpColor(
         incorrectContainer,
         other.incorrectContainer,
+        interpolationFactor,
+      ),
+      heatmapLevel0: _lerpColor(
+        heatmapLevel0,
+        other.heatmapLevel0,
+        interpolationFactor,
+      ),
+      heatmapLevel1: _lerpColor(
+        heatmapLevel1,
+        other.heatmapLevel1,
+        interpolationFactor,
+      ),
+      heatmapLevel2: _lerpColor(
+        heatmapLevel2,
+        other.heatmapLevel2,
+        interpolationFactor,
+      ),
+      heatmapLevel3: _lerpColor(
+        heatmapLevel3,
+        other.heatmapLevel3,
+        interpolationFactor,
+      ),
+      heatmapLevel4: _lerpColor(
+        heatmapLevel4,
+        other.heatmapLevel4,
         interpolationFactor,
       ),
     );
