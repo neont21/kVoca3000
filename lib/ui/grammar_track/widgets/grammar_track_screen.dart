@@ -57,13 +57,37 @@ final class _GrammarTrackBody extends ConsumerWidget {
             onApply: notifier.applyCategories,
             onSelectAll: notifier.selectAllCategories,
           ),
+          const SizedBox(height: AppDimensions.spacingSmall),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilterChip(
+              selected: session.onlyWrongSentences,
+              label: Text(
+                session.wrongSentenceCount > 0
+                    ? '오답 복습 (${session.wrongSentenceCount})'
+                    : '오답 복습',
+              ),
+              onSelected: (_) => notifier.toggleWrongOnlyFilter(),
+            ),
+          ),
           const SizedBox(height: AppDimensions.spacingMedium),
           if (currentItem == null)
-            const Expanded(
+            Expanded(
               child: EmptyStateView(
                 icon: Icons.menu_book_outlined,
-                title: '표시할 구문 예문이 없습니다',
-                subtitle: '다른 문법 카테고리를 선택하거나 어휘 번들 상태를 확인해 주세요.',
+                title: session.onlyWrongSentences
+                    ? '오답 복습할 구문이 없습니다'
+                    : '표시할 구문 예문이 없습니다',
+                subtitle: session.onlyWrongSentences
+                    ? '선택한 문법 범위에서 틀린 기록이 있는 구문이 아직 없습니다.'
+                    : '다른 문법 카테고리를 선택하거나 어휘 번들 상태를 확인해 주세요.',
+                action: session.onlyWrongSentences
+                    ? FilledButton.icon(
+                        onPressed: notifier.toggleWrongOnlyFilter,
+                        icon: const Icon(Icons.arrow_back_rounded),
+                        label: const Text('전체 구문으로 돌아가기'),
+                      )
+                    : null,
               ),
             )
           else

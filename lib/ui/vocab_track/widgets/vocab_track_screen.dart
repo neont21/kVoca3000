@@ -55,6 +55,7 @@ final class _VocabTrackBody extends ConsumerWidget {
           LevelFilterBar(
             selectedLevels: session.selectedLevels,
             onToggle: notifier.toggleLevelFilter,
+            isLevelFilterLocked: session.isSessionInProgress,
             onlyWrongWords: session.onlyWrongWords,
             wrongWordCount: session.wrongWordCount,
             onToggleWrongOnly: notifier.toggleWrongOnlyFilter,

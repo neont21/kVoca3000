@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
+import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/utils/result.dart';
@@ -28,6 +29,18 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
 
   @override
   Future<VocabTrackUiState> build() async {
+    final activityRepository = ref.read(userActivityRepositoryProvider);
+    final preferencesResult = await activityRepository.getPreferences();
+    switch (preferencesResult) {
+      case Ok(:final value):
+        if (value.selectedWordLevels.isNotEmpty) {
+          _selectedLevels = value.selectedWordLevels.toSet();
+        }
+        _hideMasteredWords = value.hideMasteredWords;
+      case Error():
+        // 옵션 조회 실패 시 기본값(전체 수준, 숨기기 꺼짐)으로 안전하게 진행합니다.
+        break;
+    }
     return _buildSession(levels: _selectedLevels, allowFreeReview: false);
   }
 
@@ -40,19 +53,34 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     );
   }
 
-  /// `확실함`/`쉬움`으로 평가한 단어를 향후 학습에서 완전히 숨기는 옵션을 토글합니다.
+  /// `확실함`/`쉬움`으로 평가한 단어를 향후 학습에서 완전히 숨기는 옵션을 토글하고 영구 저장합니다.
+  ///
+  /// 학습 세션 진행 중에는 현재 큐와 프로그레스바가 초기화되지 않도록 설정 플래그만 즉시 반영합니다.
   Future<void> toggleHideMasteredWords() async {
     _hideMasteredWords = !_hideMasteredWords;
+    await _persistVocabPreferences();
+
+    final currentState = state.value;
+    if (currentState != null && currentState.isSessionInProgress) {
+      state = AsyncValue.data(
+        currentState.copyWith(hideMasteredWords: _hideMasteredWords),
+      );
+      return;
+    }
+
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
       () => _buildSession(levels: _selectedLevels, allowFreeReview: false),
     );
   }
 
-  /// 수준 범위 필터 [level]을 토글하고 세션을 재구성합니다.
+  /// 수준 범위 필터 [level]을 토글해 영구 저장하고 세션을 재구성합니다.
   ///
-  /// 최소 1개 이상의 수준이 항상 선택되도록 마지막 남은 필터 해제는 무시합니다.
+  /// 학습 세션이 이미 진행 중이거나 마지막 남은 필터를 해제하려는 경우 무시합니다.
   Future<void> toggleLevelFilter(WordLevel level) async {
+    if (state.value?.isSessionInProgress ?? false) {
+      return;
+    }
     final nextLevels = Set<WordLevel>.of(_selectedLevels);
     if (nextLevels.contains(level)) {
       if (nextLevels.length == 1) {
@@ -63,6 +91,8 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       nextLevels.add(level);
     }
     _selectedLevels = nextLevels;
+    await _persistVocabPreferences();
+
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
       () => _buildSession(levels: _selectedLevels, allowFreeReview: false),
@@ -268,10 +298,46 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     final saveResult = await progressRepository.saveProgress(updatedProgress);
     switch (saveResult) {
       case Ok():
+        final activityResult = await ref
+            .read(userActivityRepositoryProvider)
+            .recordStudyActivity(studiedAt: DateTime.now(), vocabDelta: 1);
+        switch (activityResult) {
+          case Ok():
+            break;
+          case Error():
+            // 일별 활동 로그 기록 실패는 핵심 진도 저장을 막지 않습니다.
+            break;
+        }
         return true;
       case Error(:final error, :final stackTrace):
         state = AsyncValue.error(error, stackTrace ?? StackTrace.current);
         return false;
+    }
+  }
+
+  Future<void> _persistVocabPreferences() async {
+    final activityRepository = ref.read(userActivityRepositoryProvider);
+    final now = DateTime.now().toUtc();
+    final currentResult = await activityRepository.getPreferences();
+    final basePreferences = switch (currentResult) {
+      Ok(:final value) => value,
+      Error() => UserPreferences.defaults(now: now),
+    };
+    final updatedPreferences = basePreferences.copyWith(
+      selectedWordLevels: List<WordLevel>.unmodifiable(_selectedLevels),
+      hideMasteredWords: _hideMasteredWords,
+      updatedAt: now,
+      isDirty: true,
+    );
+    final saveResult = await activityRepository.savePreferences(
+      updatedPreferences,
+    );
+    switch (saveResult) {
+      case Ok():
+        break;
+      case Error():
+        // 옵션 영속화 실패는 현재 화면 상호작용을 차단하지 않습니다.
+        break;
     }
   }
 

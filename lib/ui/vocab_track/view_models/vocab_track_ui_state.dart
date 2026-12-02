@@ -126,6 +126,12 @@ final class VocabTrackUiState {
   /// 세션에 남은 카드가 있는지 여부.
   bool get hasMoreCards => currentCard != null;
 
+  /// 현재 세션에서 1문제 이상 학습을 시작했고 아직 세션을 마치지 않았는지 여부.
+  ///
+  /// 진행 중인 세션의 큐와 프로그레스바가 초기화되지 않도록 단어 수준 필터를 잠글 때 사용합니다.
+  bool get isSessionInProgress =>
+      (completedCount > 0 || hasAnsweredQuiz) && hasMoreCards;
+
   /// 객관식 퀴즈 응답이 완료되었는지 여부.
   bool get hasAnsweredQuiz => selectedOptionIndex != null;
 

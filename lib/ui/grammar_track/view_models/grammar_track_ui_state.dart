@@ -76,6 +76,8 @@ final class GrammarTrackUiState {
   /// [GrammarTrackUiState] 인스턴스를 생성합니다.
   const GrammarTrackUiState({
     required this.selectedCategories,
+    required this.onlyWrongSentences,
+    required this.wrongSentenceCount,
     required this.recommendations,
     required this.currentIndex,
     required this.activeBrush,
@@ -89,6 +91,12 @@ final class GrammarTrackUiState {
 
   /// 현재 선택된 문법 카테고리 필터 (전체 8대 카테고리 기본 선택).
   final Set<GrammarCategory> selectedCategories;
+
+  /// 누적 오답 이력이 있는 구문만 필터링해서 복습하는지 여부.
+  final bool onlyWrongSentences;
+
+  /// 선택 카테고리 내 누적 오답 이력이 있는 구문 수.
+  final int wrongSentenceCount;
 
   /// 현재 학습 큐에 배치된 추천 구문 목록 (미풀이·오답 우선).
   final List<RecommendedGrammarSentence> recommendations;
@@ -136,6 +144,8 @@ final class GrammarTrackUiState {
   /// 변경된 필드만 반영한 새 불변 스냅샷을 생성합니다.
   GrammarTrackUiState copyWith({
     Set<GrammarCategory>? selectedCategories,
+    bool? onlyWrongSentences,
+    int? wrongSentenceCount,
     List<RecommendedGrammarSentence>? recommendations,
     int? currentIndex,
     ChunkHighlightBucket? activeBrush,
@@ -148,6 +158,8 @@ final class GrammarTrackUiState {
   }) {
     return GrammarTrackUiState(
       selectedCategories: selectedCategories ?? this.selectedCategories,
+      onlyWrongSentences: onlyWrongSentences ?? this.onlyWrongSentences,
+      wrongSentenceCount: wrongSentenceCount ?? this.wrongSentenceCount,
       recommendations: recommendations ?? this.recommendations,
       currentIndex: currentIndex ?? this.currentIndex,
       activeBrush: activeBrush ?? this.activeBrush,

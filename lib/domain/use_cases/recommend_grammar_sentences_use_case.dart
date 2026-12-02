@@ -16,6 +16,7 @@ final class RecommendedGrammarSentence {
     required this.matchedStudiedWordIds,
     required this.isUnattempted,
     required this.isMastered,
+    required this.wrongCount,
   });
 
   /// 추천 대상 구문 문장.
@@ -35,6 +36,9 @@ final class RecommendedGrammarSentence {
 
   /// Track 2에서 가장 최근 풀이를 정답으로 완료했는지 여부.
   final bool isMastered;
+
+  /// Track 2에서 이 문장을 틀린 누적 오답 횟수.
+  final int wrongCount;
 }
 
 /// Track 1 단어 학습 기록(오답·학습 완료)을 기반으로 Track 2 구문 문장의
@@ -158,6 +162,7 @@ final class RecommendGrammarSentencesUseCase {
       matchedStudiedWordIds: List<String>.unmodifiable(studiedWordIds),
       isUnattempted: isUnattempted,
       isMastered: isMastered,
+      wrongCount: attempt?.wrongCount ?? 0,
     );
   }
 }

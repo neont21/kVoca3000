@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
+import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/chunk_mistake_explainer.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_ui_state.dart';
@@ -24,6 +25,18 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
 
   @override
   Future<GrammarTrackUiState> build() async {
+    final activityRepository = ref.read(userActivityRepositoryProvider);
+    final preferencesResult = await activityRepository.getPreferences();
+    switch (preferencesResult) {
+      case Ok(:final value):
+        if (value.selectedGrammarCategories.isNotEmpty) {
+          _selectedCategories = value.selectedGrammarCategories.toSet();
+        }
+      case Error():
+        // 옵션 조회 실패 시 기본값(전체 8대 카테고리)으로 안전하게 진행합니다.
+        break;
+    }
+
     // Track 1 학습 또는 백그라운드 동기화로 진도가 변경될 때,
     // 사용자가 현재 문장을 풀이 중이 아닌 경우에만 안전하게 추천 순위를 재계산합니다.
     ref.listen(studyProgressStreamProvider, (previous, next) {
@@ -48,7 +61,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
     );
   }
 
-  /// 사용자가 선택한 문법 카테고리 집합 [categories]를 일괄 적용하고 추천 구문을 다시 불러옵니다.
+  /// 사용자가 선택한 문법 카테고리 집합 [categories]를 영구 저장하고 추천 구문을 다시 불러옵니다.
   ///
   /// 빈 집합이 전달되면 전체 8대 카테고리로 복원합니다.
   Future<void> applyCategories(Set<GrammarCategory> categories) async {
@@ -56,6 +69,8 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
         ? GrammarCategory.values.toSet()
         : Set<GrammarCategory>.of(categories);
     _selectedCategories = normalized;
+    await _persistGrammarPreferences();
+
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(
       () => _loadRecommendations(_selectedCategories),
@@ -280,10 +295,47 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
     );
     switch (saveResult) {
       case Ok():
+        final activityResult = await ref
+            .read(userActivityRepositoryProvider)
+            .recordStudyActivity(studiedAt: DateTime.now(), grammarDelta: 1);
+        switch (activityResult) {
+          case Ok():
+            break;
+          case Error():
+            // 일별 활동 로그 기록 실패는 핵심 구문 풀이 저장을 막지 않습니다.
+            break;
+        }
         return true;
       case Error(:final error, :final stackTrace):
         state = AsyncValue.error(error, stackTrace ?? StackTrace.current);
         return false;
+    }
+  }
+
+  Future<void> _persistGrammarPreferences() async {
+    final activityRepository = ref.read(userActivityRepositoryProvider);
+    final now = DateTime.now().toUtc();
+    final currentResult = await activityRepository.getPreferences();
+    final basePreferences = switch (currentResult) {
+      Ok(:final value) => value,
+      Error() => UserPreferences.defaults(now: now),
+    };
+    final updatedPreferences = basePreferences.copyWith(
+      selectedGrammarCategories: List<GrammarCategory>.unmodifiable(
+        _selectedCategories,
+      ),
+      updatedAt: now,
+      isDirty: true,
+    );
+    final saveResult = await activityRepository.savePreferences(
+      updatedPreferences,
+    );
+    switch (saveResult) {
+      case Ok():
+        break;
+      case Error():
+        // 옵션 영속화 실패는 현재 화면 상호작용을 차단하지 않습니다.
+        break;
     }
   }
 

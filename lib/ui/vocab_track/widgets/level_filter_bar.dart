@@ -9,6 +9,7 @@ final class LevelFilterBar extends StatelessWidget {
     super.key,
     required this.selectedLevels,
     required this.onToggle,
+    this.isLevelFilterLocked = false,
     this.onlyWrongWords = false,
     this.wrongWordCount = 0,
     this.onToggleWrongOnly,
@@ -22,6 +23,9 @@ final class LevelFilterBar extends StatelessWidget {
 
   /// 특정 수준 칩을 탭했을 때 호출할 콜백.
   final ValueChanged<WordLevel> onToggle;
+
+  /// 학습 세션 진행 중 단어 수준 필터 칩을 비활성화할지 여부.
+  final bool isLevelFilterLocked;
 
   /// 미해결 오답 단어만 모아 보는 필터 활성화 여부.
   final bool onlyWrongWords;
@@ -51,7 +55,7 @@ final class LevelFilterBar extends StatelessWidget {
           FilterChip(
             selected: selectedLevels.contains(level),
             label: Text(level.displayLabel),
-            onSelected: (_) => onToggle(level),
+            onSelected: isLevelFilterLocked ? null : (_) => onToggle(level),
           ),
         if (onToggleWrongOnly != null)
           FilterChip(
