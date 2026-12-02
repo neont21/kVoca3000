@@ -112,6 +112,21 @@ final class UserActivityLocalService {
     });
   }
 
+  /// 클라우드에서 내려받은 일별 학습 기록([log])을 로컬 DB에 UPSERT합니다.
+  Future<void> saveDailyLog(DailyStudyLog log) {
+    return _guardDatabase('saveDailyLog', () async {
+      await _userActivityDao.upsertDailyLog(
+        db.DailyStudyLogsCompanion(
+          dateKey: Value(log.dateKey),
+          vocabCount: Value(log.vocabCount),
+          grammarCount: Value(log.grammarCount),
+          updatedAt: Value(log.updatedAt.toUtc()),
+          isDirty: Value(log.isDirty),
+        ),
+      );
+    });
+  }
+
   Future<T> _guardDatabase<T>(
     String operation,
     Future<T> Function() action,

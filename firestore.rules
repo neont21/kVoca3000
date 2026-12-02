@@ -1,0 +1,303 @@
+rules_version = '2';
+
+// ===============================================================
+// 가정된 데이터 모델 — 케이보카 3000 (Firebase 프로젝트: k-voca-3000)
+// ===============================================================
+//
+// 모든 사용자 데이터는 엄격하게 비공개로 관리되며, 인증된 사용자별 경로인
+// `users/{userId}/...` 하위로 격리됩니다 (`request.auth.uid == userId`).
+// 일치하는 규칙이 없는 모든 경로(`users/{userId}` 상위 문서 포함)는
+// 기본적으로 접근이 거부됩니다.
+//
+// 오프라인 우선 로컬 Drift SQLite 동기화를 지원하기 위해 모든 타임스탬프는
+// ISO-8601 UTC 문자열(길이 10..40자)로 저장됩니다. 정규식 검증은
+// ISO-8601 형식만 확인하며, 실제 달력 날짜의 유효성은 검사하지 않습니다.
+//
+// 1. 컬렉션: users/{userId}/studyProgress/{wordId}
+//    문서 ID: wordId (string, 1..64자)
+//    필드:
+//      - wordId: string (필수, 불변, {wordId}와 일치, 1..64자)
+//      - stability: number (필수, 0..1000000) - FSRS-5 기억 안정도
+//      - difficulty: number (필수, 0..10) - FSRS-5 카드 난이도
+//      - elapsedDays: int (필수, 0..100000) - 마지막 복습 이후 경과 일수
+//      - scheduledDays: int (필수, 0..100000) - 예정된 다음 복습 간격(일)
+//      - repetitions: int (필수, 0..1000000) - 누적 복습 횟수
+//      - lapses: int (필수, 0..1000000) - 누적 망각(오답) 횟수
+//      - state: string (필수, 열거형: 'newCard' | 'learning' | 'review' | 'relearning')
+//      - dueAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//      - lastReviewedAt: string | null (선택/nullable, ISO-8601 UTC 문자열, 10..40자)
+//      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//      - isExcluded: bool (필수) - 학습 대기열 제외 여부 플래그
+//
+// 2. 컬렉션: users/{userId}/grammarAttempts/{sentenceId}
+//    문서 ID: sentenceId (string, 1..64자)
+//    필드:
+//      - sentenceId: string (필수, 불변, {sentenceId}와 일치, 1..64자)
+//      - isCorrect: bool (필수) - 최근 풀이 정답 여부
+//      - wrongCount: int (필수, 0..1000000) - 누적 오답 횟수
+//      - lastAttemptedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//
+// 3. 컬렉션: users/{userId}/preferences/{prefId}
+//    문서 ID: 'default' (사용자당 단일 싱글톤 문서)
+//    필드:
+//      - selectedWordLevels: list<string> (필수, 1..3개 항목,
+//          ['elementary', 'common', 'highSchool']의 부분집합)
+//      - hideMasteredWords: bool (필수) - 마스터한 단어 숨김 여부
+//      - selectedGrammarCategories: list<string> (필수, 1..8개 항목,
+//          ['nounsAndPronouns', 'tensesAndModals',
+//          'sentencePatternsAndVoice', 'nonFiniteVerbs',
+//          'comparisonAndDegree', 'relativesAndConjunctions',
+//          'conditionalsAndSpeech', 'specialConstructions']의 부분집합)
+//      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//
+// 4. 컬렉션: users/{userId}/dailyLogs/{dateKey}
+//    문서 ID: dateKey (string, 'YYYY-MM-DD', 10자)
+//    필드:
+//      - dateKey: string (필수, 불변, {dateKey}와 일치, 'YYYY-MM-DD')
+//      - vocabCount: int (필수, 0..5000) - 일일 복습 단어 수
+//      - grammarCount: int (필수, 0..2000) - 일일 풀이 문법 문장 수
+//      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // 헬퍼 함수
+    // ===============================================================
+
+    // 요청자가 Firebase Authentication으로 인증되었는지 확인합니다.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // 인증된 요청자가 해당 사용자 경로의 소유자인지 확인합니다.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // 수신된 문서에 허용된 필드 키만 포함되어 있는지 검증합니다.
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // 수신된 문서에 모든 필수 필드 키가 존재하는지 검증합니다.
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // 수정(update) 요청 시 지정된 불변 필드가 변경되지 않았는지 확인합니다.
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // 문서 ID 필드가 경로 세그먼트와 일치하고 허용 길이 범위 내인지 검증합니다.
+    function isValidDocumentId(value, expectedId) {
+      return value is string &&
+             value == expectedId &&
+             value.size() >= 1 &&
+             value.size() <= 64;
+    }
+
+    // ISO-8601 UTC 날짜/시간 문자열의 형식과 허용 길이 범위를 검증합니다.
+    function isValidIso8601String(value) {
+      return value is string &&
+             value.size() >= 10 &&
+             value.size() <= 40 &&
+             value.matches('^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?(Z|[+-]\\d{2}:\\d{2}))?$');
+    }
+
+    // YYYY-MM-DD 형식의 날짜 키를 검증합니다.
+    function isValidDateKey(value) {
+      return value is string &&
+             value.size() == 10 &&
+             value.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    // ===============================================================
+    // 도메인 검증 함수 (create와 update 양쪽에서 모두 호출)
+    // ===============================================================
+
+    // users/{userId}/studyProgress/{wordId} 문서 페이로드를 검증합니다.
+    function isValidStudyProgress(data, wordId) {
+      let allowedFields = [
+        'wordId',
+        'stability',
+        'difficulty',
+        'elapsedDays',
+        'scheduledDays',
+        'repetitions',
+        'lapses',
+        'state',
+        'dueAt',
+        'lastReviewedAt',
+        'updatedAt',
+        'isExcluded'
+      ];
+      let requiredFields = [
+        'wordId',
+        'stability',
+        'difficulty',
+        'elapsedDays',
+        'scheduledDays',
+        'repetitions',
+        'lapses',
+        'state',
+        'dueAt',
+        'updatedAt',
+        'isExcluded'
+      ];
+      let validStates = ['newCard', 'learning', 'review', 'relearning'];
+
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
+             isValidDocumentId(data.wordId, wordId) &&
+             data.stability is number && data.stability >= 0 && data.stability <= 1000000 &&
+             data.difficulty is number && data.difficulty >= 0 && data.difficulty <= 10 &&
+             data.elapsedDays is int && data.elapsedDays >= 0 && data.elapsedDays <= 100000 &&
+             data.scheduledDays is int && data.scheduledDays >= 0 && data.scheduledDays <= 100000 &&
+             data.repetitions is int && data.repetitions >= 0 && data.repetitions <= 1000000 &&
+             data.lapses is int && data.lapses >= 0 && data.lapses <= 1000000 &&
+             data.state is string && data.state in validStates &&
+             isValidIso8601String(data.dueAt) &&
+             (!('lastReviewedAt' in data) ||
+              data.lastReviewedAt == null ||
+              isValidIso8601String(data.lastReviewedAt)) &&
+             isValidIso8601String(data.updatedAt) &&
+             data.isExcluded is bool;
+    }
+
+    // users/{userId}/grammarAttempts/{sentenceId} 문서 페이로드를 검증합니다.
+    function isValidGrammarAttempt(data, sentenceId) {
+      let fields = [
+        'sentenceId',
+        'isCorrect',
+        'wrongCount',
+        'lastAttemptedAt',
+        'updatedAt'
+      ];
+
+      return hasOnlyAllowedFields(fields) &&
+             hasRequiredFields(fields) &&
+             isValidDocumentId(data.sentenceId, sentenceId) &&
+             data.isCorrect is bool &&
+             data.wrongCount is int && data.wrongCount >= 0 && data.wrongCount <= 1000000 &&
+             isValidIso8601String(data.lastAttemptedAt) &&
+             isValidIso8601String(data.updatedAt);
+    }
+
+    // users/{userId}/preferences/default 문서 페이로드를 검증합니다.
+    function isValidUserPreferences(data) {
+      let fields = [
+        'selectedWordLevels',
+        'hideMasteredWords',
+        'selectedGrammarCategories',
+        'updatedAt'
+      ];
+      let validWordLevels = ['elementary', 'common', 'highSchool'];
+      let validGrammarCategories = [
+        'nounsAndPronouns',
+        'tensesAndModals',
+        'sentencePatternsAndVoice',
+        'nonFiniteVerbs',
+        'comparisonAndDegree',
+        'relativesAndConjunctions',
+        'conditionalsAndSpeech',
+        'specialConstructions'
+      ];
+
+      return hasOnlyAllowedFields(fields) &&
+             hasRequiredFields(fields) &&
+             data.selectedWordLevels is list &&
+             data.selectedWordLevels.size() >= 1 &&
+             data.selectedWordLevels.size() <= 3 &&
+             data.selectedWordLevels.hasOnly(validWordLevels) &&
+             data.hideMasteredWords is bool &&
+             data.selectedGrammarCategories is list &&
+             data.selectedGrammarCategories.size() >= 1 &&
+             data.selectedGrammarCategories.size() <= 8 &&
+             data.selectedGrammarCategories.hasOnly(validGrammarCategories) &&
+             isValidIso8601String(data.updatedAt);
+    }
+
+    // users/{userId}/dailyLogs/{dateKey} 문서 페이로드를 검증합니다.
+    function isValidDailyLog(data, dateKey) {
+      let fields = [
+        'dateKey',
+        'vocabCount',
+        'grammarCount',
+        'updatedAt'
+      ];
+
+      return isValidDateKey(dateKey) &&
+             hasOnlyAllowedFields(fields) &&
+             hasRequiredFields(fields) &&
+             data.dateKey is string &&
+             data.dateKey == dateKey &&
+             data.vocabCount is int && data.vocabCount >= 0 && data.vocabCount <= 5000 &&
+             data.grammarCount is int && data.grammarCount >= 0 && data.grammarCount <= 2000 &&
+             isValidIso8601String(data.updatedAt);
+    }
+
+    // ===============================================================
+    // 컬렉션 접근 규칙
+    // ===============================================================
+
+    match /users/{userId} {
+      // 상위 사용자 프로필 문서는 사용하지 않으므로 직접 접근을 명시적으로 거부합니다.
+      allow read, write: if false;
+
+      // 트랙 1: 단어별 FSRS-5 학습 진도 기록
+      match /studyProgress/{wordId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidStudyProgress(request.resource.data, wordId);
+        allow update: if isOwner(userId) &&
+                         areImmutableFieldsUnchanged(['wordId']) &&
+                         isValidStudyProgress(request.resource.data, wordId);
+        allow delete: if isOwner(userId);
+      }
+
+      // 트랙 2: 문장별 문법 풀이 시도 기록
+      match /grammarAttempts/{sentenceId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidGrammarAttempt(request.resource.data, sentenceId);
+        allow update: if isOwner(userId) &&
+                         areImmutableFieldsUnchanged(['sentenceId']) &&
+                         isValidGrammarAttempt(request.resource.data, sentenceId);
+        allow delete: if isOwner(userId);
+      }
+
+      // 사용자 학습 환경 설정 ('default' 싱글톤 문서만 허용)
+      match /preferences/{prefId} {
+        allow read: if isOwner(userId) && prefId == 'default';
+        allow create: if isOwner(userId) &&
+                         prefId == 'default' &&
+                         isValidUserPreferences(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         prefId == 'default' &&
+                         isValidUserPreferences(request.resource.data);
+        allow delete: if false;
+      }
+
+      // YYYY-MM-DD 키로 관리되는 일일 학습 활동 로그
+      match /dailyLogs/{dateKey} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidDailyLog(request.resource.data, dateKey);
+        allow update: if isOwner(userId) &&
+                         areImmutableFieldsUnchanged(['dateKey']) &&
+                         isValidDailyLog(request.resource.data, dateKey);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // 데이터베이스 내 그 외 모든 경로에 대한 기본 접근 거부 규칙
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

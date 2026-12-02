@@ -71,4 +71,24 @@ final class GrammarRepositoryLocal implements GrammarRepository {
       return Result.error(error, stackTrace);
     }
   }
+
+  @override
+  Future<Result<List<GrammarAttempt>>> getDirtyAttempts() async {
+    try {
+      final dirty = await _grammarLocalService.fetchDirtyAttempts();
+      return Result.ok(dirty);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
+  Future<Result<void>> markAttemptsAsSynced(Iterable<String> sentenceIds) async {
+    try {
+      await _grammarLocalService.markAttemptsAsSynced(sentenceIds);
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
 }

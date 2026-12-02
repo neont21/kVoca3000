@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository.dart';
 import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository_local.dart';
@@ -16,12 +17,15 @@ import 'package:k_voca_3000/data/services/local/grammar_local_service.dart';
 import 'package:k_voca_3000/data/services/local/study_progress_local_service.dart';
 import 'package:k_voca_3000/data/services/local/user_activity_local_service.dart';
 import 'package:k_voca_3000/data/services/local/vocab_local_service.dart';
+import 'package:k_voca_3000/data/services/remote/firebase_auth_service.dart';
+import 'package:k_voca_3000/data/services/remote/firestore_sync_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_config.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_scheduler_use_case.dart';
 import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
+import 'package:k_voca_3000/domain/use_cases/sync_user_data_use_case.dart';
 
 // ---------------------------------------------------------------------------
 // Local & Remote Services
@@ -78,14 +82,24 @@ final Provider<UserActivityLocalService> userActivityLocalServiceProvider =
 final Provider<AssetBundleLoaderService> assetBundleLoaderServiceProvider =
     Provider<AssetBundleLoaderService>((ref) => AssetBundleLoaderService());
 
-/// 사용자 인증 서비스 Provider (클라우드 연동 시 구현체 override).
+/// 사용자 인증 서비스 Provider (Firebase 초기화 환경에서는 [FirebaseAuthService] 사용).
 final Provider<AuthService> authServiceProvider = Provider<AuthService>(
-  (ref) => const NoOpAuthService(),
+  (ref) => Firebase.apps.isNotEmpty
+      ? FirebaseAuthService()
+      : const NoOpAuthService(),
 );
 
-/// 클라우드 동기화 서비스 Provider (클라우드 연동 시 구현체 override).
+/// 현재 인증 사용자 상태를 전 계층에 전파하는 반응형 StreamProvider입니다.
+final StreamProvider<AuthUser?> authUserStreamProvider =
+    StreamProvider<AuthUser?>(
+      (ref) => ref.watch(authServiceProvider).watchUser(),
+    );
+
+/// 클라우드 동기화 서비스 Provider (Firebase 초기화 환경에서는 [FirestoreSyncService] 사용).
 final Provider<SyncService> syncServiceProvider = Provider<SyncService>(
-  (ref) => const NoOpSyncService(),
+  (ref) => Firebase.apps.isNotEmpty
+      ? FirestoreSyncService()
+      : const NoOpSyncService(),
 );
 
 /// 원격 콘텐츠 번들 서비스 Provider (클라우드 연동 시 구현체 override).
@@ -179,5 +193,16 @@ recommendGrammarSentencesUseCaseProvider =
       (ref) => RecommendGrammarSentencesUseCase(
         grammarRepository: ref.watch(grammarRepositoryProvider),
         studyProgressRepository: ref.watch(studyProgressRepositoryProvider),
+      ),
+    );
+
+/// 로컬 Drift DB와 Cloud Firestore 간 양방향 동기화 UseCase Provider.
+final Provider<SyncUserDataUseCase> syncUserDataUseCaseProvider =
+    Provider<SyncUserDataUseCase>(
+      (ref) => SyncUserDataUseCase(
+        studyProgressRepository: ref.watch(studyProgressRepositoryProvider),
+        grammarRepository: ref.watch(grammarRepositoryProvider),
+        userActivityRepository: ref.watch(userActivityRepositoryProvider),
+        syncService: ref.watch(syncServiceProvider),
       ),
     );

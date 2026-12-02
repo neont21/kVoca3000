@@ -1,0 +1,318 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
+import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository.dart';
+import 'package:k_voca_3000/data/repositories/user_activity/user_activity_repository.dart';
+import 'package:k_voca_3000/data/services/remote/remote_services.dart';
+import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/utils/result.dart';
+
+/// 양방향 클라우드 동기화 완료 후 반영 건수를 요약하는 불변 모델입니다.
+@immutable
+final class SyncSummary {
+  /// [SyncSummary] 인스턴스를 생성합니다.
+  const SyncSummary({
+    required this.pushedProgressCount,
+    required this.pulledProgressCount,
+    required this.pushedAttemptCount,
+    required this.pulledAttemptCount,
+    required this.pushedLogCount,
+    required this.pulledLogCount,
+    required this.syncedAt,
+  });
+
+  /// 클라우드로 업로드한 단어 학습 진도 건수.
+  final int pushedProgressCount;
+
+  /// 클라우드에서 내려받아 로컬에 반영한 단어 학습 진도 건수.
+  final int pulledProgressCount;
+
+  /// 클라우드로 업로드한 구문 풀이 기록 건수.
+  final int pushedAttemptCount;
+
+  /// 클라우드에서 내려받아 로컬에 반영한 구문 풀이 기록 건수.
+  final int pulledAttemptCount;
+
+  /// 클라우드로 업로드한 일별 학습 기록 건수.
+  final int pushedLogCount;
+
+  /// 클라우드에서 내려받아 로컬에 병합한 일별 학습 기록 건수.
+  final int pulledLogCount;
+
+  /// 동기화 완료 시각 (UTC).
+  final DateTime syncedAt;
+
+  /// 총 업로드·다운로드 반영 건수 합계.
+  int get totalSyncedRecords =>
+      pushedProgressCount +
+      pulledProgressCount +
+      pushedAttemptCount +
+      pulledAttemptCount +
+      pushedLogCount +
+      pulledLogCount;
+}
+
+/// 로컬 Drift DB와 Cloud Firestore 간 양방향 동기화를 조율하는 유스케이스입니다.
+///
+/// - **단어 진도(`StudyProgress`)·구문 풀이(`GrammarAttempt`)·학습 옵션(`UserPreferences`)**:
+///   `updatedAt` 기준 **Last-Write-Wins (LWW)** 정책으로 충돌을 해결합니다.
+/// - **일별 학습 기록(`DailyStudyLog`)**:
+///   여러 기기에서 같은 날 학습한 기록이 유실되지 않도록 항목별 최댓값(`max`)으로 병합합니다.
+final class SyncUserDataUseCase {
+  /// 로컬 Repository 3종과 원격 [SyncService]를 주입받아 생성합니다.
+  const SyncUserDataUseCase({
+    required this._studyProgressRepository,
+    required this._grammarRepository,
+    required this._userActivityRepository,
+    required this._syncService,
+  });
+
+  final StudyProgressRepository _studyProgressRepository;
+  final GrammarRepository _grammarRepository;
+  final UserActivityRepository _userActivityRepository;
+  final SyncService _syncService;
+
+  static const String _allHistoryMinDateKey = '2000-01-01';
+
+  /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록)를 양방향 동기화합니다.
+  Future<Result<SyncSummary>> execute({required String userId}) async {
+    try {
+      final (pushedProgress, pulledProgress) = await _syncStudyProgress(userId);
+      final (pushedAttempts, pulledAttempts) = await _syncGrammarAttempts(
+        userId,
+      );
+      await _syncUserPreferences(userId);
+      final (pushedLogs, pulledLogs) = await _syncDailyLogs(userId);
+
+      return Result.ok(
+        SyncSummary(
+          pushedProgressCount: pushedProgress,
+          pulledProgressCount: pulledProgress,
+          pushedAttemptCount: pushedAttempts,
+          pulledAttemptCount: pulledAttempts,
+          pushedLogCount: pushedLogs,
+          pulledLogCount: pulledLogs,
+          syncedAt: DateTime.now().toUtc(),
+        ),
+      );
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  Future<(int, int)> _syncStudyProgress(String userId) async {
+    final dirtyResult = await _studyProgressRepository.getDirtyProgress();
+    final dirtyList = switch (dirtyResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    if (dirtyList.isNotEmpty) {
+      await _syncService.pushStudyProgress(
+        userId: userId,
+        dirtyRecords: dirtyList,
+      );
+      final markResult = await _studyProgressRepository.markAsSynced(
+        dirtyList.map((record) => record.wordId),
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    final remoteList = await _syncService.pullStudyProgress(userId: userId);
+    final localMapResult = await _studyProgressRepository.getAllProgressMap();
+    final localMap = switch (localMapResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    var pulledCount = 0;
+    for (final remote in remoteList) {
+      final local = localMap[remote.wordId];
+      if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
+        final saveResult = await _studyProgressRepository.saveProgress(
+          remote.copyWith(isDirty: false),
+        );
+        switch (saveResult) {
+          case Ok():
+            pulledCount += 1;
+          case Error(:final error):
+            throw error;
+        }
+      }
+    }
+
+    return (dirtyList.length, pulledCount);
+  }
+
+  Future<(int, int)> _syncGrammarAttempts(String userId) async {
+    final dirtyResult = await _grammarRepository.getDirtyAttempts();
+    final dirtyList = switch (dirtyResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    if (dirtyList.isNotEmpty) {
+      await _syncService.pushGrammarAttempts(
+        userId: userId,
+        dirtyAttempts: dirtyList,
+      );
+      final markResult = await _grammarRepository.markAttemptsAsSynced(
+        dirtyList.map((attempt) => attempt.sentenceId),
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    final remoteList = await _syncService.pullGrammarAttempts(userId: userId);
+    final localMapResult = await _grammarRepository.getAllAttemptsBySentenceId();
+    final localMap = switch (localMapResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    var pulledCount = 0;
+    for (final remote in remoteList) {
+      final local = localMap[remote.sentenceId];
+      if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
+        final saveResult = await _grammarRepository.saveAttempt(
+          remote.copyWith(isDirty: false),
+        );
+        switch (saveResult) {
+          case Ok():
+            pulledCount += 1;
+          case Error(:final error):
+            throw error;
+        }
+      }
+    }
+
+    return (dirtyList.length, pulledCount);
+  }
+
+  Future<void> _syncUserPreferences(String userId) async {
+    final localResult = await _userActivityRepository.getPreferences();
+    final local = switch (localResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    final remote = await _syncService.pullUserPreferences(userId: userId);
+    if (remote == null ||
+        (local.isDirty && local.updatedAt.isAfter(remote.updatedAt))) {
+      await _syncService.pushUserPreferences(
+        userId: userId,
+        preferences: local,
+      );
+      if (local.isDirty) {
+        final saveResult = await _userActivityRepository.savePreferences(
+          local.copyWith(isDirty: false),
+        );
+        switch (saveResult) {
+          case Ok():
+            break;
+          case Error(:final error):
+            throw error;
+        }
+      }
+      return;
+    }
+
+    if (remote.updatedAt.isAfter(local.updatedAt) || !local.isDirty) {
+      final saveResult = await _userActivityRepository.savePreferences(
+        remote.copyWith(isDirty: false),
+      );
+      switch (saveResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+  }
+
+  Future<(int, int)> _syncDailyLogs(String userId) async {
+    final remoteLogs = await _syncService.pullDailyLogs(userId: userId);
+    final localMapResult = await _userActivityRepository.getDailyLogsSince(
+      _allHistoryMinDateKey,
+    );
+    final localMap = switch (localMapResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    var pulledCount = 0;
+    for (final remote in remoteLogs) {
+      final local = localMap[remote.dateKey];
+      if (local == null) {
+        final saveResult = await _userActivityRepository.saveDailyLog(
+          remote.copyWith(isDirty: false),
+        );
+        switch (saveResult) {
+          case Ok():
+            pulledCount += 1;
+          case Error(:final error):
+            throw error;
+        }
+        continue;
+      }
+
+      final mergedVocab = math.max(local.vocabCount, remote.vocabCount);
+      final mergedGrammar = math.max(local.grammarCount, remote.grammarCount);
+      if (mergedVocab != local.vocabCount ||
+          mergedGrammar != local.grammarCount) {
+        final needsPushBack =
+            mergedVocab > remote.vocabCount ||
+            mergedGrammar > remote.grammarCount;
+        final latestUpdated = remote.updatedAt.isAfter(local.updatedAt)
+            ? remote.updatedAt
+            : local.updatedAt;
+        final saveResult = await _userActivityRepository.saveDailyLog(
+          DailyStudyLog(
+            dateKey: remote.dateKey,
+            vocabCount: mergedVocab,
+            grammarCount: mergedGrammar,
+            updatedAt: latestUpdated,
+            isDirty: needsPushBack,
+          ),
+        );
+        switch (saveResult) {
+          case Ok():
+            pulledCount += 1;
+          case Error(:final error):
+            throw error;
+        }
+      }
+    }
+
+    final dirtyResult = await _userActivityRepository.getDirtyDailyLogs();
+    final dirtyLogs = switch (dirtyResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    if (dirtyLogs.isNotEmpty) {
+      await _syncService.pushDailyLogs(userId: userId, dirtyLogs: dirtyLogs);
+      final markResult = await _userActivityRepository.markDailyLogsAsSynced(
+        dirtyLogs.map((log) => log.dateKey),
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    return (dirtyLogs.length, pulledCount);
+  }
+}

@@ -30,4 +30,7 @@ abstract interface class UserActivityRepository {
 
   /// 동기화 완료된 일별 학습 기록([dateKeys])의 `isDirty` 플래그를 해제합니다.
   Future<Result<void>> markDailyLogsAsSynced(Iterable<String> dateKeys);
+
+  /// 클라우드 병합용 일별 학습 기록([log])을 로컬 DB에 저장(`UPSERT`)합니다.
+  Future<Result<void>> saveDailyLog(DailyStudyLog log);
 }

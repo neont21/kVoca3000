@@ -89,4 +89,14 @@ final class UserActivityRepositoryLocal implements UserActivityRepository {
       return Result.error(error, stackTrace);
     }
   }
+
+  @override
+  Future<Result<void>> saveDailyLog(DailyStudyLog log) async {
+    try {
+      await _localService.saveDailyLog(log);
+      return const Result.ok(null);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
 }

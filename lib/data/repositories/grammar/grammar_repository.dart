@@ -25,4 +25,10 @@ abstract interface class GrammarRepository {
 
   /// 저장된 모든 Track 2 풀이 기록을 문장 ID 기준 맵으로 조회합니다.
   Future<Result<Map<String, GrammarAttempt>>> getAllAttemptsBySentenceId();
+
+  /// 클라우드 미동기화(`isDirty == true`) Track 2 풀이 기록을 조회합니다.
+  Future<Result<List<GrammarAttempt>>> getDirtyAttempts();
+
+  /// 동기화 완료된 Track 2 풀이 기록([sentenceIds])의 `isDirty` 플래그를 해제합니다.
+  Future<Result<void>> markAttemptsAsSynced(Iterable<String> sentenceIds);
 }

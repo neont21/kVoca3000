@@ -79,4 +79,21 @@ class GrammarDao extends DatabaseAccessor<AppDatabase> with _$GrammarDaoMixin {
   Future<List<GrammarAttempt>> selectAllAttempts() {
     return select(grammarAttempts).get();
   }
+
+  /// 클라우드 미동기화(`isDirty == true`) Track 2 풀이 기록을 조회합니다.
+  Future<List<GrammarAttempt>> selectDirtyAttempts() {
+    return (select(
+      grammarAttempts,
+    )..where((attempt) => attempt.isDirty.equals(true))).get();
+  }
+
+  /// 동기화 완료된 [sentenceIds]의 `isDirty` 플래그를 `false`로 일괄 해제합니다.
+  Future<void> clearAttemptsDirtyFlags(List<String> sentenceIds) async {
+    if (sentenceIds.isEmpty) {
+      return;
+    }
+    await (update(grammarAttempts)
+          ..where((attempt) => attempt.sentenceId.isIn(sentenceIds)))
+        .write(const GrammarAttemptsCompanion(isDirty: Value(false)));
+  }
 }

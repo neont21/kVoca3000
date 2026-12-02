@@ -1,0 +1,34 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "k-voca-3000",
+          "appId": "1:133371882448:android:4cb91c66f52a3261fa67d5",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "k-voca-3000",
+          "appId": "1:133371882448:ios:525fc1cf3a94087cfa67d5",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "k-voca-3000",
+          "configurations": {
+            "android": "1:133371882448:android:4cb91c66f52a3261fa67d5",
+            "ios": "1:133371882448:ios:525fc1cf3a94087cfa67d5",
+            "web": "1:133371882448:web:3564bb4fa0156432fa67d5"
+          }
+        }
+      }
+    }
+  }
+}

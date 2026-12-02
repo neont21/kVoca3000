@@ -103,6 +103,36 @@ final class GrammarLocalService {
     });
   }
 
+  /// 클라우드 미동기화(`isDirty == true`) Track 2 풀이 기록 목록을 조회합니다.
+  Future<List<GrammarAttempt>> fetchDirtyAttempts() {
+    return _guardDatabase('fetchDirtyAttempts', () async {
+      final rows = await _grammarDao.selectDirtyAttempts();
+      return rows
+          .map(
+            (row) => GrammarAttempt(
+              sentenceId: row.sentenceId,
+              isCorrect: row.isCorrect,
+              wrongCount: row.wrongCount,
+              lastAttemptedAt: row.lastAttemptedAt,
+              updatedAt: row.updatedAt,
+              isDirty: row.isDirty,
+            ),
+          )
+          .toList(growable: false);
+    });
+  }
+
+  /// 동기화 완료된 Track 2 풀이 기록([sentenceIds])의 `isDirty` 플래그를 해제합니다.
+  Future<void> markAttemptsAsSynced(Iterable<String> sentenceIds) {
+    return _guardDatabase('markAttemptsAsSynced', () async {
+      final idList = sentenceIds.toSet().toList(growable: false);
+      if (idList.isEmpty) {
+        return;
+      }
+      await _grammarDao.clearAttemptsDirtyFlags(idList);
+    });
+  }
+
   Future<T> _guardDatabase<T>(
     String operation,
     Future<T> Function() action,
