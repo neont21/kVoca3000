@@ -248,6 +248,12 @@ void main() {
       container.read(accountSyncViewModelProvider).statusMessage,
       '이미 최신 상태입니다.',
     );
+
+    container.read(accountSyncViewModelProvider.notifier).clearFeedback();
+    final clearedState = container.read(accountSyncViewModelProvider);
+    expect(clearedState.statusMessage, isNull);
+    expect(clearedState.errorMessage, isNull);
+    expect(clearedState.isSignedIn, isTrue);
   });
 
   test('로그아웃 시 동기화 후 로컬 사용자 데이터를 초기화하고, 탈퇴 시 원격·로컬 데이터를 모두 삭제한다', () async {

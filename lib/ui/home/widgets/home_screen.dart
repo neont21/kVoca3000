@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/account/view_models/account_sync_view_model.dart';
 import 'package:k_voca_3000/ui/account/widgets/account_sync_sheet.dart';
@@ -21,6 +22,7 @@ final class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final homeState = ref.watch(homeViewModelProvider);
     final accountState = ref.watch(accountSyncViewModelProvider);
+    final isOnline = ref.watch(isOnlineStreamProvider).value ?? true;
 
     return Scaffold(
       appBar: AppBar(
@@ -28,7 +30,12 @@ final class HomeScreen extends ConsumerWidget {
         actions: <Widget>[
           _AccountActionButton(
             isSignedIn: accountState.isSignedIn,
-            onPressed: () => AccountSyncSheet.show(context),
+            isOnline: isOnline,
+            onPressed: () {
+              AccountSyncSheet.show(context).whenComplete(() {
+                ref.read(accountSyncViewModelProvider.notifier).clearFeedback();
+              });
+            },
           ),
         ],
       ),
@@ -97,14 +104,16 @@ final class _HomeDashboardBody extends StatelessWidget {
 /// 홈 `AppBar` 우측 카드 정렬선(16pt)에 맞춘 `32pt` 컴팩트 원형 계정·동기화 버튼입니다.
 ///
 /// 비로그인 시 아래 카드와 동일한 `surfaceContainerLow` + `outlineVariant` 테두리 톤으로
-/// 시각적 무게를 낮추고, `48×48pt` 터치 영역과 동심원 리플을 유지합니다.
+/// 시각적 무게를 낮추고, 로그인 상태에서 오프라인이면 `cloud_off` 아이콘으로 전환합니다.
 final class _AccountActionButton extends StatelessWidget {
   const _AccountActionButton({
     required this.isSignedIn,
+    required this.isOnline,
     required this.onPressed,
   });
 
   final bool isSignedIn;
+  final bool isOnline;
   final VoidCallback onPressed;
 
   static const double _avatarIconSize = 18;
@@ -112,16 +121,33 @@ final class _AccountActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final isSignedInOffline = isSignedIn && !isOnline;
+    final tooltipText = isSignedInOffline ? '오프라인 상태 (학습 가능)' : '계정 및 동기화';
+
+    final containerColor = switch ((isSignedIn, isOnline)) {
+      (true, true) => colorScheme.primaryContainer,
+      (true, false) => colorScheme.surfaceContainerHigh,
+      (false, _) => colorScheme.surfaceContainerLow,
+    };
+    final iconColor = switch ((isSignedIn, isOnline)) {
+      (true, true) => colorScheme.onPrimaryContainer,
+      _ => colorScheme.onSurfaceVariant,
+    };
+    final iconData = switch ((isSignedIn, isOnline)) {
+      (true, true) => Icons.cloud_done_rounded,
+      (true, false) => Icons.cloud_off_rounded,
+      (false, _) => Icons.person_outline_rounded,
+    };
 
     return Padding(
       // 48pt 터치 영역 내 중앙 배치된 32pt 원의 우측 여백(8pt) + 외부 8pt = 16pt
       // 아래 카드 좌우 패딩(AppDimensions.screenPadding = 16pt)과 수직선을 일치시킵니다.
       padding: const EdgeInsets.only(right: AppDimensions.spacingSmall),
       child: Tooltip(
-        message: '계정 및 동기화',
+        message: tooltipText,
         child: Semantics(
           button: true,
-          label: '계정 및 동기화',
+          label: tooltipText,
           child: InkResponse(
             onTap: onPressed,
             radius: AppDimensions.radiusExtraLarge,
@@ -134,10 +160,8 @@ final class _AccountActionButton extends StatelessWidget {
                   height: AppDimensions.spacingDoubleExtraLarge,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: isSignedIn
-                        ? colorScheme.primaryContainer
-                        : colorScheme.surfaceContainerLow,
-                    border: isSignedIn
+                    color: containerColor,
+                    border: isSignedIn && isOnline
                         ? null
                         : Border.all(
                             color: colorScheme.outlineVariant,
@@ -145,13 +169,9 @@ final class _AccountActionButton extends StatelessWidget {
                           ),
                   ),
                   child: Icon(
-                    isSignedIn
-                        ? Icons.cloud_done_rounded
-                        : Icons.person_outline_rounded,
+                    iconData,
                     size: _avatarIconSize,
-                    color: isSignedIn
-                        ? colorScheme.onPrimaryContainer
-                        : colorScheme.onSurfaceVariant,
+                    color: iconColor,
                   ),
                 ),
               ),

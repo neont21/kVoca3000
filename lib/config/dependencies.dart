@@ -19,6 +19,7 @@ import 'package:k_voca_3000/data/services/local/user_activity_local_service.dart
 import 'package:k_voca_3000/data/services/local/vocab_local_service.dart';
 import 'package:k_voca_3000/data/services/remote/firebase_auth_service.dart';
 import 'package:k_voca_3000/data/services/remote/firestore_sync_service.dart';
+import 'package:k_voca_3000/data/services/remote/network_status_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
@@ -105,6 +106,19 @@ final Provider<SyncService> syncServiceProvider = Provider<SyncService>(
 /// 원격 콘텐츠 번들 서비스 Provider (클라우드 연동 시 구현체 override).
 final Provider<RemoteContentService> remoteContentServiceProvider =
     Provider<RemoteContentService>((ref) => const NoOpRemoteContentService());
+
+/// 기기 네트워크 연결 상태 감지 서비스 Provider.
+final Provider<NetworkStatusService> networkStatusServiceProvider =
+    Provider<NetworkStatusService>(
+      (ref) => Firebase.apps.isNotEmpty
+          ? ConnectivityNetworkStatusService()
+          : const AlwaysOnlineNetworkStatusService(),
+    );
+
+/// 실시간 네트워크 온라인 여부(`true`: 온라인, `false`: 오프라인)를 전파하는 StreamProvider입니다.
+final StreamProvider<bool> isOnlineStreamProvider = StreamProvider<bool>(
+  (ref) => ref.watch(networkStatusServiceProvider).watchIsOnline(),
+);
 
 // ---------------------------------------------------------------------------
 // Repositories (Drift 의존성 완전 격리 — LocalService만 주입)

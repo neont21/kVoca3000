@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/use_cases/sync_user_data_use_case.dart';
 import 'package:k_voca_3000/ui/account/view_models/account_sync_view_model.dart';
+import 'package:k_voca_3000/ui/account/widgets/google_brand_mark.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,10 +32,20 @@ final class AccountSyncSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final accountState = ref.watch(accountSyncViewModelProvider);
+    final isOnline = ref.watch(isOnlineStreamProvider).value ?? true;
     final viewModel = ref.read(accountSyncViewModelProvider.notifier);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final semanticTheme = Theme.of(context).extension<LearningSemanticTheme>()!;
+
+    final headerIcon = !isOnline
+        ? Icons.cloud_off_rounded
+        : (accountState.isSignedIn
+              ? Icons.cloud_done_rounded
+              : Icons.cloud_outlined);
+    final headerIconColor = accountState.isSignedIn && isOnline
+        ? colorScheme.primary
+        : colorScheme.onSurfaceVariant;
 
     return SafeArea(
       top: false,
@@ -50,14 +62,7 @@ final class AccountSyncSheet extends ConsumerWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  accountState.isSignedIn
-                      ? Icons.cloud_done_rounded
-                      : Icons.cloud_outlined,
-                  color: accountState.isSignedIn
-                      ? colorScheme.primary
-                      : colorScheme.onSurfaceVariant,
-                ),
+                Icon(headerIcon, color: headerIconColor),
                 const SizedBox(width: AppDimensions.spacingSmall),
                 Expanded(
                   child: Text('클라우드 동기화', style: textTheme.titleLarge),
@@ -68,7 +73,16 @@ final class AccountSyncSheet extends ConsumerWidget {
               const SizedBox(height: AppDimensions.spacingSmall),
               const LinearProgressIndicator(),
             ],
-            if (accountState.errorMessage != null) ...<Widget>[
+            if (!isOnline) ...<Widget>[
+              const SizedBox(height: AppDimensions.spacingMedium),
+              _FeedbackBanner(
+                icon: Icons.cloud_off_rounded,
+                message:
+                    '현재 오프라인 상태입니다. 동기화·로그아웃·계정 탈퇴는 인터넷 연결 후 이용할 수 있으며, 오프라인에서도 학습은 정상 저장됩니다.',
+                containerColor: semanticTheme.ratingHardContainer,
+                foregroundColor: semanticTheme.ratingHardForeground,
+              ),
+            ] else if (accountState.errorMessage != null) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingMedium),
               _FeedbackBanner(
                 icon: Icons.error_outline_rounded,
@@ -90,9 +104,13 @@ final class AccountSyncSheet extends ConsumerWidget {
               _SignedInSection(
                 user: signedInUser,
                 isBusy: accountState.isBusy,
+                isOnline: isOnline,
                 lastSyncSummary: accountState.lastSyncSummary,
                 onSyncNow: viewModel.syncNow,
-                onSignOut: viewModel.signOut,
+                onSignOut: () => _confirmSignOut(
+                  context: context,
+                  onConfirmed: viewModel.signOut,
+                ),
                 onDeleteAccount: () => _confirmDeleteAccount(
                   context: context,
                   onConfirmed: viewModel.deleteAccount,
@@ -101,6 +119,7 @@ final class AccountSyncSheet extends ConsumerWidget {
             else
               _SignedOutSection(
                 isBusy: accountState.isBusy,
+                isOnline: isOnline,
                 onSignInWithGoogle: viewModel.signInWithGoogle,
                 onSignInWithApple: viewModel.signInWithApple,
               ),
@@ -108,6 +127,36 @@ final class AccountSyncSheet extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// 로그아웃 전 미동기화 기록 클라우드 저장 및 기기 기록 초기화 안내 다이얼로그를 표시합니다.
+  Future<void> _confirmSignOut({
+    required BuildContext context,
+    required Future<void> Function() onConfirmed,
+  }) async {
+    final shouldSignOut = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('로그아웃할까요?'),
+        content: const Text(
+          '미동기화 학습 기록을 계정에 안전하게 저장한 뒤 로그아웃합니다.\n'
+          '로그아웃 후 이 기기의 학습 기록은 초기화되며, 같은 계정으로 다시 로그인하면 복원됩니다.',
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('취소'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('로그아웃'),
+          ),
+        ],
+      ),
+    );
+    if (shouldSignOut == true) {
+      await onConfirmed();
+    }
   }
 
   /// App Store 심사 가이드라인 5.1.1(v)에 따른 계정 영구 탈퇴 확인 다이얼로그를 표시합니다.
@@ -150,11 +199,13 @@ final class AccountSyncSheet extends ConsumerWidget {
 final class _SignedOutSection extends StatelessWidget {
   const _SignedOutSection({
     required this.isBusy,
+    required this.isOnline,
     required this.onSignInWithGoogle,
     required this.onSignInWithApple,
   });
 
   final bool isBusy;
+  final bool isOnline;
   final Future<void> Function() onSignInWithGoogle;
   final Future<void> Function() onSignInWithApple;
 
@@ -168,6 +219,7 @@ final class _SignedOutSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final isActionDisabled = isBusy || !isOnline;
 
     // Apple HIG 4.8 및 Google 브랜딩 가이드라인에 맞춰 두 공급자 버튼에
     // 동일한 시각적 비중(동일 배경·테두리·텍스트 스타일)을 부여합니다.
@@ -195,18 +247,18 @@ final class _SignedOutSection extends StatelessWidget {
         ),
         const SizedBox(height: AppDimensions.spacingExtraLarge),
         OutlinedButton.icon(
-          onPressed: isBusy ? null : onSignInWithGoogle,
+          onPressed: isActionDisabled ? null : onSignInWithGoogle,
           style: socialButtonStyle,
           icon: const SizedBox(
             width: _providerIconSlotSize,
             height: _providerIconSlotSize,
-            child: Center(child: _GoogleBrandMark(size: _googleGlyphSize)),
+            child: Center(child: GoogleBrandMark(size: _googleGlyphSize)),
           ),
           label: const Text('Google로 계속하기'),
         ),
         const SizedBox(height: AppDimensions.spacingSmall),
         OutlinedButton.icon(
-          onPressed: isBusy ? null : onSignInWithApple,
+          onPressed: isActionDisabled ? null : onSignInWithApple,
           style: socialButtonStyle,
           icon: SizedBox(
             width: _providerIconSlotSize,
@@ -215,7 +267,9 @@ final class _SignedOutSection extends StatelessWidget {
               child: Icon(
                 Icons.apple,
                 size: _appleIconSize,
-                color: colorScheme.onSurface,
+                color: isActionDisabled
+                    ? colorScheme.onSurface.withValues(alpha: 0.38)
+                    : colorScheme.onSurface,
               ),
             ),
           ),
@@ -226,97 +280,12 @@ final class _SignedOutSection extends StatelessWidget {
   }
 }
 
-/// Google 공식 4색 "G" 브랜드 마크를 외부 에셋 없이 벡터로 렌더링합니다.
-final class _GoogleBrandMark extends StatelessWidget {
-  const _GoogleBrandMark({required this.size});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(painter: _GoogleBrandMarkPainter()),
-    );
-  }
-}
-
-/// Google Sign-In 브랜딩 가이드라인의 공식 4색 상표 색상을 사용하는 벡터 페인터입니다.
-final class _GoogleBrandMarkPainter extends CustomPainter {
-  // Google Sign-In 공식 브랜드 상표 색상 (UI 테마 색상이 아닌 필수 로고 식별색)
-  static const Color _googleBlue = Color(0xFF4285F4);
-  static const Color _googleGreen = Color(0xFF34A853);
-  static const Color _googleYellow = Color(0xFFFBBC05);
-  static const Color _googleRed = Color(0xFFEA4335);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final scaleX = size.width / 24.0;
-    final scaleY = size.height / 24.0;
-    canvas.save();
-    canvas.scale(scaleX, scaleY);
-
-    final bluePath = Path()
-      ..moveTo(23.49, 12.27)
-      ..cubicTo(23.49, 11.48, 23.42, 10.73, 23.30, 10.0)
-      ..lineTo(12.0, 10.0)
-      ..lineTo(12.0, 14.51)
-      ..lineTo(18.47, 14.51)
-      ..cubicTo(18.18, 15.99, 17.34, 17.25, 16.08, 18.10)
-      ..lineTo(16.08, 21.09)
-      ..lineTo(19.93, 21.09)
-      ..cubicTo(22.19, 19.0, 23.49, 15.92, 23.49, 12.27)
-      ..close();
-    canvas.drawPath(bluePath, Paint()..color = _googleBlue);
-
-    final greenPath = Path()
-      ..moveTo(12.0, 24.0)
-      ..cubicTo(15.24, 24.0, 17.95, 22.92, 19.93, 21.09)
-      ..lineTo(16.08, 18.10)
-      ..cubicTo(15.0, 18.82, 13.62, 19.25, 12.0, 19.25)
-      ..cubicTo(8.87, 19.25, 6.22, 17.14, 5.27, 14.29)
-      ..lineTo(1.29, 14.29)
-      ..lineTo(1.29, 17.38)
-      ..cubicTo(3.26, 21.30, 7.31, 24.0, 12.0, 24.0)
-      ..close();
-    canvas.drawPath(greenPath, Paint()..color = _googleGreen);
-
-    final yellowPath = Path()
-      ..moveTo(5.27, 14.29)
-      ..cubicTo(5.02, 13.57, 4.89, 12.80, 4.89, 12.0)
-      ..cubicTo(4.89, 11.20, 5.03, 10.43, 5.27, 9.71)
-      ..lineTo(5.27, 6.62)
-      ..lineTo(1.29, 6.62)
-      ..cubicTo(0.47, 8.24, 0.0, 10.06, 0.0, 12.0)
-      ..cubicTo(0.0, 13.94, 0.47, 15.76, 1.29, 17.38)
-      ..lineTo(5.27, 14.29)
-      ..close();
-    canvas.drawPath(yellowPath, Paint()..color = _googleYellow);
-
-    final redPath = Path()
-      ..moveTo(12.0, 4.75)
-      ..cubicTo(13.77, 4.75, 15.35, 5.36, 16.60, 6.55)
-      ..lineTo(20.02, 3.13)
-      ..cubicTo(17.95, 1.19, 15.24, 0.0, 12.0, 0.0)
-      ..cubicTo(7.31, 0.0, 3.26, 2.70, 1.29, 6.62)
-      ..lineTo(5.27, 9.71)
-      ..cubicTo(6.22, 6.86, 8.87, 4.75, 12.0, 4.75)
-      ..close();
-    canvas.drawPath(redPath, Paint()..color = _googleRed);
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
 /// 로그인된 상태에서 계정 요약, 수동 동기화, 로그아웃 및 탈퇴 버튼을 표시하는 섹션입니다.
 final class _SignedInSection extends StatelessWidget {
   const _SignedInSection({
     required this.user,
     required this.isBusy,
+    required this.isOnline,
     required this.lastSyncSummary,
     required this.onSyncNow,
     required this.onSignOut,
@@ -325,6 +294,7 @@ final class _SignedInSection extends StatelessWidget {
 
   final AuthUser user;
   final bool isBusy;
+  final bool isOnline;
   final SyncSummary? lastSyncSummary;
   final Future<void> Function() onSyncNow;
   final Future<void> Function() onSignOut;
@@ -334,6 +304,7 @@ final class _SignedInSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final isActionDisabled = isBusy || !isOnline;
 
     final accountEmail = (user.email?.trim().isNotEmpty ?? false)
         ? user.email!.trim()
@@ -392,7 +363,7 @@ final class _SignedInSection extends StatelessWidget {
         ),
         const SizedBox(height: AppDimensions.spacingLarge),
         FilledButton.icon(
-          onPressed: isBusy ? null : onSyncNow,
+          onPressed: isActionDisabled ? null : onSyncNow,
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(
               AppDimensions.minTouchTargetSize,
@@ -402,33 +373,28 @@ final class _SignedInSection extends StatelessWidget {
           label: Text(isBusy ? '동기화 중...' : '지금 동기화'),
         ),
         const SizedBox(height: AppDimensions.spacingSmall),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: OutlinedButton(
-                onPressed: isBusy ? null : onSignOut,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(
-                    AppDimensions.minTouchTargetSize,
-                  ),
-                ),
-                child: const Text('로그아웃'),
+        OutlinedButton(
+          onPressed: isActionDisabled ? null : onSignOut,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(
+              AppDimensions.minTouchTargetSize,
+            ),
+          ),
+          child: const Text('로그아웃'),
+        ),
+        const SizedBox(height: AppDimensions.spacingSmall),
+        Center(
+          child: TextButton(
+            onPressed: isActionDisabled ? null : onDeleteAccount,
+            style: TextButton.styleFrom(
+              foregroundColor: colorScheme.error,
+              minimumSize: const Size(
+                AppDimensions.minTouchTargetSize,
+                AppDimensions.minTouchTargetSize,
               ),
             ),
-            const SizedBox(width: AppDimensions.spacingSmall),
-            Expanded(
-              child: TextButton(
-                onPressed: isBusy ? null : onDeleteAccount,
-                style: TextButton.styleFrom(
-                  foregroundColor: colorScheme.error,
-                  minimumSize: const Size.fromHeight(
-                    AppDimensions.minTouchTargetSize,
-                  ),
-                ),
-                child: const Text('계정 탈퇴'),
-              ),
-            ),
-          ],
+            child: const Text('계정 탈퇴'),
+          ),
         ),
       ],
     );
@@ -443,7 +409,7 @@ final class _SignedInSection extends StatelessWidget {
   }
 }
 
-/// 시트 상단에 동기화 완료 또는 오류 메시지를 표시하는 인라인 피드백 배너입니다.
+/// 시트 상단에 오프라인 경고, 동기화 완료 또는 오류 메시지를 표시하는 인라인 피드백 배너입니다.
 final class _FeedbackBanner extends StatelessWidget {
   const _FeedbackBanner({
     required this.icon,

@@ -35,6 +35,17 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     return AccountSyncUiState(user: initialUser);
   }
 
+  /// 바텀시트를 닫을 때 직전 성공·오류 안내 배너(callout)를 초기화합니다.
+  void clearFeedback() {
+    if (state.statusMessage == null && state.errorMessage == null) {
+      return;
+    }
+    state = state.copyWith(
+      clearStatusMessage: true,
+      clearErrorMessage: true,
+    );
+  }
+
   /// Google 소셜 로그인을 수행하고, 성공 시 즉시 클라우드 양방향 동기화를 실행합니다.
   Future<void> signInWithGoogle() async {
     await _runSocialSignIn(
