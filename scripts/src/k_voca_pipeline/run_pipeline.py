@@ -464,8 +464,8 @@ def main() -> None:
     parser.add_argument(
         "--version",
         type=int,
-        default=3,
-        help="번들 정수 버전 코드 (기본값: 3)",
+        default=4,
+        help="번들 정수 버전 코드 (기본값: 4)",
     )
     arguments = parser.parse_args()
     run_full_pipeline(

@@ -1,8 +1,8 @@
 {
   "bundleId": "k_voca_3000_core",
-  "bundleVersion": 3,
-  "publishedAt": "2026-12-01T11:09:35.868147Z",
+  "bundleVersion": 4,
+  "publishedAt": "2026-12-01T13:35:40.949719Z",
   "wordCount": 3000,
-  "sentenceCount": 1369,
-  "sha256": "03cda348bb382d632c18c5c91d95be9f330d0f5eab9ba901c0c3a0827f6d5cd7"
+  "sentenceCount": 1370,
+  "sha256": "fb24c670db989b96cd68400a1667523a4a2b83d2bb5443bc0d3b18d817b5e6e2"
 }

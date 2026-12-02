@@ -12301,7 +12301,7 @@
       "w_1293",
       "w_0538",
       "w_0001",
-      "w_1552",
+      "w_1553",
       "w_0037"
     ],
     "chunks": [],
@@ -14046,7 +14046,7 @@
       "w_1163",
       "w_2436",
       "w_2402",
-      "w_1426",
+      "w_2399",
       "w_2753",
       "w_1360"
     ],
@@ -24189,6 +24189,34 @@
   },
   {
     "id": "s_00754",
+    "englishText": "One leg is not enough for running.",
+    "koreanTranslation": "다리 하나만으로는 뛰기 어렵다.",
+    "grammarCategory": "sentencePatternsAndVoice",
+    "curriculumFormId": 10,
+    "curriculumFormName": "Sentence Patterns",
+    "recommendedSchoolLevel": "middle",
+    "linkedWordIds": [
+      "w_1837",
+      "w_1552",
+      "w_0239",
+      "w_1798",
+      "w_0936",
+      "w_1118",
+      "w_2280"
+    ],
+    "chunks": [],
+    "scrambleTokens": [
+      "One",
+      "leg",
+      "is",
+      "not",
+      "enough",
+      "for",
+      "running."
+    ]
+  },
+  {
+    "id": "s_00755",
     "englishText": "Tom works in research and development.",
     "koreanTranslation": "톰은 연구 개발을 하고 있어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24213,7 +24241,7 @@
     ]
   },
   {
-    "id": "s_00755",
+    "id": "s_00756",
     "englishText": "I wasn't able to ask for your phone number again.",
     "koreanTranslation": "또 너에게 번호를 물어보지 못했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24248,7 +24276,7 @@
     ]
   },
   {
-    "id": "s_00756",
+    "id": "s_00757",
     "englishText": "I have decided to stick with love. Hate is too great a burden to bear.",
     "koreanTranslation": "나는 사랑을 고수하기로 했다. 증오는 짊어지기에 너무 큰 짐이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24291,7 +24319,7 @@
     ]
   },
   {
-    "id": "s_00757",
+    "id": "s_00758",
     "englishText": "See no evil, Hear no evil, Speak no evil.",
     "koreanTranslation": "악한 것은 보지도 말고, 듣지도 말고, 말하지도 말라.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24319,7 +24347,7 @@
     ]
   },
   {
-    "id": "s_00758",
+    "id": "s_00759",
     "englishText": "Weather forecasts are rarely accurate.",
     "koreanTranslation": "일기예보는 거의 맞지 않는다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24343,7 +24371,7 @@
     ]
   },
   {
-    "id": "s_00759",
+    "id": "s_00760",
     "englishText": "He attributes his success to hard work.",
     "koreanTranslation": "그는 그의 성공을 그가 열심히 일한것에 대해 공을 돌렸다",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24370,7 +24398,7 @@
     ]
   },
   {
-    "id": "s_00760",
+    "id": "s_00761",
     "englishText": "He often attributes his success to his wife.",
     "koreanTranslation": "그는 종종 그의 성공을 그의 아내의 공으로 돌리곤 한다",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24398,7 +24426,7 @@
     ]
   },
   {
-    "id": "s_00761",
+    "id": "s_00762",
     "englishText": "I've got a headache all of a sudden.",
     "koreanTranslation": "갑자기 머리가 아프다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24428,7 +24456,7 @@
     ]
   },
   {
-    "id": "s_00762",
+    "id": "s_00763",
     "englishText": "This site is useful.",
     "koreanTranslation": "이 사이트는 유용합니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24450,7 +24478,7 @@
     ]
   },
   {
-    "id": "s_00763",
+    "id": "s_00764",
     "englishText": "Please accept my apology.",
     "koreanTranslation": "제 사과를 받아 주세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24472,7 +24500,7 @@
     ]
   },
   {
-    "id": "s_00764",
+    "id": "s_00765",
     "englishText": "Mary gathered up her long dress.",
     "koreanTranslation": "메리는 그녀의 긴 드레스를 걷어잡았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24497,7 +24525,7 @@
     ]
   },
   {
-    "id": "s_00765",
+    "id": "s_00766",
     "englishText": "Tom has been rather busy these days.",
     "koreanTranslation": "톰은 요즘 들어 꽤 바빴다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24524,7 +24552,7 @@
     ]
   },
   {
-    "id": "s_00766",
+    "id": "s_00767",
     "englishText": "Tom doesn't innovate, but he does make good movies.",
     "koreanTranslation": "톰은 획기적이지는 않지만 좋은 영화는 잘 만든다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24555,7 +24583,7 @@
     ]
   },
   {
-    "id": "s_00767",
+    "id": "s_00768",
     "englishText": "What's the difference between faith and trust?",
     "koreanTranslation": "믿음과 신뢰의 차이점은 무엇입니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24584,7 +24612,7 @@
     ]
   },
   {
-    "id": "s_00768",
+    "id": "s_00769",
     "englishText": "I guess I'm just a little sleepy.",
     "koreanTranslation": "그냥 조금 졸린 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24612,7 +24640,7 @@
     ]
   },
   {
-    "id": "s_00769",
+    "id": "s_00770",
     "englishText": "I hate to get into arguments.",
     "koreanTranslation": "나는 말다툼하는 것을 싫어한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24638,7 +24666,7 @@
     ]
   },
   {
-    "id": "s_00770",
+    "id": "s_00771",
     "englishText": "We all thought that Tom had escaped.",
     "koreanTranslation": "우리는 다 톰이 탈출한 줄 알았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24665,7 +24693,7 @@
     ]
   },
   {
-    "id": "s_00771",
+    "id": "s_00772",
     "englishText": "Please edit the sentence if it is wrong or awkward.",
     "koreanTranslation": "문장에 틀렸거나 어색하다면 꼭 고쳐주시기 바랍니다!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24699,7 +24727,7 @@
     ]
   },
   {
-    "id": "s_00772",
+    "id": "s_00773",
     "englishText": "I said you are handsome.",
     "koreanTranslation": "미남이시라구요",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24723,7 +24751,7 @@
     ]
   },
   {
-    "id": "s_00773",
+    "id": "s_00774",
     "englishText": "He deposited the prize money in the bank.",
     "koreanTranslation": "그는 상금을 은행에 입급했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24752,7 +24780,7 @@
     ]
   },
   {
-    "id": "s_00774",
+    "id": "s_00775",
     "englishText": "Mary was convinced that she'd be happier if she moved to Boston.",
     "koreanTranslation": "메리는 보스턴으로 이사가면 더 행복할 것이라고 확신했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24787,7 +24815,7 @@
     ]
   },
   {
-    "id": "s_00775",
+    "id": "s_00776",
     "englishText": "What's the difference between religion and philosophy?",
     "koreanTranslation": "종교와 철학의 차이점은 무엇입니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24816,7 +24844,7 @@
     ]
   },
   {
-    "id": "s_00776",
+    "id": "s_00777",
     "englishText": "There was one witness.",
     "koreanTranslation": "목격자가 한 명 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24838,7 +24866,7 @@
     ]
   },
   {
-    "id": "s_00777",
+    "id": "s_00778",
     "englishText": "Please don't walk on the grass.",
     "koreanTranslation": "잔디를 밟지 마세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24865,7 +24893,7 @@
     ]
   },
   {
-    "id": "s_00778",
+    "id": "s_00779",
     "englishText": "It's popular in Australia.",
     "koreanTranslation": "호주에서는 인기가 있어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24887,7 +24915,7 @@
     ]
   },
   {
-    "id": "s_00779",
+    "id": "s_00780",
     "englishText": "I have to introduce Tom to the manager.",
     "koreanTranslation": "나는 톰을 매니저에게 소개시켜줘야 합니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24915,7 +24943,7 @@
     ]
   },
   {
-    "id": "s_00780",
+    "id": "s_00781",
     "englishText": "Tom sold his car to Mary.",
     "koreanTranslation": "톰은 그의 차를 메리에게 팔았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24939,7 +24967,7 @@
     ]
   },
   {
-    "id": "s_00781",
+    "id": "s_00782",
     "englishText": "How badly was Tom beaten?",
     "koreanTranslation": "톰이 얼마나 심하게 맞았니?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24962,7 +24990,7 @@
     ]
   },
   {
-    "id": "s_00782",
+    "id": "s_00783",
     "englishText": "What is your hobby?",
     "koreanTranslation": "취미가 뭡니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -24984,7 +25012,7 @@
     ]
   },
   {
-    "id": "s_00783",
+    "id": "s_00784",
     "englishText": "The girl gave her seat to an old woman in the bus.",
     "koreanTranslation": "그 여자아이는 버스 안에서 노부인에게 자리를 내주었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25021,7 +25049,7 @@
     ]
   },
   {
-    "id": "s_00784",
+    "id": "s_00785",
     "englishText": "This suit is fire-resistant.",
     "koreanTranslation": "이 슈트는 방화복입니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25044,7 +25072,7 @@
     ]
   },
   {
-    "id": "s_00785",
+    "id": "s_00786",
     "englishText": "Don't sign the document until you've read it.",
     "koreanTranslation": "서류를 읽기 전에는 사인하지 마세요",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25076,7 +25104,7 @@
     ]
   },
   {
-    "id": "s_00786",
+    "id": "s_00787",
     "englishText": "There is no trust where there is no democracy.",
     "koreanTranslation": "민주주의가 없는 곳에 신뢰는 없다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25105,7 +25133,7 @@
     ]
   },
   {
-    "id": "s_00787",
+    "id": "s_00788",
     "englishText": "Cars built nowadays are different from the ones built in the 70's.",
     "koreanTranslation": "요즘 자동차들은 70년대의 자동차들과는 다르다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25140,7 +25168,7 @@
     ]
   },
   {
-    "id": "s_00788",
+    "id": "s_00789",
     "englishText": "It's too dark so I can't see very well.",
     "koreanTranslation": "너무 어두워서 잘 볼 수 없다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25174,7 +25202,7 @@
     ]
   },
   {
-    "id": "s_00789",
+    "id": "s_00790",
     "englishText": "Africa is the poorest continent.",
     "koreanTranslation": "아프리카는 가장 가난한 대륙이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25197,7 +25225,7 @@
     ]
   },
   {
-    "id": "s_00790",
+    "id": "s_00791",
     "englishText": "As I said the last time, Wednesday was the 22nd anniversary of the fall of the Berlin Wall.",
     "koreanTranslation": "지난 번에 말했던 것처럼, 수요일은 베를린 장벽이 무너진 지 22년 되는 날이었어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25240,7 +25268,7 @@
     ]
   },
   {
-    "id": "s_00791",
+    "id": "s_00792",
     "englishText": "It is said that people can live comfortably if the nation is ruled with virtue.",
     "koreanTranslation": "덕으로 나라를 다스리면, 백성들이 편안히 잘살 수 있다고 했습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25283,7 +25311,7 @@
     ]
   },
   {
-    "id": "s_00792",
+    "id": "s_00793",
     "englishText": "There is no way to cancel a show even if I collapse on stage.",
     "koreanTranslation": "무대에서 쓰러지는 한이 있더라도 공연을 취소할 수는 없습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25325,7 +25353,7 @@
     ]
   },
   {
-    "id": "s_00793",
+    "id": "s_00794",
     "englishText": "Translate into the foreign language using clear and appropriate words.",
     "koreanTranslation": "명확하고 적절한 표현을 사용하여 해당 외국어로 번역하시오.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25359,7 +25387,7 @@
     ]
   },
   {
-    "id": "s_00794",
+    "id": "s_00795",
     "englishText": "You are so cruel to make me decide who should go there.",
     "koreanTranslation": "누가 거기에 갈지 나보고 결정하게 하다니 너 참 잔인하구나.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25397,7 +25425,7 @@
     ]
   },
   {
-    "id": "s_00795",
+    "id": "s_00796",
     "englishText": "Over my dead body shall I witness such a shameful sight.",
     "koreanTranslation": "내 눈에 흙이 들어가기 전까지는 그런 꼴 못 보오이다!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25432,7 +25460,7 @@
     ]
   },
   {
-    "id": "s_00796",
+    "id": "s_00797",
     "englishText": "Let's get a group photo.",
     "koreanTranslation": "단체 사진을 찍읍시다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25457,7 +25485,7 @@
     ]
   },
   {
-    "id": "s_00797",
+    "id": "s_00798",
     "englishText": "Oh, that's fascinating.",
     "koreanTranslation": "아, 신기합니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25477,7 +25505,7 @@
     ]
   },
   {
-    "id": "s_00798",
+    "id": "s_00799",
     "englishText": "Do you want to take a lap?",
     "koreanTranslation": "한 바퀴 돌래?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25505,7 +25533,7 @@
     ]
   },
   {
-    "id": "s_00799",
+    "id": "s_00800",
     "englishText": "It's a dictionary.",
     "koreanTranslation": "이것은 사전이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25526,7 +25554,7 @@
     ]
   },
   {
-    "id": "s_00800",
+    "id": "s_00801",
     "englishText": "Talk of the devil and he'll appear.",
     "koreanTranslation": "호랑이도 제 말을 하면 온다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25555,7 +25583,7 @@
     ]
   },
   {
-    "id": "s_00801",
+    "id": "s_00802",
     "englishText": "Love of money is the root of all evil.",
     "koreanTranslation": "돈을 사랑하는 마음이 모든 악의 근원이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25586,7 +25614,7 @@
     ]
   },
   {
-    "id": "s_00802",
+    "id": "s_00803",
     "englishText": "There are a lot of sheep in the pasture.",
     "koreanTranslation": "목초지에 양이 많이 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25618,7 +25646,7 @@
     ]
   },
   {
-    "id": "s_00803",
+    "id": "s_00804",
     "englishText": "I really appreciate all your help.",
     "koreanTranslation": "도와 주셔서 아주 고맙습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25644,7 +25672,7 @@
     ]
   },
   {
-    "id": "s_00804",
+    "id": "s_00805",
     "englishText": "It is difficult to convey the meaning exactly.",
     "koreanTranslation": "의미를 정확하게 전달하는 것은 어렵다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25674,7 +25702,7 @@
     ]
   },
   {
-    "id": "s_00805",
+    "id": "s_00806",
     "englishText": "Those rules foster discontent among students.",
     "koreanTranslation": "그 규칙들은 학생들간에 불평을 야기한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25700,7 +25728,7 @@
     ]
   },
   {
-    "id": "s_00806",
+    "id": "s_00807",
     "englishText": "The city government wants to set up special cycle lanes. However, a lot of drivers oppose the idea.",
     "koreanTranslation": "시 정부는 특별한 자전거 도로를 설치하려고 하나, 많은 운전자들은 그 구상에 반대한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25749,7 +25777,7 @@
     ]
   },
   {
-    "id": "s_00807",
+    "id": "s_00808",
     "englishText": "We must promote commerce with neighboring countries.",
     "koreanTranslation": "우리는 인접 국가들과의 교역을 촉진하여야 합니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25777,7 +25805,7 @@
     ]
   },
   {
-    "id": "s_00808",
+    "id": "s_00809",
     "englishText": "This isn't a very good brandy.",
     "koreanTranslation": "썩 좋은 브랜디는 아니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25804,7 +25832,7 @@
     ]
   },
   {
-    "id": "s_00809",
+    "id": "s_00810",
     "englishText": "I used to keep a diary in English when I was a student.",
     "koreanTranslation": "나는 학생일 때 영어로 일기를 쓰곤 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25841,7 +25869,7 @@
     ]
   },
   {
-    "id": "s_00810",
+    "id": "s_00811",
     "englishText": "Wages vary in relation to the age of the worker.",
     "koreanTranslation": "봉급은 노동자의 나이에 따라 변한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25874,7 +25902,7 @@
     ]
   },
   {
-    "id": "s_00811",
+    "id": "s_00812",
     "englishText": "Peel the potatoes and carrots.",
     "koreanTranslation": "감자와 당근의 껍질을 벗겨주세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25898,7 +25926,7 @@
     ]
   },
   {
-    "id": "s_00812",
+    "id": "s_00813",
     "englishText": "This plate isn't very clean.",
     "koreanTranslation": "이 접시는 그다지 깨끗하지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25923,7 +25951,7 @@
     ]
   },
   {
-    "id": "s_00813",
+    "id": "s_00814",
     "englishText": "The flag caught on fire.",
     "koreanTranslation": "깃발에 불이 붙었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25947,7 +25975,7 @@
     ]
   },
   {
-    "id": "s_00814",
+    "id": "s_00815",
     "englishText": "There is a word with that specific function.",
     "koreanTranslation": "그러한 기능을 가진 단어가 있어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25977,7 +26005,7 @@
     ]
   },
   {
-    "id": "s_00815",
+    "id": "s_00816",
     "englishText": "He will definitely come.",
     "koreanTranslation": "그는 분명히 올 것이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -25999,7 +26027,7 @@
     ]
   },
   {
-    "id": "s_00816",
+    "id": "s_00817",
     "englishText": "I think it is his intention.",
     "koreanTranslation": "그것이 그의 목적이라고 생각해요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26025,7 +26053,7 @@
     ]
   },
   {
-    "id": "s_00817",
+    "id": "s_00818",
     "englishText": "Get back to the lab.",
     "koreanTranslation": "연구실로 돌아가.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26049,7 +26077,7 @@
     ]
   },
   {
-    "id": "s_00818",
+    "id": "s_00819",
     "englishText": "Because of the thick fog, we could not see the signs clearly.",
     "koreanTranslation": "짙은 안개때문에, 우리는 도로표시를 잘 볼 수 없었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26086,7 +26114,7 @@
     ]
   },
   {
-    "id": "s_00819",
+    "id": "s_00820",
     "englishText": "He is satisfied with the job.",
     "koreanTranslation": "그는 일자리에 만족하고 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26112,7 +26140,7 @@
     ]
   },
   {
-    "id": "s_00820",
+    "id": "s_00821",
     "englishText": "I think this objection is valid.",
     "koreanTranslation": "나는 이 이의가 타당하다고 생각한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26138,7 +26166,7 @@
     ]
   },
   {
-    "id": "s_00821",
+    "id": "s_00822",
     "englishText": "I am losing my focus.",
     "koreanTranslation": "집중력이 점차 떨어진다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26161,7 +26189,7 @@
     ]
   },
   {
-    "id": "s_00822",
+    "id": "s_00823",
     "englishText": "That is a side issue.",
     "koreanTranslation": "그것은 부차적인 일이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26185,7 +26213,7 @@
     ]
   },
   {
-    "id": "s_00823",
+    "id": "s_00824",
     "englishText": "Kids are building sand castles on the beach.",
     "koreanTranslation": "아이들은 바닷가에서 모래로 성을 쌓고 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26215,7 +26243,7 @@
     ]
   },
   {
-    "id": "s_00824",
+    "id": "s_00825",
     "englishText": "No one in his class was able to solve the problem.",
     "koreanTranslation": "그의 학생들 중 누구도 그 문제를 풀 수 없었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26251,7 +26279,7 @@
     ]
   },
   {
-    "id": "s_00825",
+    "id": "s_00826",
     "englishText": "There is a large parking lot in front of the city hall.",
     "koreanTranslation": "시청 앞에는 큰 주차장이 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26289,7 +26317,7 @@
     ]
   },
   {
-    "id": "s_00826",
+    "id": "s_00827",
     "englishText": "We cannot sleep due to the noise.",
     "koreanTranslation": "소음때문에, 우리는 잠들수 없다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26318,7 +26346,7 @@
     ]
   },
   {
-    "id": "s_00827",
+    "id": "s_00828",
     "englishText": "The government is in control of the assembly.",
     "koreanTranslation": "정부는 의회의 통제하에 놓여있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26347,7 +26375,7 @@
     ]
   },
   {
-    "id": "s_00828",
+    "id": "s_00829",
     "englishText": "Today one of my colleagues talked about his job.",
     "koreanTranslation": "오늘 동료 한명이 본인 직장에 대해서 애기해줬어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26379,7 +26407,7 @@
     ]
   },
   {
-    "id": "s_00829",
+    "id": "s_00830",
     "englishText": "We'll deal with that when it happens.",
     "koreanTranslation": "일이 일어나면 그 때 처리할겁니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26408,7 +26436,7 @@
     ]
   },
   {
-    "id": "s_00830",
+    "id": "s_00831",
     "englishText": "Tom surrendered to the police.",
     "koreanTranslation": "톰은 경찰에게 항복했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26431,7 +26459,7 @@
     ]
   },
   {
-    "id": "s_00831",
+    "id": "s_00832",
     "englishText": "I've known him since college.",
     "koreanTranslation": "그를 대학 때부터 알았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26456,7 +26484,7 @@
     ]
   },
   {
-    "id": "s_00832",
+    "id": "s_00833",
     "englishText": "Tom is trying to avoid drinks with sugar.",
     "koreanTranslation": "톰은 설탕있는 음료수를 피하려고 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26485,7 +26513,7 @@
     ]
   },
   {
-    "id": "s_00833",
+    "id": "s_00834",
     "englishText": "He got 14 stitches on his forehead.",
     "koreanTranslation": "그는 이마를 14바늘 꿰맸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26511,7 +26539,7 @@
     ]
   },
   {
-    "id": "s_00834",
+    "id": "s_00835",
     "englishText": "An ant hole can bring down a river bank.",
     "koreanTranslation": "개미 구멍이 둑을 무너뜨릴 수도 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26542,7 +26570,7 @@
     ]
   },
   {
-    "id": "s_00835",
+    "id": "s_00836",
     "englishText": "Even a dog knows his master after five days.",
     "koreanTranslation": "개도 닷새만 되면 주인을 안다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26574,7 +26602,7 @@
     ]
   },
   {
-    "id": "s_00836",
+    "id": "s_00837",
     "englishText": "Perhaps Tom is too old to do this kind of thing.",
     "koreanTranslation": "아마 탐은 이런 일을 하기에는 나이가 많다",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26609,7 +26637,7 @@
     ]
   },
   {
-    "id": "s_00837",
+    "id": "s_00838",
     "englishText": "When I got home, I was very hungry.",
     "koreanTranslation": "집에 도착했을 때, 나는 너무 배고팠어",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26638,7 +26666,7 @@
     ]
   },
   {
-    "id": "s_00838",
+    "id": "s_00839",
     "englishText": "Which group do you want to join?",
     "koreanTranslation": "너는 어느 그룹에 들어가고 싶어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26666,7 +26694,7 @@
     ]
   },
   {
-    "id": "s_00839",
+    "id": "s_00840",
     "englishText": "I was overseas at the time.",
     "koreanTranslation": "그때 나는 해외에 있었어",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26692,7 +26720,7 @@
     ]
   },
   {
-    "id": "s_00840",
+    "id": "s_00841",
     "englishText": "That's a pencil.",
     "koreanTranslation": "그거 연필이야",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26713,7 +26741,7 @@
     ]
   },
   {
-    "id": "s_00841",
+    "id": "s_00842",
     "englishText": "The sky is covered in black clouds.",
     "koreanTranslation": "하늘에 먹구름 잔뜩 꼈넼",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26741,7 +26769,7 @@
     ]
   },
   {
-    "id": "s_00842",
+    "id": "s_00843",
     "englishText": "Working in such conditions was especially difficult.",
     "koreanTranslation": "저런 상태에서 일하는 것은 특히 어려운 일이었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26769,7 +26797,7 @@
     ]
   },
   {
-    "id": "s_00843",
+    "id": "s_00844",
     "englishText": "Attacking Libya was a serious mistake.",
     "koreanTranslation": "리비아를 공격하는 것은 중대한 실수였다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26794,7 +26822,7 @@
     ]
   },
   {
-    "id": "s_00844",
+    "id": "s_00845",
     "englishText": "May I see your license?",
     "koreanTranslation": "당신의 라이센스를 봐도 되겠습니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26818,7 +26846,7 @@
     ]
   },
   {
-    "id": "s_00845",
+    "id": "s_00846",
     "englishText": "The castle has been restored and is open to the public.",
     "koreanTranslation": "성이 복원되었고, 대중에게 개방되어 있는 상태야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26852,7 +26880,7 @@
     ]
   },
   {
-    "id": "s_00846",
+    "id": "s_00847",
     "englishText": "I don't like chocolate.",
     "koreanTranslation": "나는 초콜렛을 좋아하지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26875,7 +26903,7 @@
     ]
   },
   {
-    "id": "s_00847",
+    "id": "s_00848",
     "englishText": "Tom fainted at the sight of the needle.",
     "koreanTranslation": "톰은 바늘의 광경을 보고 실신했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26903,7 +26931,7 @@
     ]
   },
   {
-    "id": "s_00848",
+    "id": "s_00849",
     "englishText": "You can't force yourself to forget something.",
     "koreanTranslation": "기억을 억지로 잊게 할 수는 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26932,7 +26960,7 @@
     ]
   },
   {
-    "id": "s_00849",
+    "id": "s_00850",
     "englishText": "Tom said he's weak.",
     "koreanTranslation": "톰은 자신이 약하다고 말했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26954,7 +26982,7 @@
     ]
   },
   {
-    "id": "s_00850",
+    "id": "s_00851",
     "englishText": "Nothing is certain but death and taxes.",
     "koreanTranslation": "죽음과 세금만큼 확실한 것은 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -26982,7 +27010,7 @@
     ]
   },
   {
-    "id": "s_00851",
+    "id": "s_00852",
     "englishText": "Don't try to talk. Save your energy.",
     "koreanTranslation": "말하려 하지마. 차라리 에너지를 아껴.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27011,7 +27039,7 @@
     ]
   },
   {
-    "id": "s_00852",
+    "id": "s_00853",
     "englishText": "Tom likes butter too much.",
     "koreanTranslation": "톰은 버터를 너무 좋아하네.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27034,7 +27062,7 @@
     ]
   },
   {
-    "id": "s_00853",
+    "id": "s_00854",
     "englishText": "I think that Tom is offended.",
     "koreanTranslation": "내 생각에 톰은 기분이 상해있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27059,7 +27087,7 @@
     ]
   },
   {
-    "id": "s_00854",
+    "id": "s_00855",
     "englishText": "This pizza is terrible.",
     "koreanTranslation": "이 피자 너무 끔찍해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27081,7 +27109,7 @@
     ]
   },
   {
-    "id": "s_00855",
+    "id": "s_00856",
     "englishText": "I'm feeling really confident now.",
     "koreanTranslation": "난 지금 자신감에 넘치고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27106,7 +27134,7 @@
     ]
   },
   {
-    "id": "s_00856",
+    "id": "s_00857",
     "englishText": "Mary is both attractive and intelligent.",
     "koreanTranslation": "메리는 매력적인데다가 지적이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27131,7 +27159,7 @@
     ]
   },
   {
-    "id": "s_00857",
+    "id": "s_00858",
     "englishText": "Tom's attitude has changed.",
     "koreanTranslation": "톰의 태도가 변했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27152,7 +27180,7 @@
     ]
   },
   {
-    "id": "s_00858",
+    "id": "s_00859",
     "englishText": "Tom barely passed the exam.",
     "koreanTranslation": "톰은 시험 간신히 붙었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27175,7 +27203,7 @@
     ]
   },
   {
-    "id": "s_00859",
+    "id": "s_00860",
     "englishText": "Feeling chilly, I turned on the heater.",
     "koreanTranslation": "한기를 느껴서 히터를 켰다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27203,7 +27231,7 @@
     ]
   },
   {
-    "id": "s_00860",
+    "id": "s_00861",
     "englishText": "It is true that she is pretty, but she is selfish.",
     "koreanTranslation": "그사람이 예쁘다는 것은 사실이지만 근데 좀 이기적이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27236,7 +27264,7 @@
     ]
   },
   {
-    "id": "s_00861",
+    "id": "s_00862",
     "englishText": "Tom has very good problem-solving skills.",
     "koreanTranslation": "톰은 뛰어난 문제해결능력을 가지고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27262,7 +27290,7 @@
     ]
   },
   {
-    "id": "s_00862",
+    "id": "s_00863",
     "englishText": "Both Tom and I prefer watching comedies.",
     "koreanTranslation": "나랑 톰 둘다 코미디 보는 것을 선호해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27289,7 +27317,7 @@
     ]
   },
   {
-    "id": "s_00863",
+    "id": "s_00864",
     "englishText": "Will you lend me your knife?",
     "koreanTranslation": "네 나이프좀 빌려줄래?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27314,7 +27342,7 @@
     ]
   },
   {
-    "id": "s_00864",
+    "id": "s_00865",
     "englishText": "I think Tom should go on a diet.",
     "koreanTranslation": "톰은 다이어트를 해야할 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27343,7 +27371,7 @@
     ]
   },
   {
-    "id": "s_00865",
+    "id": "s_00866",
     "englishText": "I have nowhere to sleep tonight.",
     "koreanTranslation": "난 오늘밤 잘 곳이 아무데도 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27369,7 +27397,7 @@
     ]
   },
   {
-    "id": "s_00866",
+    "id": "s_00867",
     "englishText": "Always cite your sources.",
     "koreanTranslation": "항상 네 자료를 인용하도록 해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27391,7 +27419,7 @@
     ]
   },
   {
-    "id": "s_00867",
+    "id": "s_00868",
     "englishText": "Not knowing what to say, he remained silent.",
     "koreanTranslation": "무슨 말을 할지 모르는 채, 그는 침묵을 지키고 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27421,7 +27449,7 @@
     ]
   },
   {
-    "id": "s_00868",
+    "id": "s_00869",
     "englishText": "Allow me to demonstrate my invention to you.",
     "koreanTranslation": "내 발명품 시연하게 해주라.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27449,7 +27477,7 @@
     ]
   },
   {
-    "id": "s_00869",
+    "id": "s_00870",
     "englishText": "Tom isn't a lazy boy. As a matter of fact, he works hard.",
     "koreanTranslation": "톰은 게으른 아이가 아니야. 실제로는 열심히 해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27488,7 +27516,7 @@
     ]
   },
   {
-    "id": "s_00870",
+    "id": "s_00871",
     "englishText": "Don't be so greedy.",
     "koreanTranslation": "그렇게 욕심부리지 마.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27511,7 +27539,7 @@
     ]
   },
   {
-    "id": "s_00871",
+    "id": "s_00872",
     "englishText": "I'm proud of Tom's accomplishments.",
     "koreanTranslation": "난 톰의 성과가 자랑스러워.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27535,7 +27563,7 @@
     ]
   },
   {
-    "id": "s_00872",
+    "id": "s_00873",
     "englishText": "I'm aware this is Monday.",
     "koreanTranslation": "지금 월요일이라는 것을 자각하고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27558,7 +27586,7 @@
     ]
   },
   {
-    "id": "s_00873",
+    "id": "s_00874",
     "englishText": "My reputation has been destroyed.",
     "koreanTranslation": "내 평판은 파탄났어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27582,7 +27610,7 @@
     ]
   },
   {
-    "id": "s_00874",
+    "id": "s_00875",
     "englishText": "Who's your favorite composer?",
     "koreanTranslation": "네가 가장 좋아하는 작곡가는 누구야?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27605,7 +27633,7 @@
     ]
   },
   {
-    "id": "s_00875",
+    "id": "s_00876",
     "englishText": "I suspect that Tom doesn't want to do that.",
     "koreanTranslation": "내 생각엔 톰이 저걸 하고 싶어하지 않는 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27635,7 +27663,7 @@
     ]
   },
   {
-    "id": "s_00876",
+    "id": "s_00877",
     "englishText": "Tom said he felt responsible.",
     "koreanTranslation": "톰은 책임감을 느낀다고 말했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27658,7 +27686,7 @@
     ]
   },
   {
-    "id": "s_00877",
+    "id": "s_00878",
     "englishText": "Tom has decided to go skiing next weekend.",
     "koreanTranslation": "톰은 다음주에 스키타러 가기로 결심했다더라.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27687,7 +27715,7 @@
     ]
   },
   {
-    "id": "s_00878",
+    "id": "s_00879",
     "englishText": "I made a really big sandwich for Tom.",
     "koreanTranslation": "난 톰을 위해서 아주 큰 샌드위치를 만들었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27716,7 +27744,7 @@
     ]
   },
   {
-    "id": "s_00879",
+    "id": "s_00880",
     "englishText": "I didn't want to bother Tom while he was studying.",
     "koreanTranslation": "나는 톰이 공부하는 동안에는 귀찮게 하고 싶지 않았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27750,7 +27778,7 @@
     ]
   },
   {
-    "id": "s_00880",
+    "id": "s_00881",
     "englishText": "Please check my vision.",
     "koreanTranslation": "내 시력 검사 부탁해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27772,7 +27800,7 @@
     ]
   },
   {
-    "id": "s_00881",
+    "id": "s_00882",
     "englishText": "Doctors use medical equipment.",
     "koreanTranslation": "의사는 의료도구를 사용해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27794,7 +27822,7 @@
     ]
   },
   {
-    "id": "s_00882",
+    "id": "s_00883",
     "englishText": "Tom has an appointment at 2:30.",
     "koreanTranslation": "톰은 2시 30분에 약속이 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27818,7 +27846,7 @@
     ]
   },
   {
-    "id": "s_00883",
+    "id": "s_00884",
     "englishText": "Tom really wants to lose weight.",
     "koreanTranslation": "톰은 정말 살을 빼고 싶어해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27843,7 +27871,7 @@
     ]
   },
   {
-    "id": "s_00884",
+    "id": "s_00885",
     "englishText": "I think that Tom is sensible.",
     "koreanTranslation": "톰은 예민한 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27868,7 +27896,7 @@
     ]
   },
   {
-    "id": "s_00885",
+    "id": "s_00886",
     "englishText": "Tom is concentrating, isn't he?",
     "koreanTranslation": "톰은 집중하고 있지?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27891,7 +27919,7 @@
     ]
   },
   {
-    "id": "s_00886",
+    "id": "s_00887",
     "englishText": "I recognized Tom right away.",
     "koreanTranslation": "나는 톰을 즉각 알아챘어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27914,7 +27942,7 @@
     ]
   },
   {
-    "id": "s_00887",
+    "id": "s_00888",
     "englishText": "I assure you this is only temporary.",
     "koreanTranslation": "이건 단지 임시방편이라니까.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27942,7 +27970,7 @@
     ]
   },
   {
-    "id": "s_00888",
+    "id": "s_00889",
     "englishText": "I think Tom would be thrilled.",
     "koreanTranslation": "내 생각에 톰은 아주 신나할 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27967,7 +27995,7 @@
     ]
   },
   {
-    "id": "s_00889",
+    "id": "s_00890",
     "englishText": "Tom has an addictive personality.",
     "koreanTranslation": "톰은 중독 성향이 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -27990,7 +28018,7 @@
     ]
   },
   {
-    "id": "s_00890",
+    "id": "s_00891",
     "englishText": "He's addicted to drugs.",
     "koreanTranslation": "그 사람은 마약 중독자야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28013,7 +28041,7 @@
     ]
   },
   {
-    "id": "s_00891",
+    "id": "s_00892",
     "englishText": "When I was a boy, I was addicted to reading detective stories.",
     "koreanTranslation": "내가 어렸을 때, 나는 추리 소설 중독자였어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28049,7 +28077,7 @@
     ]
   },
   {
-    "id": "s_00892",
+    "id": "s_00893",
     "englishText": "The human mind is good at recognizing patterns.",
     "koreanTranslation": "인간의 마음은 패턴을 인식하는 것을 잘해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28079,7 +28107,7 @@
     ]
   },
   {
-    "id": "s_00893",
+    "id": "s_00894",
     "englishText": "Human relationships are very complex.",
     "koreanTranslation": "인간 관계는 아주 복잡해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28103,7 +28131,7 @@
     ]
   },
   {
-    "id": "s_00894",
+    "id": "s_00895",
     "englishText": "There is no limit to human desire.",
     "koreanTranslation": "인간의 욕구는 끝이 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28131,7 +28159,7 @@
     ]
   },
   {
-    "id": "s_00895",
+    "id": "s_00896",
     "englishText": "A human body consists of a countless number of cells.",
     "koreanTranslation": "인간의 몸은 수많은 세포들로 구성되어 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28163,7 +28191,7 @@
     ]
   },
   {
-    "id": "s_00896",
+    "id": "s_00897",
     "englishText": "He has a deep insight into human psychology.",
     "koreanTranslation": "그 사람은 인간 심리에 높은 식견이 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28193,7 +28221,7 @@
     ]
   },
   {
-    "id": "s_00897",
+    "id": "s_00898",
     "englishText": "Common causes of stress are work and human relationships.",
     "koreanTranslation": "스트레스의 일반적 원인은 업무와 인간 관계에 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28225,7 +28253,7 @@
     ]
   },
   {
-    "id": "s_00898",
+    "id": "s_00899",
     "englishText": "Mary died of breast cancer.",
     "koreanTranslation": "메리는 유방암으로 죽었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28248,7 +28276,7 @@
     ]
   },
   {
-    "id": "s_00899",
+    "id": "s_00900",
     "englishText": "I'm sorry that I ruined your wedding.",
     "koreanTranslation": "결혼식을 망쳐서 미안해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28276,7 +28304,7 @@
     ]
   },
   {
-    "id": "s_00900",
+    "id": "s_00901",
     "englishText": "Tom is reading a magazine.",
     "koreanTranslation": "톰은 잡지를 읽고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28299,7 +28327,7 @@
     ]
   },
   {
-    "id": "s_00901",
+    "id": "s_00902",
     "englishText": "I'm going to trust my instincts.",
     "koreanTranslation": "나는 내 직감을 믿어보려 해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28325,7 +28353,7 @@
     ]
   },
   {
-    "id": "s_00902",
+    "id": "s_00903",
     "englishText": "Drive at a steady speed.",
     "koreanTranslation": "일정한 속도로 운전해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28349,7 +28377,7 @@
     ]
   },
   {
-    "id": "s_00903",
+    "id": "s_00904",
     "englishText": "We can't predict how Tom will feel.",
     "koreanTranslation": "톰이 어떻게 느낄지 우린 예상할 수 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28377,7 +28405,7 @@
     ]
   },
   {
-    "id": "s_00904",
+    "id": "s_00905",
     "englishText": "Tom is having a tough time.",
     "koreanTranslation": "톰은 힘든 시간을 보내고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28402,7 +28430,7 @@
     ]
   },
   {
-    "id": "s_00905",
+    "id": "s_00906",
     "englishText": "Did you just insult me?",
     "koreanTranslation": "방금 날 모욕했어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28426,7 +28454,7 @@
     ]
   },
   {
-    "id": "s_00906",
+    "id": "s_00907",
     "englishText": "I'm taking a shower right now.",
     "koreanTranslation": "난 지금 샤워하고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28453,7 +28481,7 @@
     ]
   },
   {
-    "id": "s_00907",
+    "id": "s_00908",
     "englishText": "Neither Tom nor Mary was injured.",
     "koreanTranslation": "톰도 메리도 안 다쳤어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28477,7 +28505,7 @@
     ]
   },
   {
-    "id": "s_00908",
+    "id": "s_00909",
     "englishText": "Physics is more difficult than mathematics.",
     "koreanTranslation": "물리는 수학보다 훨씬 더 어려워.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28503,7 +28531,7 @@
     ]
   },
   {
-    "id": "s_00909",
+    "id": "s_00910",
     "englishText": "I'm not a communist.",
     "koreanTranslation": "난 공산주의자가 아니야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28526,7 +28554,7 @@
     ]
   },
   {
-    "id": "s_00910",
+    "id": "s_00911",
     "englishText": "I prefer quality to quantity.",
     "koreanTranslation": "나는 양보다 질을 선호해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28550,7 +28578,7 @@
     ]
   },
   {
-    "id": "s_00911",
+    "id": "s_00912",
     "englishText": "Tom thinks that I'm romantic.",
     "koreanTranslation": "톰은 내가 로맨틱하다고 생각해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28574,7 +28602,7 @@
     ]
   },
   {
-    "id": "s_00912",
+    "id": "s_00913",
     "englishText": "Never press this button.",
     "koreanTranslation": "절대 이 버튼을 누르지 마.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28596,7 +28624,7 @@
     ]
   },
   {
-    "id": "s_00913",
+    "id": "s_00914",
     "englishText": "I was only thirteen at the time.",
     "koreanTranslation": "그 당시 나는 열세살일 뿐이었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28624,7 +28652,7 @@
     ]
   },
   {
-    "id": "s_00914",
+    "id": "s_00915",
     "englishText": "My calculation was correct.",
     "koreanTranslation": "내 계산은 정확했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28646,7 +28674,7 @@
     ]
   },
   {
-    "id": "s_00915",
+    "id": "s_00916",
     "englishText": "Mary and I are engaged.",
     "koreanTranslation": "나와 메리는 약혼했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28669,7 +28697,7 @@
     ]
   },
   {
-    "id": "s_00916",
+    "id": "s_00917",
     "englishText": "The data was completely useless.",
     "koreanTranslation": "그 데이터는 완전히 쓸모없었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28693,7 +28721,7 @@
     ]
   },
   {
-    "id": "s_00917",
+    "id": "s_00918",
     "englishText": "Have you ever been on a ship?",
     "koreanTranslation": "배에 한번이라도 타본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28721,7 +28749,7 @@
     ]
   },
   {
-    "id": "s_00918",
+    "id": "s_00919",
     "englishText": "Have you ever been robbed?",
     "koreanTranslation": "한번이라도 도둑맞았던 적이 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28745,7 +28773,7 @@
     ]
   },
   {
-    "id": "s_00919",
+    "id": "s_00920",
     "englishText": "Have you ever been bitten by your dog?",
     "koreanTranslation": "네 개한테 물려본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28774,7 +28802,7 @@
     ]
   },
   {
-    "id": "s_00920",
+    "id": "s_00921",
     "englishText": "Have you ever been inside this cave?",
     "koreanTranslation": "이 동굴 안에 들어가본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28802,7 +28830,7 @@
     ]
   },
   {
-    "id": "s_00921",
+    "id": "s_00922",
     "englishText": "Have you ever been on a helicopter?",
     "koreanTranslation": "헬리콥터 타본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28830,7 +28858,7 @@
     ]
   },
   {
-    "id": "s_00922",
+    "id": "s_00923",
     "englishText": "Have you ever been in a long distance relationship?",
     "koreanTranslation": "장거리 연애 해본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28862,7 +28890,7 @@
     ]
   },
   {
-    "id": "s_00923",
+    "id": "s_00924",
     "englishText": "Have you ever been betrayed by a friend?",
     "koreanTranslation": "친구에게 배신 당해본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28892,7 +28920,7 @@
     ]
   },
   {
-    "id": "s_00924",
+    "id": "s_00925",
     "englishText": "Have you ever been in jail?",
     "koreanTranslation": "너 감옥에 간 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28918,7 +28946,7 @@
     ]
   },
   {
-    "id": "s_00925",
+    "id": "s_00926",
     "englishText": "Have you ever been stuck in an elevator?",
     "koreanTranslation": "엘레베이터에 갇혀본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28948,7 +28976,7 @@
     ]
   },
   {
-    "id": "s_00926",
+    "id": "s_00927",
     "englishText": "I heard that Tom attempted suicide.",
     "koreanTranslation": "톰이 자살을 시도했다고 들었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28973,7 +29001,7 @@
     ]
   },
   {
-    "id": "s_00927",
+    "id": "s_00928",
     "englishText": "I felt very isolated.",
     "koreanTranslation": "난 아주 고립된 기분이었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -28995,7 +29023,7 @@
     ]
   },
   {
-    "id": "s_00928",
+    "id": "s_00929",
     "englishText": "No one was excluded.",
     "koreanTranslation": "아무도 소외되지 않았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29017,7 +29045,7 @@
     ]
   },
   {
-    "id": "s_00929",
+    "id": "s_00930",
     "englishText": "I think it's dangerous to climb that mountain alone.",
     "koreanTranslation": "저 산에 혼자서 등반하는 건 위험한 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29050,7 +29078,7 @@
     ]
   },
   {
-    "id": "s_00930",
+    "id": "s_00931",
     "englishText": "It's very sad indeed.",
     "koreanTranslation": "말 그대로 너무 슬프네.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29073,7 +29101,7 @@
     ]
   },
   {
-    "id": "s_00931",
+    "id": "s_00932",
     "englishText": "I can't describe my sadness.",
     "koreanTranslation": "나의 슬픔을 뭐라 표현할 수가 없네.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29097,7 +29125,7 @@
     ]
   },
   {
-    "id": "s_00932",
+    "id": "s_00933",
     "englishText": "Do you suffer from depression?",
     "koreanTranslation": "우울증에 앓고 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29121,7 +29149,7 @@
     ]
   },
   {
-    "id": "s_00933",
+    "id": "s_00934",
     "englishText": "Tom suffers from chronic back pain.",
     "koreanTranslation": "톰은 만성 요통에 시달리고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29146,7 +29174,7 @@
     ]
   },
   {
-    "id": "s_00934",
+    "id": "s_00935",
     "englishText": "I want Tom to eat lunch with me.",
     "koreanTranslation": "난 톰이 나랑 점심 먹었으면 좋겠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29174,7 +29202,7 @@
     ]
   },
   {
-    "id": "s_00935",
+    "id": "s_00936",
     "englishText": "I don't like cookies, either.",
     "koreanTranslation": "난 쿠키도 안 좋아해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29199,7 +29227,7 @@
     ]
   },
   {
-    "id": "s_00936",
+    "id": "s_00937",
     "englishText": "Tom is an adult, but he doesn't act like one.",
     "koreanTranslation": "톰은 어른이면서도 어른답게 행동을 안 해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29233,7 +29261,7 @@
     ]
   },
   {
-    "id": "s_00937",
+    "id": "s_00938",
     "englishText": "Don't act like you're so innocent.",
     "koreanTranslation": "너 그렇게 순수한 척 하지 마.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29261,7 +29289,7 @@
     ]
   },
   {
-    "id": "s_00938",
+    "id": "s_00939",
     "englishText": "I tried to act impressed.",
     "koreanTranslation": "나는 감동한 것처럼 보이려고 노력했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29285,7 +29313,7 @@
     ]
   },
   {
-    "id": "s_00939",
+    "id": "s_00940",
     "englishText": "What's your favorite kind of cheese?",
     "koreanTranslation": "어떤 종류의 치즈를 가장 좋아해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29312,7 +29340,7 @@
     ]
   },
   {
-    "id": "s_00940",
+    "id": "s_00941",
     "englishText": "Tom has no social skills.",
     "koreanTranslation": "톰은 눈치가 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29335,7 +29363,7 @@
     ]
   },
   {
-    "id": "s_00941",
+    "id": "s_00942",
     "englishText": "Ants are social insects.",
     "koreanTranslation": "개미는 사회적인 동물이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29357,7 +29385,7 @@
     ]
   },
   {
-    "id": "s_00942",
+    "id": "s_00943",
     "englishText": "Social media is a waste of time.",
     "koreanTranslation": "소셜 미디어는 시간 낭비야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29385,7 +29413,7 @@
     ]
   },
   {
-    "id": "s_00943",
+    "id": "s_00944",
     "englishText": "Tom is a family-oriented person.",
     "koreanTranslation": "톰은 가정 중심적인 사람이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29409,7 +29437,7 @@
     ]
   },
   {
-    "id": "s_00944",
+    "id": "s_00945",
     "englishText": "A cute girl caught Tom's eye.",
     "koreanTranslation": "귀여운 여자애가 톰의 눈길을 사로잡았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29434,7 +29462,7 @@
     ]
   },
   {
-    "id": "s_00945",
+    "id": "s_00946",
     "englishText": "You're trying to confuse me, aren't you?",
     "koreanTranslation": "넌 날 혼란스럽게 하려고 하는 거지?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29462,7 +29490,7 @@
     ]
   },
   {
-    "id": "s_00946",
+    "id": "s_00947",
     "englishText": "Tom withdrew some money from his bank account.",
     "koreanTranslation": "톰은 자기 은행 계좌에서 돈을 좀 빼갔어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29491,7 +29519,7 @@
     ]
   },
   {
-    "id": "s_00947",
+    "id": "s_00948",
     "englishText": "This medicine will relieve the pain.",
     "koreanTranslation": "이 약은 통증을 줄여줄 거야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29517,7 +29545,7 @@
     ]
   },
   {
-    "id": "s_00948",
+    "id": "s_00949",
     "englishText": "I didn't scream.",
     "koreanTranslation": "난 비명을 지르지 않았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29538,7 +29566,7 @@
     ]
   },
   {
-    "id": "s_00949",
+    "id": "s_00950",
     "englishText": "We only take cash.",
     "koreanTranslation": "우리는 현금만 가져갈 거야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29560,7 +29588,7 @@
     ]
   },
   {
-    "id": "s_00950",
+    "id": "s_00951",
     "englishText": "The real issue is how to prevent the disease.",
     "koreanTranslation": "진짜 문제는 어떻게 질병을 막는지야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29591,7 +29619,7 @@
     ]
   },
   {
-    "id": "s_00951",
+    "id": "s_00952",
     "englishText": "When should I feed the dog?",
     "koreanTranslation": "언제 개한테 먹이를 줘야 해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29617,7 +29645,7 @@
     ]
   },
   {
-    "id": "s_00952",
+    "id": "s_00953",
     "englishText": "We're collecting blankets for the homeless.",
     "koreanTranslation": "우린 노숙자들을 위해 담요를 모으고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29644,7 +29672,7 @@
     ]
   },
   {
-    "id": "s_00953",
+    "id": "s_00954",
     "englishText": "Physics is a branch of science.",
     "koreanTranslation": "물리는 과학의 한 갈래에 속해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29670,7 +29698,7 @@
     ]
   },
   {
-    "id": "s_00954",
+    "id": "s_00955",
     "englishText": "Science is based on very careful observations.",
     "koreanTranslation": "과학은 아주 주의깊은 관찰을 토대로 해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29698,7 +29726,7 @@
     ]
   },
   {
-    "id": "s_00955",
+    "id": "s_00956",
     "englishText": "Tom had a crush on his science teacher.",
     "koreanTranslation": "톰은 자기 과학 선생님한테 반했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29727,7 +29755,7 @@
     ]
   },
   {
-    "id": "s_00956",
+    "id": "s_00957",
     "englishText": "Since the war, Japan has advanced greatly in science and technology.",
     "koreanTranslation": "전쟁 이래로 일본은 과학과 기술에서 큰 진보를 이루었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29762,7 +29790,7 @@
     ]
   },
   {
-    "id": "s_00957",
+    "id": "s_00958",
     "englishText": "A virus infected Tom's computer.",
     "koreanTranslation": "톰 컴퓨터는 바이러스에 감염되었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29785,7 +29813,7 @@
     ]
   },
   {
-    "id": "s_00958",
+    "id": "s_00959",
     "englishText": "This computer has a Pentium processor.",
     "koreanTranslation": "이 컴퓨터는 펜티엄 프로세서를 탑재했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29810,7 +29838,7 @@
     ]
   },
   {
-    "id": "s_00959",
+    "id": "s_00960",
     "englishText": "This technique isn't easy to learn.",
     "koreanTranslation": "이 기술은 배우기 쉽지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29837,7 +29865,7 @@
     ]
   },
   {
-    "id": "s_00960",
+    "id": "s_00961",
     "englishText": "I like learning ancient languages.",
     "koreanTranslation": "난 고대 언어를 배우는 걸 좋아해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29861,7 +29889,7 @@
     ]
   },
   {
-    "id": "s_00961",
+    "id": "s_00962",
     "englishText": "Tom learned to dive when he was thirteen.",
     "koreanTranslation": "톰은 열 세살일 때 잠수하는 법을 배웠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29890,7 +29918,7 @@
     ]
   },
   {
-    "id": "s_00962",
+    "id": "s_00963",
     "englishText": "Learning a musical instrument trains the mind.",
     "koreanTranslation": "악기를 배우는 건 정신을 훈련시킬 수 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29918,7 +29946,7 @@
     ]
   },
   {
-    "id": "s_00963",
+    "id": "s_00964",
     "englishText": "If you don't study hard, you'll continue to get poor scores.",
     "koreanTranslation": "열심히 공부하지 않으면 앞으로도 낮은 점수를 받게 될 거야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29955,7 +29983,7 @@
     ]
   },
   {
-    "id": "s_00964",
+    "id": "s_00965",
     "englishText": "I think your hypothesis is correct.",
     "koreanTranslation": "네 가설이 맞는 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -29981,7 +30009,7 @@
     ]
   },
   {
-    "id": "s_00965",
+    "id": "s_00966",
     "englishText": "Police are trained to use weapons.",
     "koreanTranslation": "경찰은 총을 쓸 수 있도록 훈련받았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30007,7 +30035,7 @@
     ]
   },
   {
-    "id": "s_00966",
+    "id": "s_00967",
     "englishText": "Tom used to be a primary school teacher.",
     "koreanTranslation": "톰은 한때 초등학교 선생님이었었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30036,7 +30064,7 @@
     ]
   },
   {
-    "id": "s_00967",
+    "id": "s_00968",
     "englishText": "Robots are used to manufacture cars.",
     "koreanTranslation": "로봇은 자동차를 대량생산할 때 쓰여.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30062,7 +30090,7 @@
     ]
   },
   {
-    "id": "s_00968",
+    "id": "s_00969",
     "englishText": "I used to go to Boston quite frequently.",
     "koreanTranslation": "난 보스턴에 꽤 자주 갔었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30090,7 +30118,7 @@
     ]
   },
   {
-    "id": "s_00969",
+    "id": "s_00970",
     "englishText": "Do you remember how slow the Internet used to be?",
     "koreanTranslation": "한때 인터넷이 얼마나 느렸었는지 기억해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30124,7 +30152,7 @@
     ]
   },
   {
-    "id": "s_00970",
+    "id": "s_00971",
     "englishText": "You can't erase the past.",
     "koreanTranslation": "과거를 지울 순 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30149,7 +30177,7 @@
     ]
   },
   {
-    "id": "s_00971",
+    "id": "s_00972",
     "englishText": "Not all of my cats are gray.",
     "koreanTranslation": "우리 고양이들 모두가 회색인 건 아니야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30177,7 +30205,7 @@
     ]
   },
   {
-    "id": "s_00972",
+    "id": "s_00973",
     "englishText": "The cat lay hidden in the bushes.",
     "koreanTranslation": "고양이가 덤불 속에 숨어 있었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30204,7 +30232,7 @@
     ]
   },
   {
-    "id": "s_00973",
+    "id": "s_00974",
     "englishText": "This cat is very fat.",
     "koreanTranslation": "이 고양이는 너무 살이 쪘어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30228,7 +30256,7 @@
     ]
   },
   {
-    "id": "s_00974",
+    "id": "s_00975",
     "englishText": "Her nails are red.",
     "koreanTranslation": "그 사람의 손톱은 빨간색이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30250,7 +30278,7 @@
     ]
   },
   {
-    "id": "s_00975",
+    "id": "s_00976",
     "englishText": "This building has a green roof.",
     "koreanTranslation": "이 건물의 지붕은 초록색이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30276,7 +30304,7 @@
     ]
   },
   {
-    "id": "s_00976",
+    "id": "s_00977",
     "englishText": "I don't envy him.",
     "koreanTranslation": "난 그 사람이 부럽지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30299,7 +30327,7 @@
     ]
   },
   {
-    "id": "s_00977",
+    "id": "s_00978",
     "englishText": "Only four horses competed in the race.",
     "koreanTranslation": "오직 네 마리 말만 경주에 참가했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30327,7 +30355,7 @@
     ]
   },
   {
-    "id": "s_00978",
+    "id": "s_00979",
     "englishText": "The sum of all the angles in a triangle equals 180 degrees.",
     "koreanTranslation": "삼각형에 있는 모든 각도의 합은 180도야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30363,7 +30391,7 @@
     ]
   },
   {
-    "id": "s_00979",
+    "id": "s_00980",
     "englishText": "All men are equal under the law.",
     "koreanTranslation": "모든 사람은 법 아래에 동등해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30391,7 +30419,7 @@
     ]
   },
   {
-    "id": "s_00980",
+    "id": "s_00981",
     "englishText": "Tom is now a software engineer.",
     "koreanTranslation": "톰은 이제 소프트웨어 기술자야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30416,7 +30444,7 @@
     ]
   },
   {
-    "id": "s_00981",
+    "id": "s_00982",
     "englishText": "You are a mechanical engineer and I am a software developer.",
     "koreanTranslation": "넌 기계 기술자이고 난 소프트웨어 개발자야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30450,7 +30478,7 @@
     ]
   },
   {
-    "id": "s_00982",
+    "id": "s_00983",
     "englishText": "Can you help me install this software?",
     "koreanTranslation": "이 소프트웨어 설치하는 법을 알려줄 수 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30478,7 +30506,7 @@
     ]
   },
   {
-    "id": "s_00983",
+    "id": "s_00984",
     "englishText": "What's your favorite image editing software?",
     "koreanTranslation": "어떤 것이 네가 가장 좋아하는 사진 편집 소프트웨어야?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30505,7 +30533,7 @@
     ]
   },
   {
-    "id": "s_00984",
+    "id": "s_00985",
     "englishText": "I don't know if it's a bug or not, but this software doesn't work correctly.",
     "koreanTranslation": "이게 버그인지 아닌지 모르겠는데, 이 소프트웨어는 제대로 동작하지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30549,7 +30577,7 @@
     ]
   },
   {
-    "id": "s_00985",
+    "id": "s_00986",
     "englishText": "Software is constantly evolving.",
     "koreanTranslation": "소프트웨어는 끊임없이 진화하고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30571,7 +30599,7 @@
     ]
   },
   {
-    "id": "s_00986",
+    "id": "s_00987",
     "englishText": "Do you have the most recent version of this software?",
     "koreanTranslation": "이 소프트웨어의 가장 최신 버전을 갖고 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30605,7 +30633,7 @@
     ]
   },
   {
-    "id": "s_00987",
+    "id": "s_00988",
     "englishText": "We have no evidence that such a virus exists.",
     "koreanTranslation": "우리에겐 그런 종류의 바이러스가 존재하는지 증거가 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30637,7 +30665,7 @@
     ]
   },
   {
-    "id": "s_00988",
+    "id": "s_00989",
     "englishText": "This grocery store only sells organic food.",
     "koreanTranslation": "이 슈퍼마켓에선 오직 유기농 음식만 팔아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30665,7 +30693,7 @@
     ]
   },
   {
-    "id": "s_00989",
+    "id": "s_00990",
     "englishText": "I managed to crack the code.",
     "koreanTranslation": "난 코드를 간신히 해독했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30691,7 +30719,7 @@
     ]
   },
   {
-    "id": "s_00990",
+    "id": "s_00991",
     "englishText": "Muscles are made of hundreds of thin fibers.",
     "koreanTranslation": "근육은 수백 개의 얇은 섬유로 만들어져 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30720,7 +30748,7 @@
     ]
   },
   {
-    "id": "s_00991",
+    "id": "s_00992",
     "englishText": "The heart is a muscle.",
     "koreanTranslation": "심장은 근육이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30744,7 +30772,7 @@
     ]
   },
   {
-    "id": "s_00992",
+    "id": "s_00993",
     "englishText": "Genes consist of a specific sequence of DNA.",
     "koreanTranslation": "유전자는 DNA 특유의 배열로 구성되어 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30772,7 +30800,7 @@
     ]
   },
   {
-    "id": "s_00993",
+    "id": "s_00994",
     "englishText": "A blood vessel burst inside his brain.",
     "koreanTranslation": "그 사람의 뇌 안에 혈관이 터졌어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30800,7 +30828,7 @@
     ]
   },
   {
-    "id": "s_00994",
+    "id": "s_00995",
     "englishText": "Brains consume 25% of the body's energy.",
     "koreanTranslation": "뇌는 신체 에너지 중 25%를 소비해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30827,7 +30855,7 @@
     ]
   },
   {
-    "id": "s_00995",
+    "id": "s_00996",
     "englishText": "After that English exam, my brain is fried.",
     "koreanTranslation": "영어 시험을 봤더니 내 뇌가 굳었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30856,7 +30884,7 @@
     ]
   },
   {
-    "id": "s_00996",
+    "id": "s_00997",
     "englishText": "The gravity of the moon is one-sixth of that of the earth.",
     "koreanTranslation": "달의 중력은 지구의 1/6배야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30891,7 +30919,7 @@
     ]
   },
   {
-    "id": "s_00997",
+    "id": "s_00998",
     "englishText": "The moon doesn't have an atmosphere.",
     "koreanTranslation": "달에는 공기가 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30918,7 +30946,7 @@
     ]
   },
   {
-    "id": "s_00998",
+    "id": "s_00999",
     "englishText": "You can't imagine how busy I was.",
     "koreanTranslation": "내가 얼마나 바빴는지 상상도 못 할 걸?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30947,7 +30975,7 @@
     ]
   },
   {
-    "id": "s_00999",
+    "id": "s_01000",
     "englishText": "I've never actually seen a giraffe.",
     "koreanTranslation": "난 실제로 기린을 본 적이 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -30974,7 +31002,7 @@
     ]
   },
   {
-    "id": "s_01000",
+    "id": "s_01001",
     "englishText": "I don't know who started the rumor.",
     "koreanTranslation": "누가 소문을 내기 시작했는지 난 몰라.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31003,7 +31031,7 @@
     ]
   },
   {
-    "id": "s_01001",
+    "id": "s_01002",
     "englishText": "It's a symbol of friendship.",
     "koreanTranslation": "이건 우정의 표시야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31028,7 +31056,7 @@
     ]
   },
   {
-    "id": "s_01002",
+    "id": "s_01003",
     "englishText": "Tom is shouting something.",
     "koreanTranslation": "톰은 뭔가를 외치고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31050,7 +31078,7 @@
     ]
   },
   {
-    "id": "s_01003",
+    "id": "s_01004",
     "englishText": "Tom deleted a video by accident.",
     "koreanTranslation": "톰은 실수로 동영상을 삭제했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31075,7 +31103,7 @@
     ]
   },
   {
-    "id": "s_01004",
+    "id": "s_01005",
     "englishText": "I was late, so I missed my flight.",
     "koreanTranslation": "내가 늦었기 때문에 비행기를 놓쳤어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31103,7 +31131,7 @@
     ]
   },
   {
-    "id": "s_01005",
+    "id": "s_01006",
     "englishText": "Tom is wearing a pair of old shoes.",
     "koreanTranslation": "톰은 낡은 신발을 신고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31132,7 +31160,7 @@
     ]
   },
   {
-    "id": "s_01006",
+    "id": "s_01007",
     "englishText": "Tom is holding a gun.",
     "koreanTranslation": "톰은 총을 들고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31155,7 +31183,7 @@
     ]
   },
   {
-    "id": "s_01007",
+    "id": "s_01008",
     "englishText": "Tom is a rough man.",
     "koreanTranslation": "톰은 거친 남자야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31178,7 +31206,7 @@
     ]
   },
   {
-    "id": "s_01008",
+    "id": "s_01009",
     "englishText": "Tom is a pioneer in this field.",
     "koreanTranslation": "톰은 이 분야의 선구자야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31205,7 +31233,7 @@
     ]
   },
   {
-    "id": "s_01009",
+    "id": "s_01010",
     "englishText": "Tom is living alone in a hut.",
     "koreanTranslation": "톰은 오두막에서 혼자 살아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31232,7 +31260,7 @@
     ]
   },
   {
-    "id": "s_01010",
+    "id": "s_01011",
     "englishText": "Tom is wearing blue jeans.",
     "koreanTranslation": "톰은 파란색 바지를 입고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31255,7 +31283,7 @@
     ]
   },
   {
-    "id": "s_01011",
+    "id": "s_01012",
     "englishText": "Tom is as thin as a rail.",
     "koreanTranslation": "톰은 철로만큼 날씬해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31281,7 +31309,7 @@
     ]
   },
   {
-    "id": "s_01012",
+    "id": "s_01013",
     "englishText": "This is a battle worth fighting.",
     "koreanTranslation": "이건 싸울 가치가 있는 결투야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31307,7 +31335,7 @@
     ]
   },
   {
-    "id": "s_01013",
+    "id": "s_01014",
     "englishText": "This is a complete distortion of the facts.",
     "koreanTranslation": "이건 사실에 대한 완전한 왜곡이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31337,7 +31365,7 @@
     ]
   },
   {
-    "id": "s_01014",
+    "id": "s_01015",
     "englishText": "My husband is a teacher, too.",
     "koreanTranslation": "우리 남편도 선생님이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31363,7 +31391,7 @@
     ]
   },
   {
-    "id": "s_01015",
+    "id": "s_01016",
     "englishText": "This is a very useful tool.",
     "koreanTranslation": "이건 아주 유용한 도구야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31389,7 +31417,7 @@
     ]
   },
   {
-    "id": "s_01016",
+    "id": "s_01017",
     "englishText": "A permanent job is better than a temporary one.",
     "koreanTranslation": "정규직이 임시직보다 나아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31420,7 +31448,7 @@
     ]
   },
   {
-    "id": "s_01017",
+    "id": "s_01018",
     "englishText": "Tom is a pretty good poet.",
     "koreanTranslation": "톰은 꽤 괜찮은 시인이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31445,7 +31473,7 @@
     ]
   },
   {
-    "id": "s_01018",
+    "id": "s_01019",
     "englishText": "It's true Tom is a strict father.",
     "koreanTranslation": "톰이 엄격한 아빠라는 건 사실이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31472,7 +31500,7 @@
     ]
   },
   {
-    "id": "s_01019",
+    "id": "s_01020",
     "englishText": "Tom is obviously wrong.",
     "koreanTranslation": "톰은 분명히 틀렸어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31493,7 +31521,7 @@
     ]
   },
   {
-    "id": "s_01020",
+    "id": "s_01021",
     "englishText": "Tom is our interpreter.",
     "koreanTranslation": "톰은 우리의 번역가야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31514,7 +31542,7 @@
     ]
   },
   {
-    "id": "s_01021",
+    "id": "s_01022",
     "englishText": "I know that Tom is a very generous man.",
     "koreanTranslation": "나는 톰이 매우 관대한 사람이라는 것을 안다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31545,7 +31573,7 @@
     ]
   },
   {
-    "id": "s_01022",
+    "id": "s_01023",
     "englishText": "Nevertheless, I'm extremely proud.",
     "koreanTranslation": "아무리 그렇다 하더라도 난 매우 자랑스러워.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31568,7 +31596,7 @@
     ]
   },
   {
-    "id": "s_01023",
+    "id": "s_01024",
     "englishText": "I don't know what Tom is so upset about.",
     "koreanTranslation": "톰이 뭐 때문에 그렇게 화났는지 모르겠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31600,7 +31628,7 @@
     ]
   },
   {
-    "id": "s_01024",
+    "id": "s_01025",
     "englishText": "I'm still a member.",
     "koreanTranslation": "난 아직도 회원이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31623,7 +31651,7 @@
     ]
   },
   {
-    "id": "s_01025",
+    "id": "s_01026",
     "englishText": "You should try to see things from the practical point of view.",
     "koreanTranslation": "실용적 관점으로 보려고 노력해야 할 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31661,7 +31689,7 @@
     ]
   },
   {
-    "id": "s_01026",
+    "id": "s_01027",
     "englishText": "Is your apartment well maintained?",
     "koreanTranslation": "네 아파트는 잘 유지되고 있니?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31685,7 +31713,7 @@
     ]
   },
   {
-    "id": "s_01027",
+    "id": "s_01028",
     "englishText": "Kate is very charming.",
     "koreanTranslation": "케이트는 아주 매력적이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31706,7 +31734,7 @@
     ]
   },
   {
-    "id": "s_01028",
+    "id": "s_01029",
     "englishText": "Mary and Kate are identical twins.",
     "koreanTranslation": "메리랑 케이트는 일란성 쌍둥이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31730,7 +31758,7 @@
     ]
   },
   {
-    "id": "s_01029",
+    "id": "s_01030",
     "englishText": "I think Kate is also a clever person.",
     "koreanTranslation": "케이트도 영리한 사람인 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31759,7 +31787,7 @@
     ]
   },
   {
-    "id": "s_01030",
+    "id": "s_01031",
     "englishText": "This isn't our final destination.",
     "koreanTranslation": "이게 우리의 최종 목표가 아니야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31784,7 +31812,7 @@
     ]
   },
   {
-    "id": "s_01031",
+    "id": "s_01032",
     "englishText": "Thank you for your efforts.",
     "koreanTranslation": "수고했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31807,7 +31835,7 @@
     ]
   },
   {
-    "id": "s_01032",
+    "id": "s_01033",
     "englishText": "Your cat scratched me.",
     "koreanTranslation": "네 고양이가 날 할퀴었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31829,7 +31857,7 @@
     ]
   },
   {
-    "id": "s_01033",
+    "id": "s_01034",
     "englishText": "Can you give me directions to the subway station?",
     "koreanTranslation": "지하철로 가는 길 좀 가르쳐 줄 수 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31861,7 +31889,7 @@
     ]
   },
   {
-    "id": "s_01034",
+    "id": "s_01035",
     "englishText": "The Mississippi is the longest river in the United States.",
     "koreanTranslation": "미시시피는 미국에서 가장 긴 강이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31892,7 +31920,7 @@
     ]
   },
   {
-    "id": "s_01035",
+    "id": "s_01036",
     "englishText": "My English teacher recommended that I read these books.",
     "koreanTranslation": "나의 영어 선생님이 나에게 그 책을 읽으라고 추천하셨다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31922,7 +31950,7 @@
     ]
   },
   {
-    "id": "s_01036",
+    "id": "s_01037",
     "englishText": "Tom is very mature for his age.",
     "koreanTranslation": "톰은 나이에 비해 매우 성숙해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31949,7 +31977,7 @@
     ]
   },
   {
-    "id": "s_01037",
+    "id": "s_01038",
     "englishText": "Tom looks quite sophisticated for his age.",
     "koreanTranslation": "톰은 나이에 비해 꽤 고상해 보여.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -31976,7 +32004,7 @@
     ]
   },
   {
-    "id": "s_01038",
+    "id": "s_01039",
     "englishText": "Tom bought this horse at an auction.",
     "koreanTranslation": "톰은 이 말을 경매에서 샀어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32003,7 +32031,7 @@
     ]
   },
   {
-    "id": "s_01039",
+    "id": "s_01040",
     "englishText": "Tom put the presents under the Christmas tree.",
     "koreanTranslation": "톰이 크리스마스 트리 아래에 선물을 놓았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32030,7 +32058,7 @@
     ]
   },
   {
-    "id": "s_01040",
+    "id": "s_01041",
     "englishText": "Our family doesn't celebrate Christmas.",
     "koreanTranslation": "우리 가족은 크리스마스를 축하하지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32054,7 +32082,7 @@
     ]
   },
   {
-    "id": "s_01041",
+    "id": "s_01042",
     "englishText": "Do you think animals have souls?",
     "koreanTranslation": "동물에게 영혼이 있다고 생각해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32080,7 +32108,7 @@
     ]
   },
   {
-    "id": "s_01042",
+    "id": "s_01043",
     "englishText": "I guess this is a coincidence.",
     "koreanTranslation": "이건 우연의 일치인 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32106,7 +32134,7 @@
     ]
   },
   {
-    "id": "s_01043",
+    "id": "s_01044",
     "englishText": "Tom is eating potato chips.",
     "koreanTranslation": "톰은 감자칩을 먹고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32129,7 +32157,7 @@
     ]
   },
   {
-    "id": "s_01044",
+    "id": "s_01045",
     "englishText": "Tom was wearing a ridiculous hat.",
     "koreanTranslation": "톰은 멍청한 모자를 쓰고 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32154,7 +32182,7 @@
     ]
   },
   {
-    "id": "s_01045",
+    "id": "s_01046",
     "englishText": "Tom is wearing a baseball cap.",
     "koreanTranslation": "톰은 야구 모자를 쓰고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32179,7 +32207,7 @@
     ]
   },
   {
-    "id": "s_01046",
+    "id": "s_01047",
     "englishText": "Are you blaming me for your lack of success?",
     "koreanTranslation": "네가 성공을 못 하는 것을 내 탓으로 돌리는 거니?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32210,7 +32238,7 @@
     ]
   },
   {
-    "id": "s_01047",
+    "id": "s_01048",
     "englishText": "I taught Tom golf.",
     "koreanTranslation": "난 톰한테 골프를 가르쳤어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32231,7 +32259,7 @@
     ]
   },
   {
-    "id": "s_01048",
+    "id": "s_01049",
     "englishText": "I sent Tom a text.",
     "koreanTranslation": "난 톰한테 문자 보냈어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32254,7 +32282,7 @@
     ]
   },
   {
-    "id": "s_01049",
+    "id": "s_01050",
     "englishText": "I shook Tom awake.",
     "koreanTranslation": "난 톰을 흔들어 깨웠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32275,7 +32303,7 @@
     ]
   },
   {
-    "id": "s_01050",
+    "id": "s_01051",
     "englishText": "Tom always cried when his sister took away his toys, and for that very reason she loved to do so.",
     "koreanTranslation": "톰은 누나가 자기 장난감을 빼앗아 갔을 때마다 울음을 터뜨렸고, 누나는 바로 그런 이유로 그런 짓을 곧잘 해댔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32327,7 +32355,7 @@
     ]
   },
   {
-    "id": "s_01051",
+    "id": "s_01052",
     "englishText": "How many eggs are there in the refrigerator?",
     "koreanTranslation": "냉장고에 계란 얼마나 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32357,7 +32385,7 @@
     ]
   },
   {
-    "id": "s_01052",
+    "id": "s_01053",
     "englishText": "Even though I slept for twelve hours, I'm still sleepy.",
     "koreanTranslation": "12시간 잤는데도 또 졸려.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32390,7 +32418,7 @@
     ]
   },
   {
-    "id": "s_01053",
+    "id": "s_01054",
     "englishText": "Tom is having a hard time swallowing.",
     "koreanTranslation": "톰은 삼키는 데 어려움을 겪고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32417,7 +32445,7 @@
     ]
   },
   {
-    "id": "s_01054",
+    "id": "s_01055",
     "englishText": "I'm sure Tom will be intrigued.",
     "koreanTranslation": "톰은 분명 흥미를 느낄 거야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32442,7 +32470,7 @@
     ]
   },
   {
-    "id": "s_01055",
+    "id": "s_01056",
     "englishText": "Tom was at the pub with his friends last night.",
     "koreanTranslation": "톰은 어젯밤에 친구랑 술집에 있었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32475,7 +32503,7 @@
     ]
   },
   {
-    "id": "s_01056",
+    "id": "s_01057",
     "englishText": "I informed Tom that I'd do that.",
     "koreanTranslation": "내가 하겠다고 톰한테 알려 줬어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32501,7 +32529,7 @@
     ]
   },
   {
-    "id": "s_01057",
+    "id": "s_01058",
     "englishText": "How safe are e-cigarettes?",
     "koreanTranslation": "전자담배는 얼마나 안전해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32523,7 +32551,7 @@
     ]
   },
   {
-    "id": "s_01058",
+    "id": "s_01059",
     "englishText": "Tom didn't jump into the water.",
     "koreanTranslation": "톰은 물 속으로 뛰어 들진 않았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32549,7 +32577,7 @@
     ]
   },
   {
-    "id": "s_01059",
+    "id": "s_01060",
     "englishText": "Why don't we just reformat the hard disk? You've been having a lot of trouble with it.",
     "koreanTranslation": "우리 그냥 하드 디스크를 새로 포맷하는 건 어때? 너무 그걸로 스트레스 많이 받고 있잖아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32598,7 +32626,7 @@
     ]
   },
   {
-    "id": "s_01060",
+    "id": "s_01061",
     "englishText": "I can't get rid of my cold.",
     "koreanTranslation": "감기가 안나아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32626,7 +32654,7 @@
     ]
   },
   {
-    "id": "s_01061",
+    "id": "s_01062",
     "englishText": "Tom is probably on the spectrum.",
     "koreanTranslation": "톰은 아마 자폐 스펙트럼에 속해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32651,7 +32679,7 @@
     ]
   },
   {
-    "id": "s_01062",
+    "id": "s_01063",
     "englishText": "Despite the fact that he has only just started learning Chinese, he already knows lots of characters.",
     "koreanTranslation": "그 사람은 막 중국어 배우기를 시작했음에도 불구하고 이미 많은 글자를 알고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32697,7 +32725,7 @@
     ]
   },
   {
-    "id": "s_01063",
+    "id": "s_01064",
     "englishText": "The fact that Tom did that can't be denied.",
     "koreanTranslation": "톰이 그걸 했다는 사실은 부인할 수 없는 사실이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32728,7 +32756,7 @@
     ]
   },
   {
-    "id": "s_01064",
+    "id": "s_01065",
     "englishText": "Your opinion is somewhat old-fashioned.",
     "koreanTranslation": "네 의견은 좀 구닥다리야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32753,7 +32781,7 @@
     ]
   },
   {
-    "id": "s_01065",
+    "id": "s_01066",
     "englishText": "Tom was three when his mother was killed in a traffic accident.",
     "koreanTranslation": "톰은 어머님이 교통사고로 돌아가셨을 때 세 살이었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32789,7 +32817,7 @@
     ]
   },
   {
-    "id": "s_01066",
+    "id": "s_01067",
     "englishText": "Tom's room is dirty.",
     "koreanTranslation": "톰의 방은 더러워.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32810,7 +32838,7 @@
     ]
   },
   {
-    "id": "s_01067",
+    "id": "s_01068",
     "englishText": "Is there anything more romantic than a picnic?",
     "koreanTranslation": "소풍하는 것보다 더 로맨틱한 것이 있긴 해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32841,7 +32869,7 @@
     ]
   },
   {
-    "id": "s_01068",
+    "id": "s_01069",
     "englishText": "I'm so happy! I want to hug the entire world!",
     "koreanTranslation": "너무 행복해! 온 세상을 안고 싶을 정도야!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32875,7 +32903,7 @@
     ]
   },
   {
-    "id": "s_01069",
+    "id": "s_01070",
     "englishText": "The study was published in Nature.",
     "koreanTranslation": "이 연구는 네이처에 실렸어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32901,7 +32929,7 @@
     ]
   },
   {
-    "id": "s_01070",
+    "id": "s_01071",
     "englishText": "Tom is obsessed with celebrity.",
     "koreanTranslation": "톰은 명성에 집착한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32924,7 +32952,7 @@
     ]
   },
   {
-    "id": "s_01071",
+    "id": "s_01072",
     "englishText": "The debts were mounting.",
     "koreanTranslation": "빚은 늘어나고 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32946,7 +32974,7 @@
     ]
   },
   {
-    "id": "s_01072",
+    "id": "s_01073",
     "englishText": "I'm apparently too old.",
     "koreanTranslation": "내가 너무 늙었나 봐.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32969,7 +32997,7 @@
     ]
   },
   {
-    "id": "s_01073",
+    "id": "s_01074",
     "englishText": "Have you studied Darwin's theory of evolution?",
     "koreanTranslation": "다윈의 진화이론을 공부해본 적 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -32996,7 +33024,7 @@
     ]
   },
   {
-    "id": "s_01074",
+    "id": "s_01075",
     "englishText": "I only did the bare minimum.",
     "koreanTranslation": "난 가장 최소한의 정도만 했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33022,7 +33050,7 @@
     ]
   },
   {
-    "id": "s_01075",
+    "id": "s_01076",
     "englishText": "The boys played in the mud.",
     "koreanTranslation": "남자애들은 진흙탕에서 놀았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33047,7 +33075,7 @@
     ]
   },
   {
-    "id": "s_01076",
+    "id": "s_01077",
     "englishText": "You don't need to prove anything to me.",
     "koreanTranslation": "나한테 아무것도 증명할 필요 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33078,7 +33106,7 @@
     ]
   },
   {
-    "id": "s_01077",
+    "id": "s_01078",
     "englishText": "I think that Mary has special powers.",
     "koreanTranslation": "메리는 특별한 힘을 가지고 있는 것 같아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33105,7 +33133,7 @@
     ]
   },
   {
-    "id": "s_01078",
+    "id": "s_01079",
     "englishText": "Mary gently punched Tom's arm.",
     "koreanTranslation": "메리는 톰의 팔을 가볍게 쳤다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33127,7 +33155,7 @@
     ]
   },
   {
-    "id": "s_01079",
+    "id": "s_01080",
     "englishText": "This magnet is very powerful.",
     "koreanTranslation": "이 자석은 너무 강해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33151,7 +33179,7 @@
     ]
   },
   {
-    "id": "s_01080",
+    "id": "s_01081",
     "englishText": "Would you help me plant these?",
     "koreanTranslation": "이걸 심는 걸 도와줄래?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33177,7 +33205,7 @@
     ]
   },
   {
-    "id": "s_01081",
+    "id": "s_01082",
     "englishText": "I'm still optimistic about the project.",
     "koreanTranslation": "그 프로젝트에 대해 난 아직 긍정적인 입장이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33204,7 +33232,7 @@
     ]
   },
   {
-    "id": "s_01082",
+    "id": "s_01083",
     "englishText": "I want Tom to go to Australia to visit his uncle.",
     "koreanTranslation": "난 톰이 삼촌네에 방문하러 호주에 갔으면 좋겠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33236,7 +33264,7 @@
     ]
   },
   {
-    "id": "s_01083",
+    "id": "s_01084",
     "englishText": "I've always been an independent person.",
     "koreanTranslation": "난 전부터 항상 독립적인 사람이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33263,7 +33291,7 @@
     ]
   },
   {
-    "id": "s_01084",
+    "id": "s_01085",
     "englishText": "Tom said goodbye and left.",
     "koreanTranslation": "톰은 작별인사를 하고 떠나버렸어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33286,7 +33314,7 @@
     ]
   },
   {
-    "id": "s_01085",
+    "id": "s_01086",
     "englishText": "If I were you, I wouldn't sell your land.",
     "koreanTranslation": "내가 너라면 난 네 땅을 안 팔텐데.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33317,7 +33345,7 @@
     ]
   },
   {
-    "id": "s_01086",
+    "id": "s_01087",
     "englishText": "That's my main focus.",
     "koreanTranslation": "그게 내 주된 관심사야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33340,7 +33368,7 @@
     ]
   },
   {
-    "id": "s_01087",
+    "id": "s_01088",
     "englishText": "That isn't an option.",
     "koreanTranslation": "선택 사항이 아니야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33363,7 +33391,7 @@
     ]
   },
   {
-    "id": "s_01088",
+    "id": "s_01089",
     "englishText": "Tom made Mary mad.",
     "koreanTranslation": "톰은 메리를 화나게 했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33383,7 +33411,7 @@
     ]
   },
   {
-    "id": "s_01089",
+    "id": "s_01090",
     "englishText": "Do you like bean soup?",
     "koreanTranslation": "콩 스프 좋아해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33407,7 +33435,7 @@
     ]
   },
   {
-    "id": "s_01090",
+    "id": "s_01091",
     "englishText": "You look pale. Are you ill?",
     "koreanTranslation": "창백해 보이네. 너 아파?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33432,7 +33460,7 @@
     ]
   },
   {
-    "id": "s_01091",
+    "id": "s_01092",
     "englishText": "It's awfully warm today.",
     "koreanTranslation": "오늘은 끔찍하게 덥네.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33455,7 +33483,7 @@
     ]
   },
   {
-    "id": "s_01092",
+    "id": "s_01093",
     "englishText": "The table is a metre wide.",
     "koreanTranslation": "이 테이블 길이는 1미터야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33480,7 +33508,7 @@
     ]
   },
   {
-    "id": "s_01093",
+    "id": "s_01094",
     "englishText": "She poured some milk into a cup.",
     "koreanTranslation": "그는 컵에 우유를 좀 부었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33508,7 +33536,7 @@
     ]
   },
   {
-    "id": "s_01094",
+    "id": "s_01095",
     "englishText": "A round light is hanging from the middle of the ceiling.",
     "koreanTranslation": "천장 중앙에 둥근 전등이 매달려 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33543,7 +33571,7 @@
     ]
   },
   {
-    "id": "s_01095",
+    "id": "s_01096",
     "englishText": "She's a basket case.",
     "koreanTranslation": "그녀는 머리가 약간 이상한 사람이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33566,7 +33594,7 @@
     ]
   },
   {
-    "id": "s_01096",
+    "id": "s_01097",
     "englishText": "Excuse me, where's the exit?",
     "koreanTranslation": "실례합니다. 출구가 어디인가요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33590,7 +33618,7 @@
     ]
   },
   {
-    "id": "s_01097",
+    "id": "s_01098",
     "englishText": "It only weighs 3 kilograms.",
     "koreanTranslation": "3킬로그램밖에 되지 않는다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33612,7 +33640,7 @@
     ]
   },
   {
-    "id": "s_01098",
+    "id": "s_01099",
     "englishText": "Mary found a long blonde hair on Tom's jacket.",
     "koreanTranslation": "메리는 톰의 자켓에서 긴 금발 머리카락 한올을 발견했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33642,7 +33670,7 @@
     ]
   },
   {
-    "id": "s_01099",
+    "id": "s_01100",
     "englishText": "It was inevitable, wasn't it?",
     "koreanTranslation": "어쩔 수 없었지 않니?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33665,7 +33693,7 @@
     ]
   },
   {
-    "id": "s_01100",
+    "id": "s_01101",
     "englishText": "It's too heavy for Tom to carry.",
     "koreanTranslation": "톰이 옮기기에는 너무 무겁다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33693,7 +33721,7 @@
     ]
   },
   {
-    "id": "s_01101",
+    "id": "s_01102",
     "englishText": "Tom doesn't cut any corners.",
     "koreanTranslation": "톰은 요령 피우지 않는다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33717,7 +33745,7 @@
     ]
   },
   {
-    "id": "s_01102",
+    "id": "s_01103",
     "englishText": "Are you a Canadian citizen?",
     "koreanTranslation": "당신은 캐나다 시민입니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33740,7 +33768,7 @@
     ]
   },
   {
-    "id": "s_01103",
+    "id": "s_01104",
     "englishText": "I could write Tom a note if you want me to.",
     "koreanTranslation": "네가 원한다면 톰에게 쪽지를 써줄 수 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33774,7 +33802,7 @@
     ]
   },
   {
-    "id": "s_01104",
+    "id": "s_01105",
     "englishText": "He came out of the shower naked.",
     "koreanTranslation": "그는 알몸으로 샤워실에서 나왔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33802,7 +33830,7 @@
     ]
   },
   {
-    "id": "s_01105",
+    "id": "s_01106",
     "englishText": "We need to make some adjustments.",
     "koreanTranslation": "우린 좀 적응을 해야겠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33828,7 +33856,7 @@
     ]
   },
   {
-    "id": "s_01106",
+    "id": "s_01107",
     "englishText": "Bullying and teasing aren't allowed here.",
     "koreanTranslation": "따돌림과 괴롭힘은 이곳에선 허용되지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33855,7 +33883,7 @@
     ]
   },
   {
-    "id": "s_01107",
+    "id": "s_01108",
     "englishText": "Is my profile picture beautiful?",
     "koreanTranslation": "제 프로필 사진 예뻐요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33879,7 +33907,7 @@
     ]
   },
   {
-    "id": "s_01108",
+    "id": "s_01109",
     "englishText": "Tom didn't vote.",
     "koreanTranslation": "톰은 투표 안 했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33899,7 +33927,7 @@
     ]
   },
   {
-    "id": "s_01109",
+    "id": "s_01110",
     "englishText": "I was dumped by him.",
     "koreanTranslation": "나는 그에게 차였어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33923,7 +33951,7 @@
     ]
   },
   {
-    "id": "s_01110",
+    "id": "s_01111",
     "englishText": "I'm a Christian, but I don't eat pork.",
     "koreanTranslation": "저는 기독교인이지만, 돼지 고기는 먹지 않아요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33953,7 +33981,7 @@
     ]
   },
   {
-    "id": "s_01111",
+    "id": "s_01112",
     "englishText": "This skirt fits your style perfectly.",
     "koreanTranslation": "이 치마는 네 스타일(분위기)에 딱 맞는다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -33979,7 +34007,7 @@
     ]
   },
   {
-    "id": "s_01112",
+    "id": "s_01113",
     "englishText": "Could you give me something? I'm flat broke.",
     "koreanTranslation": "나한테 뭐 좀 줄 수 있어? 나 완전 빈털터리야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34010,7 +34038,7 @@
     ]
   },
   {
-    "id": "s_01113",
+    "id": "s_01114",
     "englishText": "Tom is absorbed in the music.",
     "koreanTranslation": "톰은 음악에 열중하고 있어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34035,7 +34063,7 @@
     ]
   },
   {
-    "id": "s_01114",
+    "id": "s_01115",
     "englishText": "An accident happened in the intersection.",
     "koreanTranslation": "사거리에서 사고가 발생했어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34061,7 +34089,7 @@
     ]
   },
   {
-    "id": "s_01115",
+    "id": "s_01116",
     "englishText": "I heard a buzzing noise.",
     "koreanTranslation": "윙윙거리는 소리가 들렸어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34085,7 +34113,7 @@
     ]
   },
   {
-    "id": "s_01116",
+    "id": "s_01117",
     "englishText": "You're a genius.",
     "koreanTranslation": "너 천재구나.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34106,7 +34134,7 @@
     ]
   },
   {
-    "id": "s_01117",
+    "id": "s_01118",
     "englishText": "It happened prior to my arrival.",
     "koreanTranslation": "그 일은 내가 도착하기 전에 일어났어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34132,7 +34160,7 @@
     ]
   },
   {
-    "id": "s_01118",
+    "id": "s_01119",
     "englishText": "The paradise was in my heart.",
     "koreanTranslation": "낙원은 내 마음 속에 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34158,7 +34186,7 @@
     ]
   },
   {
-    "id": "s_01119",
+    "id": "s_01120",
     "englishText": "My spirit animal is a rabbit. What's yours?",
     "koreanTranslation": "난 토끼야. 네 스피릿 애니멀은?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34188,7 +34216,7 @@
     ]
   },
   {
-    "id": "s_01120",
+    "id": "s_01121",
     "englishText": "Tom had to rent a car.",
     "koreanTranslation": "톰은 차를 빌려야 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34213,7 +34241,7 @@
     ]
   },
   {
-    "id": "s_01121",
+    "id": "s_01122",
     "englishText": "I thought you said that you weren't afraid of ghosts.",
     "koreanTranslation": "나는 네가 유령을 두려워하지 않는다고 말한줄 알았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34247,7 +34275,7 @@
     ]
   },
   {
-    "id": "s_01122",
+    "id": "s_01123",
     "englishText": "Am I a demon?",
     "koreanTranslation": "나는 악마니?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34269,7 +34297,7 @@
     ]
   },
   {
-    "id": "s_01123",
+    "id": "s_01124",
     "englishText": "I'm absolutely opposed to the tree being chopped down.",
     "koreanTranslation": "나는 그 나무가 베어지는 것에 절대적으로 반대한다",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34301,7 +34329,7 @@
     ]
   },
   {
-    "id": "s_01124",
+    "id": "s_01125",
     "englishText": "Did you hear the announcement?",
     "koreanTranslation": "그 발표 들었니?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34325,7 +34353,7 @@
     ]
   },
   {
-    "id": "s_01125",
+    "id": "s_01126",
     "englishText": "She's exaggerating, isn't she?",
     "koreanTranslation": "그녀는 과장하고 있어. 그렇지?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34347,7 +34375,7 @@
     ]
   },
   {
-    "id": "s_01126",
+    "id": "s_01127",
     "englishText": "I think that Tom is distinguished.",
     "koreanTranslation": "나는 톰이 뛰어나다고 생각한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34372,7 +34400,7 @@
     ]
   },
   {
-    "id": "s_01127",
+    "id": "s_01128",
     "englishText": "Let's not panic.",
     "koreanTranslation": "당황하지 말자.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34393,7 +34421,7 @@
     ]
   },
   {
-    "id": "s_01128",
+    "id": "s_01129",
     "englishText": "I hope you have insurance.",
     "koreanTranslation": "당신이 보험이 있기를 바랍니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34417,7 +34445,7 @@
     ]
   },
   {
-    "id": "s_01129",
+    "id": "s_01130",
     "englishText": "The children had ice cream at the shop.",
     "koreanTranslation": "아이들은 가게에서 아이스크림을 먹었어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34446,7 +34474,7 @@
     ]
   },
   {
-    "id": "s_01130",
+    "id": "s_01131",
     "englishText": "I drink coffee at night, so I'm sleep deprived.",
     "koreanTranslation": "밤에 커피를 마시니까 수면부족이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34478,7 +34506,7 @@
     ]
   },
   {
-    "id": "s_01131",
+    "id": "s_01132",
     "englishText": "We are distributing umbrellas because of the rain today.",
     "koreanTranslation": "금일 비 때문에 우산을 배포하고 있습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34510,7 +34538,7 @@
     ]
   },
   {
-    "id": "s_01132",
+    "id": "s_01133",
     "englishText": "Tom used soap and water to wash his hands.",
     "koreanTranslation": "톰은 손을 씻으려고 비누랑 물을 썼다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34541,7 +34569,7 @@
     ]
   },
   {
-    "id": "s_01133",
+    "id": "s_01134",
     "englishText": "She likes oranges, right?",
     "koreanTranslation": "그녀는 오렌지를 좋아하지, 그치?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34563,7 +34591,7 @@
     ]
   },
   {
-    "id": "s_01134",
+    "id": "s_01135",
     "englishText": "The king lives in the castle.",
     "koreanTranslation": "왕은 성에 삽니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34588,7 +34616,7 @@
     ]
   },
   {
-    "id": "s_01135",
+    "id": "s_01136",
     "englishText": "It's a bull.",
     "koreanTranslation": "그것은 황소입니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34609,7 +34637,7 @@
     ]
   },
   {
-    "id": "s_01136",
+    "id": "s_01137",
     "englishText": "I don't think Tom is going to admit he's wrong.",
     "koreanTranslation": "톰이 자신이 틀렸다고 인정할 것 같지 않아.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34643,7 +34671,7 @@
     ]
   },
   {
-    "id": "s_01137",
+    "id": "s_01138",
     "englishText": "The former President's death was announced.",
     "koreanTranslation": "전 대통령의 사망이 발표되었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34669,7 +34697,7 @@
     ]
   },
   {
-    "id": "s_01138",
+    "id": "s_01139",
     "englishText": "I can't eat that salad dressing.",
     "koreanTranslation": "그 샐러드 드레싱은 못 먹겠어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34696,7 +34724,7 @@
     ]
   },
   {
-    "id": "s_01139",
+    "id": "s_01140",
     "englishText": "How much does he earn per month?",
     "koreanTranslation": "그 남자 월급이 얼마야?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34724,7 +34752,7 @@
     ]
   },
   {
-    "id": "s_01140",
+    "id": "s_01141",
     "englishText": "He is like a frog in a well.",
     "koreanTranslation": "그는 우물 안의 개구리 같다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34753,7 +34781,7 @@
     ]
   },
   {
-    "id": "s_01141",
+    "id": "s_01142",
     "englishText": "Are these your socks?",
     "koreanTranslation": "이 양말 당신 거에요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34775,7 +34803,7 @@
     ]
   },
   {
-    "id": "s_01142",
+    "id": "s_01143",
     "englishText": "She said that she's no expert.",
     "koreanTranslation": "그녀는 자기가 전문가가 아니라고 말했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34801,7 +34829,7 @@
     ]
   },
   {
-    "id": "s_01143",
+    "id": "s_01144",
     "englishText": "She didn't poison him.",
     "koreanTranslation": "그녀는 그를 중독시키지 않았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34824,7 +34852,7 @@
     ]
   },
   {
-    "id": "s_01144",
+    "id": "s_01145",
     "englishText": "We're going to meet in front of the museum at 2:30.",
     "koreanTranslation": "우리는 2시 30분에 박물관 앞에서 만나기로 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34860,7 +34888,7 @@
     ]
   },
   {
-    "id": "s_01145",
+    "id": "s_01146",
     "englishText": "Tom Jackson easily won the election.",
     "koreanTranslation": "톰 잭슨은 손쉽게 선거에서 이겼다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34884,7 +34912,7 @@
     ]
   },
   {
-    "id": "s_01146",
+    "id": "s_01147",
     "englishText": "He didn't turn off the engine.",
     "koreanTranslation": "그는 엔진을 끄지 않았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34911,7 +34939,7 @@
     ]
   },
   {
-    "id": "s_01147",
+    "id": "s_01148",
     "englishText": "He joined the club last year.",
     "koreanTranslation": "그는 작년에 클럽에 가입했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34937,7 +34965,7 @@
     ]
   },
   {
-    "id": "s_01148",
+    "id": "s_01149",
     "englishText": "Are we off the record?",
     "koreanTranslation": "저희 이거 비밀로 하실 거죠?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34961,7 +34989,7 @@
     ]
   },
   {
-    "id": "s_01149",
+    "id": "s_01150",
     "englishText": "What a nice tie!",
     "koreanTranslation": "넥타이 멋있다!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -34983,7 +35011,7 @@
     ]
   },
   {
-    "id": "s_01150",
+    "id": "s_01151",
     "englishText": "This is excellent wine.",
     "koreanTranslation": "이것은 최고의 와인이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35005,7 +35033,7 @@
     ]
   },
   {
-    "id": "s_01151",
+    "id": "s_01152",
     "englishText": "He is German by birth.",
     "koreanTranslation": "그는 출생지로 따지면 독일인입니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35028,7 +35056,7 @@
     ]
   },
   {
-    "id": "s_01152",
+    "id": "s_01153",
     "englishText": "I like the taste of watermelon.",
     "koreanTranslation": "나는 수박맛이 좋다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35054,7 +35082,7 @@
     ]
   },
   {
-    "id": "s_01153",
+    "id": "s_01154",
     "englishText": "When the bomb exploded, I happened to be there.",
     "koreanTranslation": "폭탄이 터졌을 때, 나는 그곳에 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35086,7 +35114,7 @@
     ]
   },
   {
-    "id": "s_01154",
+    "id": "s_01155",
     "englishText": "What's your favorite Harry Potter book?",
     "koreanTranslation": "여러분이 좋아하는 해리포터 책은 무엇인가요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35112,7 +35140,7 @@
     ]
   },
   {
-    "id": "s_01155",
+    "id": "s_01156",
     "englishText": "A good idea occurred to him.",
     "koreanTranslation": "그에게 좋은 생각이 떠올랐다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35138,7 +35166,7 @@
     ]
   },
   {
-    "id": "s_01156",
+    "id": "s_01157",
     "englishText": "That red sweater looks good on you.",
     "koreanTranslation": "그 빨강 스웨터가 너한테 잘 맞아 보인다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35166,7 +35194,7 @@
     ]
   },
   {
-    "id": "s_01157",
+    "id": "s_01158",
     "englishText": "The rebels took control of the capital.",
     "koreanTranslation": "반역자들이 수도를 점령했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35193,7 +35221,7 @@
     ]
   },
   {
-    "id": "s_01158",
+    "id": "s_01159",
     "englishText": "Tom is at the bar.",
     "koreanTranslation": "톰은 바에 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35216,7 +35244,7 @@
     ]
   },
   {
-    "id": "s_01159",
+    "id": "s_01160",
     "englishText": "A person who steals deserves punishment.",
     "koreanTranslation": "절도를 한 사람은 벌을 받아 마땅하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35242,7 +35270,7 @@
     ]
   },
   {
-    "id": "s_01160",
+    "id": "s_01161",
     "englishText": "I need printer paper.",
     "koreanTranslation": "프린터 종이가 필요하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35264,7 +35292,7 @@
     ]
   },
   {
-    "id": "s_01161",
+    "id": "s_01162",
     "englishText": "The victory is ours.",
     "koreanTranslation": "승리는 우리의 것이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35286,7 +35314,7 @@
     ]
   },
   {
-    "id": "s_01162",
+    "id": "s_01163",
     "englishText": "This mushroom is not good to eat.",
     "koreanTranslation": "이 버섯은 먹을 것이 못 된다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35314,7 +35342,7 @@
     ]
   },
   {
-    "id": "s_01163",
+    "id": "s_01164",
     "englishText": "The house is said to be haunted.",
     "koreanTranslation": "이 집에서 귀신이 나온다고 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35341,7 +35369,7 @@
     ]
   },
   {
-    "id": "s_01164",
+    "id": "s_01165",
     "englishText": "Three more passengers got on the bus.",
     "koreanTranslation": "버스에 승객이 세 명 더 탔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35369,7 +35397,7 @@
     ]
   },
   {
-    "id": "s_01165",
+    "id": "s_01166",
     "englishText": "I saw him crossing the street.",
     "koreanTranslation": "그가 거리를 건너는 것을 보았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35395,7 +35423,7 @@
     ]
   },
   {
-    "id": "s_01166",
+    "id": "s_01167",
     "englishText": "The price includes tax.",
     "koreanTranslation": "그 가격에는 세금이 포함되어 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35417,7 +35445,7 @@
     ]
   },
   {
-    "id": "s_01167",
+    "id": "s_01168",
     "englishText": "I have difficulty chewing.",
     "koreanTranslation": "씹기가 힘들다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35439,7 +35467,7 @@
     ]
   },
   {
-    "id": "s_01168",
+    "id": "s_01169",
     "englishText": "If I had wings, I would fly to you.",
     "koreanTranslation": "나에게 날개가 달렸다면 너에게 날아갈 것이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35470,7 +35498,7 @@
     ]
   },
   {
-    "id": "s_01169",
+    "id": "s_01170",
     "englishText": "My internet connection was cut off.",
     "koreanTranslation": "인터넷 연결이 끊겼다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35496,7 +35524,7 @@
     ]
   },
   {
-    "id": "s_01170",
+    "id": "s_01171",
     "englishText": "I worked hard in order to support my family.",
     "koreanTranslation": "나는 가족을 먹여 살리기 위해 열심히 일했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35527,7 +35555,7 @@
     ]
   },
   {
-    "id": "s_01171",
+    "id": "s_01172",
     "englishText": "His long speech bored us all.",
     "koreanTranslation": "그의 연설이 길어서 우리 모두가 지루했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35553,7 +35581,7 @@
     ]
   },
   {
-    "id": "s_01172",
+    "id": "s_01173",
     "englishText": "She has abundant hair.",
     "koreanTranslation": "그녀는 머리가 풍성하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35575,7 +35603,7 @@
     ]
   },
   {
-    "id": "s_01173",
+    "id": "s_01174",
     "englishText": "Who buried the gold bars here?",
     "koreanTranslation": "누가 여기에 금괴를 묻었을까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35601,7 +35629,7 @@
     ]
   },
   {
-    "id": "s_01174",
+    "id": "s_01175",
     "englishText": "Have you gone nuts?",
     "koreanTranslation": "너 미쳤구나?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35623,7 +35651,7 @@
     ]
   },
   {
-    "id": "s_01175",
+    "id": "s_01176",
     "englishText": "He was nearly drowned.",
     "koreanTranslation": "그는 익사할 뻔했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35645,7 +35673,7 @@
     ]
   },
   {
-    "id": "s_01176",
+    "id": "s_01177",
     "englishText": "These apples look very fresh.",
     "koreanTranslation": "이 사과는 매우 신선해 보인다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35669,7 +35697,7 @@
     ]
   },
   {
-    "id": "s_01177",
+    "id": "s_01178",
     "englishText": "He told the truth, otherwise he would have been punished.",
     "koreanTranslation": "그는 사실대로 털어놓았다. 그렇지 않았다면 처벌받았을 것이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35702,7 +35730,7 @@
     ]
   },
   {
-    "id": "s_01178",
+    "id": "s_01179",
     "englishText": "Let's visit some temples tomorrow.",
     "koreanTranslation": "내일 사원에 한번 가보자.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35727,7 +35755,7 @@
     ]
   },
   {
-    "id": "s_01179",
+    "id": "s_01180",
     "englishText": "Read the book aloud.",
     "koreanTranslation": "큰 소리로 책을 읽어라.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35749,7 +35777,7 @@
     ]
   },
   {
-    "id": "s_01180",
+    "id": "s_01181",
     "englishText": "Do you have a website?",
     "koreanTranslation": "웹사이트가 있습니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35773,7 +35801,7 @@
     ]
   },
   {
-    "id": "s_01181",
+    "id": "s_01182",
     "englishText": "What are you hinting at?",
     "koreanTranslation": "무슨 말을 하려는 거야?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35797,7 +35825,7 @@
     ]
   },
   {
-    "id": "s_01182",
+    "id": "s_01183",
     "englishText": "This problem is worth discussing.",
     "koreanTranslation": "이 문제는 논의해볼 만하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35821,7 +35849,7 @@
     ]
   },
   {
-    "id": "s_01183",
+    "id": "s_01184",
     "englishText": "My bag is empty.",
     "koreanTranslation": "내 가방은 비어 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35843,7 +35871,7 @@
     ]
   },
   {
-    "id": "s_01184",
+    "id": "s_01185",
     "englishText": "His reply was negative.",
     "koreanTranslation": "그의 대답은 부정적이었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35865,7 +35893,7 @@
     ]
   },
   {
-    "id": "s_01185",
+    "id": "s_01186",
     "englishText": "She came to my aid.",
     "koreanTranslation": "그녀는 나를 도우러 왔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35889,7 +35917,7 @@
     ]
   },
   {
-    "id": "s_01186",
+    "id": "s_01187",
     "englishText": "Tom thought that Mary was asleep.",
     "koreanTranslation": "톰은 메리가 잠든 줄 알았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35913,7 +35941,7 @@
     ]
   },
   {
-    "id": "s_01187",
+    "id": "s_01188",
     "englishText": "The dog was hit by a truck.",
     "koreanTranslation": "개가 트럭에 치였다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35941,7 +35969,7 @@
     ]
   },
   {
-    "id": "s_01188",
+    "id": "s_01189",
     "englishText": "Do you have a table with a view of the ocean?",
     "koreanTranslation": "바다 경치를 볼 수 있는 자리가 있나요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -35976,7 +36004,7 @@
     ]
   },
   {
-    "id": "s_01189",
+    "id": "s_01190",
     "englishText": "She whispered to me that she was hungry.",
     "koreanTranslation": "그녀는 나에게 귓속말로 배고프다고 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36005,7 +36033,7 @@
     ]
   },
   {
-    "id": "s_01190",
+    "id": "s_01191",
     "englishText": "Is your gun loaded?",
     "koreanTranslation": "총이 장전되어 있나요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36027,7 +36055,7 @@
     ]
   },
   {
-    "id": "s_01191",
+    "id": "s_01192",
     "englishText": "The satellite is now in orbit.",
     "koreanTranslation": "이제 인공위성이 궤도에 올랐다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36053,7 +36081,7 @@
     ]
   },
   {
-    "id": "s_01192",
+    "id": "s_01193",
     "englishText": "He ordered them to release the prisoners.",
     "koreanTranslation": "그는 그들에게 죄수들을 풀어주라고 명령했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36081,7 +36109,7 @@
     ]
   },
   {
-    "id": "s_01193",
+    "id": "s_01194",
     "englishText": "She kissed him on the cheek.",
     "koreanTranslation": "그녀는 그의 뺨에 키스했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36107,7 +36135,7 @@
     ]
   },
   {
-    "id": "s_01194",
+    "id": "s_01195",
     "englishText": "I used to dream about becoming a model.",
     "koreanTranslation": "나는 모델을 꿈꾸곤 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36137,7 +36165,7 @@
     ]
   },
   {
-    "id": "s_01195",
+    "id": "s_01196",
     "englishText": "This movie is suitable for children.",
     "koreanTranslation": "이 영화는 아동용이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36163,7 +36191,7 @@
     ]
   },
   {
-    "id": "s_01196",
+    "id": "s_01197",
     "englishText": "Some were farmers, some were hunters.",
     "koreanTranslation": "어떤 이는 농부였고, 어떤 이는 사냥꾼이었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36187,7 +36215,7 @@
     ]
   },
   {
-    "id": "s_01197",
+    "id": "s_01198",
     "englishText": "You must do your duty.",
     "koreanTranslation": "너는 네 의무를 다해야 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36210,7 +36238,7 @@
     ]
   },
   {
-    "id": "s_01198",
+    "id": "s_01199",
     "englishText": "I can't feel my toes.",
     "koreanTranslation": "발가락에 감각이 없다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36234,7 +36262,7 @@
     ]
   },
   {
-    "id": "s_01199",
+    "id": "s_01200",
     "englishText": "This is an automatic door.",
     "koreanTranslation": "이것은 자동문이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36258,7 +36286,7 @@
     ]
   },
   {
-    "id": "s_01200",
+    "id": "s_01201",
     "englishText": "She bought two dozen eggs.",
     "koreanTranslation": "그녀는 계란 12개짜리 두 판을 구매했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36282,7 +36310,7 @@
     ]
   },
   {
-    "id": "s_01201",
+    "id": "s_01202",
     "englishText": "The thief ran away.",
     "koreanTranslation": "그 도둑은 달아났다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36304,7 +36332,7 @@
     ]
   },
   {
-    "id": "s_01202",
+    "id": "s_01203",
     "englishText": "Absolute zero is the lowest possible temperature.",
     "koreanTranslation": "절대 영도는 도달할 수 있는 가장 낮은 온도이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36332,7 +36360,7 @@
     ]
   },
   {
-    "id": "s_01203",
+    "id": "s_01204",
     "englishText": "She designed beautiful costumes for the movie.",
     "koreanTranslation": "그녀는 영화에 쓸 아름다운 의상을 디자인했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36360,7 +36388,7 @@
     ]
   },
   {
-    "id": "s_01204",
+    "id": "s_01205",
     "englishText": "My father can fly an airplane.",
     "koreanTranslation": "우리 아버지는 비행기를 몰 줄 안다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36386,7 +36414,7 @@
     ]
   },
   {
-    "id": "s_01205",
+    "id": "s_01206",
     "englishText": "First his wife began showing COVID-19 symptoms.",
     "koreanTranslation": "그의 아내는 처음으로 코로나19 증상을 보이기 시작했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36413,7 +36441,7 @@
     ]
   },
   {
-    "id": "s_01206",
+    "id": "s_01207",
     "englishText": "If we don't thoroughly examine the cause of bullying, bullying will probably never go away.",
     "koreanTranslation": "우리가 따돌림의 원인을 철저히 조사하지 않는다면, 따돌림은 결코 사라지지 않을 것이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36457,7 +36485,7 @@
     ]
   },
   {
-    "id": "s_01207",
+    "id": "s_01208",
     "englishText": "She fell down the ladder.",
     "koreanTranslation": "그녀는 사다리에서 넘어졌다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36481,7 +36509,7 @@
     ]
   },
   {
-    "id": "s_01208",
+    "id": "s_01209",
     "englishText": "She teaches lessons in math, physics, and biology.",
     "koreanTranslation": "그녀는 수학, 물리, 생물학 수업을 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36511,7 +36539,7 @@
     ]
   },
   {
-    "id": "s_01209",
+    "id": "s_01210",
     "englishText": "You have to wear a helmet to protect your head.",
     "koreanTranslation": "머리 보호를 위해서 헬멧을 써야 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36543,7 +36571,7 @@
     ]
   },
   {
-    "id": "s_01210",
+    "id": "s_01211",
     "englishText": "My hobby is collecting old coins.",
     "koreanTranslation": "내 취미는 오래된 동전을 수집하는 것이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36569,7 +36597,7 @@
     ]
   },
   {
-    "id": "s_01211",
+    "id": "s_01212",
     "englishText": "I'm on the list.",
     "koreanTranslation": "나는 명단에 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36592,7 +36620,7 @@
     ]
   },
   {
-    "id": "s_01212",
+    "id": "s_01213",
     "englishText": "This coat doesn't have pockets.",
     "koreanTranslation": "이 코트에는 주머니가 없다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36617,7 +36645,7 @@
     ]
   },
   {
-    "id": "s_01213",
+    "id": "s_01214",
     "englishText": "The news spread all over Japan.",
     "koreanTranslation": "그 뉴스는 일본 전역으로 퍼져나갔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36642,7 +36670,7 @@
     ]
   },
   {
-    "id": "s_01214",
+    "id": "s_01215",
     "englishText": "That was no ordinary storm.",
     "koreanTranslation": "평범한 폭풍이 아니었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36666,7 +36694,7 @@
     ]
   },
   {
-    "id": "s_01215",
+    "id": "s_01216",
     "englishText": "My watch needs to be repaired.",
     "koreanTranslation": "내 시계는 수리받아야 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36692,7 +36720,7 @@
     ]
   },
   {
-    "id": "s_01216",
+    "id": "s_01217",
     "englishText": "Starting from the thumb, your fingers are called the \"thumb\", \"index finger\", \"middle finger\", \"ring finger\", and \"pinky\".",
     "koreanTranslation": "우리의 손가락은 엄지부터 차례대로 '엄지손가락', '집게손가락', '가운데손가락', '약손가락', '새끼손가락'이라고 부른다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36737,7 +36765,7 @@
     ]
   },
   {
-    "id": "s_01217",
+    "id": "s_01218",
     "englishText": "The parade was led by an army band.",
     "koreanTranslation": "그 퍼레이드의 선두는 군악대가 이끌고 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36767,7 +36795,7 @@
     ]
   },
   {
-    "id": "s_01218",
+    "id": "s_01219",
     "englishText": "Every day, when I get up, I pray to God and brush my teeth.",
     "koreanTranslation": "매일 나는 일어나서 신께 기도하고 이빨을 닦는다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36807,7 +36835,7 @@
     ]
   },
   {
-    "id": "s_01219",
+    "id": "s_01220",
     "englishText": "Use kitchen scissors to remove the skin from the chicken.",
     "koreanTranslation": "부엌가위를 써서 닭고기에서 껍질을 제거합시다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36840,7 +36868,7 @@
     ]
   },
   {
-    "id": "s_01220",
+    "id": "s_01221",
     "englishText": "Polish girls didn't want Justin Bieber to come to Poland.",
     "koreanTranslation": "폴란드 소녀들은 저스틴 비버가 폴란드를 방문하는 것을 원치 않았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36871,7 +36899,7 @@
     ]
   },
   {
-    "id": "s_01221",
+    "id": "s_01222",
     "englishText": "The telephone rang while I was having supper.",
     "koreanTranslation": "내가 저녁을 먹고 있을 때 전화가 울렸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36901,7 +36929,7 @@
     ]
   },
   {
-    "id": "s_01222",
+    "id": "s_01223",
     "englishText": "The river is fifty yards across.",
     "koreanTranslation": "강의 폭은 50야드이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36925,7 +36953,7 @@
     ]
   },
   {
-    "id": "s_01223",
+    "id": "s_01224",
     "englishText": "It was cloudy, with occasional rain.",
     "koreanTranslation": "흐리고 가끔씩 비가 내렸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36951,7 +36979,7 @@
     ]
   },
   {
-    "id": "s_01224",
+    "id": "s_01225",
     "englishText": "What kind of candy is your favorite?",
     "koreanTranslation": "네가 제일 좋아하는 사탕 종류는 뭐야?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -36979,7 +37007,7 @@
     ]
   },
   {
-    "id": "s_01225",
+    "id": "s_01226",
     "englishText": "Tom has an aunt who is in prison.",
     "koreanTranslation": "톰에게는 감옥에 들어간 이모가 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37008,7 +37036,7 @@
     ]
   },
   {
-    "id": "s_01226",
+    "id": "s_01227",
     "englishText": "I owe it to my parents that I'm so healthy.",
     "koreanTranslation": "내가 이렇게 건강한 것은 우리 부모님 덕이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37041,7 +37069,7 @@
     ]
   },
   {
-    "id": "s_01227",
+    "id": "s_01228",
     "englishText": "These curtains are ugly.",
     "koreanTranslation": "이 커튼은 흉하게 생겼다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37063,7 +37091,7 @@
     ]
   },
   {
-    "id": "s_01228",
+    "id": "s_01229",
     "englishText": "This program cannot be run in DOS mode.",
     "koreanTranslation": "이 프로그램은 DOS 모드에서 실행할 수 없습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37093,7 +37121,7 @@
     ]
   },
   {
-    "id": "s_01229",
+    "id": "s_01230",
     "englishText": "My daughter is simultaneously Spanish and Polish.",
     "koreanTranslation": "우리 딸은 스페인 사람인 동시에 폴란드 사람이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37121,7 +37149,7 @@
     ]
   },
   {
-    "id": "s_01230",
+    "id": "s_01231",
     "englishText": "It's October the third.",
     "koreanTranslation": "10월 3일이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37143,7 +37171,7 @@
     ]
   },
   {
-    "id": "s_01231",
+    "id": "s_01232",
     "englishText": "Where the treasure is hidden is still a mystery.",
     "koreanTranslation": "보물이 어디 묻혀 있는지는 아직도 미스터리다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37174,7 +37202,7 @@
     ]
   },
   {
-    "id": "s_01232",
+    "id": "s_01233",
     "englishText": "Don't worry. Someone will come and rescue us eventually.",
     "koreanTranslation": "걱정하지 마. 결국 누군가 와서 우리를 구출할 거야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37206,7 +37234,7 @@
     ]
   },
   {
-    "id": "s_01233",
+    "id": "s_01234",
     "englishText": "Who is funding the project?",
     "koreanTranslation": "누가 이 프로젝트를 후원하고 있나요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37230,7 +37258,7 @@
     ]
   },
   {
-    "id": "s_01234",
+    "id": "s_01235",
     "englishText": "Would it be OK if I ate the last slice of pizza?",
     "koreanTranslation": "마지막 피자 한 조각 내가 먹어도 돼?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37268,7 +37296,7 @@
     ]
   },
   {
-    "id": "s_01235",
+    "id": "s_01236",
     "englishText": "The administration decided to move the home office of the company to Hawaii.",
     "koreanTranslation": "경영과에서 회사의 본 사옥을 하와이로 이전하기로 결정했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37304,7 +37332,7 @@
     ]
   },
   {
-    "id": "s_01236",
+    "id": "s_01237",
     "englishText": "She lost her hat, but found it immediately.",
     "koreanTranslation": "그녀는 자기 모자를 잃어버렸지만, 바로 찾아냈다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37318,7 +37346,7 @@
       "w_0375",
       "w_1138",
       "w_1472",
-      "w_1379"
+      "w_1657"
     ],
     "chunks": [],
     "scrambleTokens": [
@@ -37333,7 +37361,7 @@
     ]
   },
   {
-    "id": "s_01237",
+    "id": "s_01238",
     "englishText": "The door is at the end of the corridor.",
     "koreanTranslation": "문은 복도 끝에 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37363,7 +37391,7 @@
     ]
   },
   {
-    "id": "s_01238",
+    "id": "s_01239",
     "englishText": "Tom saw a lion at the zoo.",
     "koreanTranslation": "톰은 동물원에서 사자를 봤다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37390,7 +37418,7 @@
     ]
   },
   {
-    "id": "s_01239",
+    "id": "s_01240",
     "englishText": "Tom folded the paper before handing it to Mary.",
     "koreanTranslation": "톰은 종이를 접어 메리에게 건넸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37420,7 +37448,7 @@
     ]
   },
   {
-    "id": "s_01240",
+    "id": "s_01241",
     "englishText": "The lost fishing boat made a safe return to harbour.",
     "koreanTranslation": "잃어버린 낚시배가 항구로 무사히 돌아왔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37454,7 +37482,7 @@
     ]
   },
   {
-    "id": "s_01241",
+    "id": "s_01242",
     "englishText": "The dog is destroying the furniture in our house.",
     "koreanTranslation": "개가 우리 집의 가구를 망가뜨리고 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37485,7 +37513,7 @@
     ]
   },
   {
-    "id": "s_01242",
+    "id": "s_01243",
     "englishText": "You're not retired yet, are you?",
     "koreanTranslation": "당신은 아직 은퇴하지 않은 거죠, 그렇죠?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37510,7 +37538,7 @@
     ]
   },
   {
-    "id": "s_01243",
+    "id": "s_01244",
     "englishText": "Is this a sheep or a goat?",
     "koreanTranslation": "이건 양이야 염소야?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37537,7 +37565,7 @@
     ]
   },
   {
-    "id": "s_01244",
+    "id": "s_01245",
     "englishText": "They live in this village.",
     "koreanTranslation": "그들은 이 마을에 산다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37561,7 +37589,7 @@
     ]
   },
   {
-    "id": "s_01245",
+    "id": "s_01246",
     "englishText": "My nose is stuffed up.",
     "koreanTranslation": "코가 막혔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37585,7 +37613,7 @@
     ]
   },
   {
-    "id": "s_01246",
+    "id": "s_01247",
     "englishText": "How many hamburgers did you buy?",
     "koreanTranslation": "햄버거 얼마나 샀어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37611,7 +37639,7 @@
     ]
   },
   {
-    "id": "s_01247",
+    "id": "s_01248",
     "englishText": "Tears filled her eyes.",
     "koreanTranslation": "그녀의 눈이 눈물로 가득했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37633,7 +37661,7 @@
     ]
   },
   {
-    "id": "s_01248",
+    "id": "s_01249",
     "englishText": "The keeper made a fantastic save.",
     "koreanTranslation": "골키퍼가 멋진 선방을 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37659,7 +37687,7 @@
     ]
   },
   {
-    "id": "s_01249",
+    "id": "s_01250",
     "englishText": "It took him several weeks to recover from the shock.",
     "koreanTranslation": "그가 충격에서 벗어나는 데는 몇 주 걸렸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37693,7 +37721,7 @@
     ]
   },
   {
-    "id": "s_01250",
+    "id": "s_01251",
     "englishText": "Tom is the best drummer in Boston.",
     "koreanTranslation": "톰은 보스턴에서 제일 실력있는 드러머다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37719,7 +37747,7 @@
     ]
   },
   {
-    "id": "s_01251",
+    "id": "s_01252",
     "englishText": "The boy seized the ladder, and began to climb.",
     "koreanTranslation": "소년이 사다리를 잡고 오르기 시작했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37750,7 +37778,7 @@
     ]
   },
   {
-    "id": "s_01252",
+    "id": "s_01253",
     "englishText": "I am grateful to my children.",
     "koreanTranslation": "나는 내 아이들에게 감사한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37775,7 +37803,7 @@
     ]
   },
   {
-    "id": "s_01253",
+    "id": "s_01254",
     "englishText": "I lost my receipt and had to call customer service at both IKEA and the bank.",
     "koreanTranslation": "영수증을 잃어버려서 이케아와 은행, 둘 다의 고객서비스에 전화해야 했어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37818,7 +37846,7 @@
     ]
   },
   {
-    "id": "s_01254",
+    "id": "s_01255",
     "englishText": "Take any train from platform 5.",
     "koreanTranslation": "타는 곳 5번에서 아무 열차나 타세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37843,7 +37871,7 @@
     ]
   },
   {
-    "id": "s_01255",
+    "id": "s_01256",
     "englishText": "You have to learn standard English.",
     "koreanTranslation": "너는 표준영어를 배워야 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37868,7 +37896,7 @@
     ]
   },
   {
-    "id": "s_01256",
+    "id": "s_01257",
     "englishText": "Can Tatoeba contribute to the saving of endangered languages?",
     "koreanTranslation": "사라져 가는 언어를 지키는데 타토에바가 도움이 될까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37899,7 +37927,7 @@
     ]
   },
   {
-    "id": "s_01257",
+    "id": "s_01258",
     "englishText": "As above, so below.",
     "koreanTranslation": "위에서와 같이 아래에서도.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37921,7 +37949,7 @@
     ]
   },
   {
-    "id": "s_01258",
+    "id": "s_01259",
     "englishText": "From my perspective, this sort of approach may not be wise.",
     "koreanTranslation": "내 시각으로 이런 식의 대처는 현명하지 않을 수도 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -37957,7 +37985,7 @@
     ]
   },
   {
-    "id": "s_01259",
+    "id": "s_01260",
     "englishText": "Now you come, Tom! I was just debating whether to kill myself or just go to sleep.",
     "koreanTranslation": "톰, 네가 이제서야 오다니! 난 막 자살할까 그냥 자러갈까 고민하던 참이었었는데.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38001,7 +38029,7 @@
     ]
   },
   {
-    "id": "s_01260",
+    "id": "s_01261",
     "englishText": "This is our biggest challenge.",
     "koreanTranslation": "이것은 우리에게 가장 큰 도전이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38025,7 +38053,7 @@
     ]
   },
   {
-    "id": "s_01261",
+    "id": "s_01262",
     "englishText": "It was only a nightmare.",
     "koreanTranslation": "그냥 악몽이었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38049,7 +38077,7 @@
     ]
   },
   {
-    "id": "s_01262",
+    "id": "s_01263",
     "englishText": "The oven's hot so be careful not to burn yourself.",
     "koreanTranslation": "오븐이 뜨거우니까 화상입지 않게 조심해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38083,7 +38111,7 @@
     ]
   },
   {
-    "id": "s_01263",
+    "id": "s_01264",
     "englishText": "You're both very polite.",
     "koreanTranslation": "너희 둘은 참 공손하구나.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38106,7 +38134,7 @@
     ]
   },
   {
-    "id": "s_01264",
+    "id": "s_01265",
     "englishText": "He is beyond the chance of recovery.",
     "koreanTranslation": "그는 회복될 가능성이 없습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38120,7 +38148,7 @@
       "w_2688",
       "w_0442",
       "w_1825",
-      "w_2159"
+      "w_0659"
     ],
     "chunks": [],
     "scrambleTokens": [
@@ -38134,7 +38162,7 @@
     ]
   },
   {
-    "id": "s_01265",
+    "id": "s_01266",
     "englishText": "The hole is narrow.",
     "koreanTranslation": "구멍이 좁다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38156,7 +38184,7 @@
     ]
   },
   {
-    "id": "s_01266",
+    "id": "s_01267",
     "englishText": "The path was narrow.",
     "koreanTranslation": "그 길은 좁았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38178,7 +38206,7 @@
     ]
   },
   {
-    "id": "s_01267",
+    "id": "s_01268",
     "englishText": "Stick out your tongue.",
     "koreanTranslation": "혀를 내밀어 보세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38200,7 +38228,7 @@
     ]
   },
   {
-    "id": "s_01268",
+    "id": "s_01269",
     "englishText": "Let us provide people with better medical benefits!",
     "koreanTranslation": "인민들에게 더 좋은 의료상혜택을 안겨주자!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38230,7 +38258,7 @@
     ]
   },
   {
-    "id": "s_01269",
+    "id": "s_01270",
     "englishText": "The entire United States is within our range!",
     "koreanTranslation": "미본토전역이 우리의 사정권안에 있다!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38260,7 +38288,7 @@
     ]
   },
   {
-    "id": "s_01270",
+    "id": "s_01271",
     "englishText": "There is a rainbow in the east.",
     "koreanTranslation": "동쪽에는 무지개가 있습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38288,7 +38316,7 @@
     ]
   },
   {
-    "id": "s_01271",
+    "id": "s_01272",
     "englishText": "Revenge is the only thing that keeps me alive.",
     "koreanTranslation": "복수가 나를 유일하게 살리는 겁니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38320,7 +38348,7 @@
     ]
   },
   {
-    "id": "s_01272",
+    "id": "s_01273",
     "englishText": "More than a third of the world population lives near a coast.",
     "koreanTranslation": "세계 인구의 3분의 1 이상이 해안 근처에 살고 있습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38357,7 +38385,7 @@
     ]
   },
   {
-    "id": "s_01273",
+    "id": "s_01274",
     "englishText": "My throat is a bit dry.",
     "koreanTranslation": "목이 조금 마릅니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38383,7 +38411,7 @@
     ]
   },
   {
-    "id": "s_01274",
+    "id": "s_01275",
     "englishText": "She has become a nurse.",
     "koreanTranslation": "그녀는 간호사가 됐어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38407,7 +38435,7 @@
     ]
   },
   {
-    "id": "s_01275",
+    "id": "s_01276",
     "englishText": "I gave a fountain pen to my father.",
     "koreanTranslation": "나는 만년필 하나를 우리 아빠에게 드렸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38436,7 +38464,7 @@
     ]
   },
   {
-    "id": "s_01276",
+    "id": "s_01277",
     "englishText": "Finally the president is arrested.",
     "koreanTranslation": "드디어 대통령이 구속되었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38460,7 +38488,7 @@
     ]
   },
   {
-    "id": "s_01277",
+    "id": "s_01278",
     "englishText": "This village has cheaper items than our village",
     "koreanTranslation": "저 마을 물건이 우리 마을 물건보다 저렴하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38489,7 +38517,7 @@
     ]
   },
   {
-    "id": "s_01278",
+    "id": "s_01279",
     "englishText": "How do you want your steak?",
     "koreanTranslation": "스테이크 굽기는 어떻게 해드릴까요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38514,7 +38542,7 @@
     ]
   },
   {
-    "id": "s_01279",
+    "id": "s_01280",
     "englishText": "Please add a period at the end of your sentence.",
     "koreanTranslation": "문장 끝에 마침표를 찍어주세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38548,7 +38576,7 @@
     ]
   },
   {
-    "id": "s_01280",
+    "id": "s_01281",
     "englishText": "The political crisis is on the front page of every Algerian newspaper.",
     "koreanTranslation": "이 정치적 위기는 모든 알제리 신문의 첫면에 실렸다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38584,7 +38612,7 @@
     ]
   },
   {
-    "id": "s_01281",
+    "id": "s_01282",
     "englishText": "I have an extra ticket for tonight's concert. Would you like to go with me?",
     "koreanTranslation": "나 오늘하는 콘서트 티켓 하나 더 있는데. 같이 갈래?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38627,7 +38655,7 @@
     ]
   },
   {
-    "id": "s_01282",
+    "id": "s_01283",
     "englishText": "Tom crossed the line.",
     "koreanTranslation": "톰은 선을 넘었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38648,7 +38676,7 @@
     ]
   },
   {
-    "id": "s_01283",
+    "id": "s_01284",
     "englishText": "There are no spoons.",
     "koreanTranslation": "숟가락이 없어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38670,7 +38698,7 @@
     ]
   },
   {
-    "id": "s_01284",
+    "id": "s_01285",
     "englishText": "What are you doing, darling?",
     "koreanTranslation": "여보, 뭐 하고 있어요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38694,7 +38722,7 @@
     ]
   },
   {
-    "id": "s_01285",
+    "id": "s_01286",
     "englishText": "The Brazilian army provided services to the victims in Haiti.",
     "koreanTranslation": "브라질 군대는 아이티 희생자들을 위해 서비스를 제공했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38725,7 +38753,7 @@
     ]
   },
   {
-    "id": "s_01286",
+    "id": "s_01287",
     "englishText": "The sound of the breeze through the trees was relaxing.",
     "koreanTranslation": "나무 사이로 불어오는 바람 소리가 편안했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38757,7 +38785,7 @@
     ]
   },
   {
-    "id": "s_01287",
+    "id": "s_01288",
     "englishText": "Do you have a menu in English?",
     "koreanTranslation": "영어 메뉴 있습니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38784,7 +38812,7 @@
     ]
   },
   {
-    "id": "s_01288",
+    "id": "s_01289",
     "englishText": "You can't chatter during class.",
     "koreanTranslation": "수업시간에 떠들면 안 돼요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38809,7 +38837,7 @@
     ]
   },
   {
-    "id": "s_01289",
+    "id": "s_01290",
     "englishText": "Please leave a comment below.",
     "koreanTranslation": "아래에 댓글을 남겨 주십시오.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38833,7 +38861,7 @@
     ]
   },
   {
-    "id": "s_01290",
+    "id": "s_01291",
     "englishText": "South Korea established diplomatic relations with Syria.",
     "koreanTranslation": "한국이 시리아와 수교했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38859,7 +38887,7 @@
     ]
   },
   {
-    "id": "s_01291",
+    "id": "s_01292",
     "englishText": "I have a friend whose father is a veterinarian.",
     "koreanTranslation": "아버지가 수의사인 친구가 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38890,7 +38918,7 @@
     ]
   },
   {
-    "id": "s_01292",
+    "id": "s_01293",
     "englishText": "Repay your sins with your life.",
     "koreanTranslation": "너의 죄를 목숨으로 갚아라.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38915,7 +38943,7 @@
     ]
   },
   {
-    "id": "s_01293",
+    "id": "s_01294",
     "englishText": "Give Tom my regards.",
     "koreanTranslation": "톰한테 안부 전해 주세요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38936,7 +38964,7 @@
     ]
   },
   {
-    "id": "s_01294",
+    "id": "s_01295",
     "englishText": "Please call an ambulance.",
     "koreanTranslation": "구급차 불러 주세요!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38958,7 +38986,7 @@
     ]
   },
   {
-    "id": "s_01295",
+    "id": "s_01296",
     "englishText": "Compared with the level of a year ago, the price is sharply lower.",
     "koreanTranslation": "1년 전에 비하면 가격은 크게 떨어져 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -38997,7 +39025,7 @@
     ]
   },
   {
-    "id": "s_01296",
+    "id": "s_01297",
     "englishText": "He is still sitting on the bench.",
     "koreanTranslation": "그는 아직 벤치에 앉아있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39025,7 +39053,7 @@
     ]
   },
   {
-    "id": "s_01297",
+    "id": "s_01298",
     "englishText": "In this horror movie, it is possible for the dead to come back to life.",
     "koreanTranslation": "이 공포 영화에선 죽은 사람이 다시 살아나는 것이 가능하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39068,7 +39096,7 @@
     ]
   },
   {
-    "id": "s_01298",
+    "id": "s_01299",
     "englishText": "What is your occupation?",
     "koreanTranslation": "직업이 뭐예요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39090,7 +39118,7 @@
     ]
   },
   {
-    "id": "s_01299",
+    "id": "s_01300",
     "englishText": "I can place the palms of my hands on the floor without bending my knees.",
     "koreanTranslation": "나는 무릎을 굽히지 않고 양쪽 손바닥을 바닥에 닿게 할 수 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39131,7 +39159,7 @@
     ]
   },
   {
-    "id": "s_01300",
+    "id": "s_01301",
     "englishText": "He is a man of intellect.",
     "koreanTranslation": "그는 지적인 사람입니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39157,7 +39185,7 @@
     ]
   },
   {
-    "id": "s_01301",
+    "id": "s_01302",
     "englishText": "She achieved her goal.",
     "koreanTranslation": "그녀는 목적을 달성했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39178,7 +39206,7 @@
     ]
   },
   {
-    "id": "s_01302",
+    "id": "s_01303",
     "englishText": "Can you reduce the price a bit?",
     "koreanTranslation": "좀 깎을 수 없어요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39206,7 +39234,7 @@
     ]
   },
   {
-    "id": "s_01303",
+    "id": "s_01304",
     "englishText": "He can swim like a dolphin.",
     "koreanTranslation": "돌고래처럼 수영을 잘해요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39232,7 +39260,7 @@
     ]
   },
   {
-    "id": "s_01304",
+    "id": "s_01305",
     "englishText": "How much is the bus fare?",
     "koreanTranslation": "버스 요금은 얼마입니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39258,7 +39286,7 @@
     ]
   },
   {
-    "id": "s_01305",
+    "id": "s_01306",
     "englishText": "A soccer team consists of eleven players.",
     "koreanTranslation": "축구는 11멍의 선수로 팀이 구성된다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39286,7 +39314,7 @@
     ]
   },
   {
-    "id": "s_01306",
+    "id": "s_01307",
     "englishText": "What is the average height of the players?",
     "koreanTranslation": "선수들의 평균 신장은 어느 정도입니까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39315,7 +39343,7 @@
     ]
   },
   {
-    "id": "s_01307",
+    "id": "s_01308",
     "englishText": "It's a phenomenon I've never seen before.",
     "koreanTranslation": "본 적 없는 현상이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39345,7 +39373,7 @@
     ]
   },
   {
-    "id": "s_01308",
+    "id": "s_01309",
     "englishText": "They collect our rubbish every Monday.",
     "koreanTranslation": "매주 월요일에 쓰레기 수거가 있습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39370,7 +39398,7 @@
     ]
   },
   {
-    "id": "s_01309",
+    "id": "s_01310",
     "englishText": "May I go to the restroom?",
     "koreanTranslation": "화장실에 가도 괜찮을까요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39396,7 +39424,7 @@
     ]
   },
   {
-    "id": "s_01310",
+    "id": "s_01311",
     "englishText": "I'm sore all over.",
     "koreanTranslation": "온 몸이 쑤신다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39419,7 +39447,7 @@
     ]
   },
   {
-    "id": "s_01311",
+    "id": "s_01312",
     "englishText": "The United States is a republic.",
     "koreanTranslation": "미국은 공화국이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39445,7 +39473,7 @@
     ]
   },
   {
-    "id": "s_01312",
+    "id": "s_01313",
     "englishText": "The United States comprises 50 states.",
     "koreanTranslation": "미국은 50개의 주로 구성되어 있어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39469,7 +39497,7 @@
     ]
   },
   {
-    "id": "s_01313",
+    "id": "s_01314",
     "englishText": "Let's pretend we're aliens.",
     "koreanTranslation": "외계인 놀이하자.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39492,7 +39520,7 @@
     ]
   },
   {
-    "id": "s_01314",
+    "id": "s_01315",
     "englishText": "We are exploring Mars.",
     "koreanTranslation": "우리는 화성을 탐사하고 있습니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39513,7 +39541,7 @@
     ]
   },
   {
-    "id": "s_01315",
+    "id": "s_01316",
     "englishText": "She likes fairy tales.",
     "koreanTranslation": "그녀는 동화를 좋아해요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39535,7 +39563,7 @@
     ]
   },
   {
-    "id": "s_01316",
+    "id": "s_01317",
     "englishText": "Let's go to the cinema.",
     "koreanTranslation": "극장에 가자.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39560,7 +39588,7 @@
     ]
   },
   {
-    "id": "s_01317",
+    "id": "s_01318",
     "englishText": "Do you know this comic?",
     "koreanTranslation": "이 만화 아세요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39584,7 +39612,7 @@
     ]
   },
   {
-    "id": "s_01318",
+    "id": "s_01319",
     "englishText": "The effects of the medicine were wearing off.",
     "koreanTranslation": "약의 효과가 점점 없어지기 시작했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39613,7 +39641,7 @@
     ]
   },
   {
-    "id": "s_01319",
+    "id": "s_01320",
     "englishText": "Tom made a fortune in oil.",
     "koreanTranslation": "톰은 석유로 크게 벌었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39638,7 +39666,7 @@
     ]
   },
   {
-    "id": "s_01320",
+    "id": "s_01321",
     "englishText": "Could you give me a lift?",
     "koreanTranslation": "차로 데려다 줄 수 없을까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39664,7 +39692,7 @@
     ]
   },
   {
-    "id": "s_01321",
+    "id": "s_01322",
     "englishText": "Are you interested in politics?",
     "koreanTranslation": "정치에 관심 있어요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39688,7 +39716,7 @@
     ]
   },
   {
-    "id": "s_01322",
+    "id": "s_01323",
     "englishText": "The new TV drama is quite interesting.",
     "koreanTranslation": "새로운 TV 드라마가 꽤 재미있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39715,7 +39743,7 @@
     ]
   },
   {
-    "id": "s_01323",
+    "id": "s_01324",
     "englishText": "Mary listens to J-pop and K-pop.",
     "koreanTranslation": "메리는 제이팝과 케이팝을 들어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39739,7 +39767,7 @@
     ]
   },
   {
-    "id": "s_01324",
+    "id": "s_01325",
     "englishText": "The battery gave out.",
     "koreanTranslation": "배터리가 방전됐어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39761,7 +39789,7 @@
     ]
   },
   {
-    "id": "s_01325",
+    "id": "s_01326",
     "englishText": "Thanks to his bold decision, he was able to ride out the crisis.",
     "koreanTranslation": "그의 대담한 결의 덕분에 위기를 극복할 수 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39799,7 +39827,7 @@
     ]
   },
   {
-    "id": "s_01326",
+    "id": "s_01327",
     "englishText": "Welcome to my channel.",
     "koreanTranslation": "제 채널에 오신 것을 환영합니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39821,7 +39849,7 @@
     ]
   },
   {
-    "id": "s_01327",
+    "id": "s_01328",
     "englishText": "There's no entertainment in the countryside.",
     "koreanTranslation": "시골에는 오락이 없다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39848,7 +39876,7 @@
     ]
   },
   {
-    "id": "s_01328",
+    "id": "s_01329",
     "englishText": "If you touch that wire, you'll get a shock.",
     "koreanTranslation": "그 전선에 닿으면 감전돼.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39880,7 +39908,7 @@
     ]
   },
   {
-    "id": "s_01329",
+    "id": "s_01330",
     "englishText": "Have you ever seen a whale?",
     "koreanTranslation": "고래를 본 적이 있나요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39906,7 +39934,7 @@
     ]
   },
   {
-    "id": "s_01330",
+    "id": "s_01331",
     "englishText": "My periods are irregular.",
     "koreanTranslation": "내 생리주기는 불규칙해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39928,7 +39956,7 @@
     ]
   },
   {
-    "id": "s_01331",
+    "id": "s_01332",
     "englishText": "He bound the clothes together with a string.",
     "koreanTranslation": "그는 옷을 끈으로 묶었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39958,7 +39986,7 @@
     ]
   },
   {
-    "id": "s_01332",
+    "id": "s_01333",
     "englishText": "A person named West called while you were out.",
     "koreanTranslation": "부재중에 웨스트라는 사람으로부터 전화가 왔었어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -39990,7 +40018,7 @@
     ]
   },
   {
-    "id": "s_01333",
+    "id": "s_01334",
     "englishText": "Ants stock food inside tunnels.",
     "koreanTranslation": "개미는 굴 속에 음식을 저장한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40014,7 +40042,7 @@
     ]
   },
   {
-    "id": "s_01334",
+    "id": "s_01335",
     "englishText": "They're digging a hole.",
     "koreanTranslation": "그 녀석들 구멍을 파고 있어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40037,7 +40065,7 @@
     ]
   },
   {
-    "id": "s_01335",
+    "id": "s_01336",
     "englishText": "Brown rice is boring. Serve white rice!",
     "koreanTranslation": "현미는 지긋지긋해. 백미밥을 줘!",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40064,7 +40092,7 @@
     ]
   },
   {
-    "id": "s_01336",
+    "id": "s_01337",
     "englishText": "How can I update this software?",
     "koreanTranslation": "이 소프트웨어 어떻게 하면 업데이트할 수 있어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40090,7 +40118,7 @@
     ]
   },
   {
-    "id": "s_01337",
+    "id": "s_01338",
     "englishText": "The heavy rain compelled us to put off our departure.",
     "koreanTranslation": "폭우 때문에 우리는 출발을 늦춰야했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40123,7 +40151,7 @@
     ]
   },
   {
-    "id": "s_01338",
+    "id": "s_01339",
     "englishText": "On average, a Boeing 747 uses as much fuel in an hour, as ten cars do in a year.",
     "koreanTranslation": "평균적으로 보잉 747은 일 년에 열 대의 차가 소비하는 만큼의 연료를 한 시간에 사용합니다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40169,7 +40197,7 @@
     ]
   },
   {
-    "id": "s_01339",
+    "id": "s_01340",
     "englishText": "The flesh of this watermelon is too soft and not very good.",
     "koreanTranslation": "이 수박의 속살이 너무 무르고 별로예요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40207,7 +40235,7 @@
     ]
   },
   {
-    "id": "s_01340",
+    "id": "s_01341",
     "englishText": "Is it convenient to transfer between the subway and the light rail here?",
     "koreanTranslation": "여기에서 지하철과 경전철을 환승하는 것이 편리한가요?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40246,7 +40274,7 @@
     ]
   },
   {
-    "id": "s_01341",
+    "id": "s_01342",
     "englishText": "I like that WHAT THE CAR? combines racing, fun puzzle games, and exploration.",
     "koreanTranslation": "나는 WHAT THE CAR?가 레이싱과 재미있는 퍼즐 게임, 탐험을 결합한 점이 마음에 들어요.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40286,7 +40314,7 @@
     ]
   },
   {
-    "id": "s_01342",
+    "id": "s_01343",
     "englishText": "He is a valuable acquisition to our company.",
     "koreanTranslation": "그는 우리회사에게 중요한 인재이다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40316,7 +40344,7 @@
     ]
   },
   {
-    "id": "s_01343",
+    "id": "s_01344",
     "englishText": "If I hadn't had your cooperation, I couldn't have finished the work in time.",
     "koreanTranslation": "네가 협조 안 해줬으면 제시간에 그 일 못 끝냈을 거야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40356,7 +40384,7 @@
     ]
   },
   {
-    "id": "s_01344",
+    "id": "s_01345",
     "englishText": "Did you order the room to be swept?",
     "koreanTranslation": "방 청소하라고 시켰어?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40386,7 +40414,7 @@
     ]
   },
   {
-    "id": "s_01345",
+    "id": "s_01346",
     "englishText": "His text was jam-packed with cross references.",
     "koreanTranslation": "그 사람 글은 여기저기 참고하라는 표시가 엄청 많았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40415,7 +40443,7 @@
     ]
   },
   {
-    "id": "s_01346",
+    "id": "s_01347",
     "englishText": "I don't usually have an afternoon snack.",
     "koreanTranslation": "난 보통 오후 간식은 안 먹어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40444,7 +40472,7 @@
     ]
   },
   {
-    "id": "s_01347",
+    "id": "s_01348",
     "englishText": "Help me pull weeds.",
     "koreanTranslation": "잡초 좀 뽑는 거 도와줘.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40466,7 +40494,7 @@
     ]
   },
   {
-    "id": "s_01348",
+    "id": "s_01349",
     "englishText": "She struggled to keep her eyes open.",
     "koreanTranslation": "그녀는 눈을 뜨고 있으려고 애썼어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40493,7 +40521,7 @@
     ]
   },
   {
-    "id": "s_01349",
+    "id": "s_01350",
     "englishText": "The Governor did not like the news reports relating to the transaction and viewed them as a personal attack.",
     "koreanTranslation": "주지사는 그 거래 관련 보도들을 마음에 들어 하지 않았고, 개인적인 공격으로 받아들였어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40543,7 +40571,7 @@
     ]
   },
   {
-    "id": "s_01350",
+    "id": "s_01351",
     "englishText": "Are we undemocratic when we try to impose our own linguistic norms on others?",
     "koreanTranslation": "우리가 우리 언어 기준을 다른 사람들한테 강요하려는 건 비민주적인 걸까?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40583,7 +40611,7 @@
     ]
   },
   {
-    "id": "s_01351",
+    "id": "s_01352",
     "englishText": "I don't always eat properly.",
     "koreanTranslation": "난 항상 제대로 챙겨 먹는 건 아니야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40608,7 +40636,7 @@
     ]
   },
   {
-    "id": "s_01352",
+    "id": "s_01353",
     "englishText": "Tom didn't mention who he'd met.",
     "koreanTranslation": "톰은 누구를 만났는지 말하지 않았다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40635,7 +40663,7 @@
     ]
   },
   {
-    "id": "s_01353",
+    "id": "s_01354",
     "englishText": "Tom asked me a couple of questions.",
     "koreanTranslation": "톰이 나한테 질문을 몇 가지 했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40662,7 +40690,7 @@
     ]
   },
   {
-    "id": "s_01354",
+    "id": "s_01355",
     "englishText": "I assume you know who did this.",
     "koreanTranslation": "난 네가 누가 이 일을 했는지 알고 있을 거라고 생각해.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40690,7 +40718,7 @@
     ]
   },
   {
-    "id": "s_01355",
+    "id": "s_01356",
     "englishText": "Tom is eager to get home to see Mary.",
     "koreanTranslation": "톰은 메리를 보려고 집에 빨리 가고 싶어 한다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40719,7 +40747,7 @@
     ]
   },
   {
-    "id": "s_01356",
+    "id": "s_01357",
     "englishText": "I don't have much collaborative spirit.",
     "koreanTranslation": "나는 협동심이 별로 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40746,7 +40774,7 @@
     ]
   },
   {
-    "id": "s_01357",
+    "id": "s_01358",
     "englishText": "Tom just kept yelling.",
     "koreanTranslation": "톰은 계속 소리만 질렀다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40767,7 +40795,7 @@
     ]
   },
   {
-    "id": "s_01358",
+    "id": "s_01359",
     "englishText": "It takes a long time for the Tatoeba website to display.",
     "koreanTranslation": "타토에바 사이트가 표시되는 데 시간이 오래 걸린다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40802,7 +40830,7 @@
     ]
   },
   {
-    "id": "s_01359",
+    "id": "s_01360",
     "englishText": "Tom had his ear pressed to the door, trying to hear what was going on in the next room.",
     "koreanTranslation": "톰은 옆 방에서 무슨 일이 일어나는지 들으려고 귀를 문에 대고 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40851,7 +40879,7 @@
     ]
   },
   {
-    "id": "s_01360",
+    "id": "s_01361",
     "englishText": "Do you think I'm sexy?",
     "koreanTranslation": "내가 섹시하다고 생각해?",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40876,7 +40904,7 @@
     ]
   },
   {
-    "id": "s_01361",
+    "id": "s_01362",
     "englishText": "I sat down beside her on the floor.",
     "koreanTranslation": "나는 그녀 옆에 앉았어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40906,7 +40934,7 @@
     ]
   },
   {
-    "id": "s_01362",
+    "id": "s_01363",
     "englishText": "Although he trained in the profession, he never practised it.",
     "koreanTranslation": "그는 그 직업을 위해 훈련은 받았지만, 실제로 일한 적은 없어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40939,7 +40967,7 @@
     ]
   },
   {
-    "id": "s_01363",
+    "id": "s_01364",
     "englishText": "The uniqueness of every human being is impressive.",
     "koreanTranslation": "모든 사람은 저마다 다 다르다는 게 참 인상적이야.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40968,7 +40996,7 @@
     ]
   },
   {
-    "id": "s_01364",
+    "id": "s_01365",
     "englishText": "Tom threw a sandwich at a cop.",
     "koreanTranslation": "톰은 경찰한테 샌드위치를 던졌어.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -40994,7 +41022,7 @@
     ]
   },
   {
-    "id": "s_01365",
+    "id": "s_01366",
     "englishText": "I need a knife to cut the rope.",
     "koreanTranslation": "밧줄을 자르기 위한 칼이 필요하다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -41024,7 +41052,7 @@
     ]
   },
   {
-    "id": "s_01366",
+    "id": "s_01367",
     "englishText": "He's got a belly.",
     "koreanTranslation": "그는 배가 나왔다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -41047,7 +41075,7 @@
     ]
   },
   {
-    "id": "s_01367",
+    "id": "s_01368",
     "englishText": "Old and young, we are all on our last cruise.",
     "koreanTranslation": "늙은 피와 젊은 피, 우리 모두 마지막 크루즈에 있다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -41080,7 +41108,7 @@
     ]
   },
   {
-    "id": "s_01368",
+    "id": "s_01369",
     "englishText": "Corporate media have largely ignored the problems of capitalism at large.",
     "koreanTranslation": "재벌적인 뉴스회사들은 대부분 자본주의에 문제점을 무시했다.",
     "grammarCategory": "sentencePatternsAndVoice",
@@ -41115,7 +41143,7 @@
     ]
   },
   {
-    "id": "s_01369",
+    "id": "s_01370",
     "englishText": "The queen stood by the king.",
     "koreanTranslation": "왕비가 왕 곁에 서 있었다.",
     "grammarCategory": "sentencePatternsAndVoice",
