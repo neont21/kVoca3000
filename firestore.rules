@@ -280,7 +280,7 @@ service cloud.firestore {
         allow update: if isOwner(userId) &&
                          prefId == 'default' &&
                          isValidUserPreferences(request.resource.data);
-        allow delete: if false;
+        allow delete: if isOwner(userId) && prefId == 'default';
       }
 
       // YYYY-MM-DD 키로 관리되는 일일 학습 활동 로그

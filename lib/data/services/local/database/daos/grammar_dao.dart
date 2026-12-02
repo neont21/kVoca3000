@@ -96,4 +96,9 @@ class GrammarDao extends DatabaseAccessor<AppDatabase> with _$GrammarDaoMixin {
           ..where((attempt) => attempt.sentenceId.isIn(sentenceIds)))
         .write(const GrammarAttemptsCompanion(isDirty: Value(false)));
   }
+
+  /// 로컬에 저장된 모든 Track 2 구문 풀이 기록을 삭제합니다(정적 문장 데이터는 유지).
+  Future<void> deleteAllAttempts() async {
+    await delete(grammarAttempts).go();
+  }
 }

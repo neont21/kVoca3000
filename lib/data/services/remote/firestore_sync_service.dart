@@ -251,6 +251,46 @@ final class FirestoreSyncService implements SyncService {
     });
   }
 
+  @override
+  Future<void> deleteAllUserData({required String userId}) async {
+    await _guardFirestore(() async {
+      final userRoot = _userRoot(userId);
+      for (final collectionName in const <String>[
+        'studyProgress',
+        'grammarAttempts',
+        'dailyLogs',
+      ]) {
+        await _deleteCollectionInChunks(userRoot.collection(collectionName));
+      }
+      final preferencesRef = userRoot.collection('preferences').doc('default');
+      final preferencesSnapshot = await preferencesRef.get();
+      if (preferencesSnapshot.exists) {
+        await preferencesRef.delete();
+      }
+    });
+  }
+
+  Future<void> _deleteCollectionInChunks(
+    CollectionReference<Map<String, dynamic>> collection,
+  ) async {
+    final snapshot = await collection.get();
+    if (snapshot.docs.isEmpty) {
+      return;
+    }
+    for (
+      var offset = 0;
+      offset < snapshot.docs.length;
+      offset += _firestoreBatchChunkSize
+    ) {
+      final chunk = snapshot.docs.skip(offset).take(_firestoreBatchChunkSize);
+      final batch = _firestore.batch();
+      for (final doc in chunk) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+    }
+  }
+
   Future<T> _guardFirestore<T>(Future<T> Function() action) async {
     try {
       return await action();

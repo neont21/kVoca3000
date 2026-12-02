@@ -33,4 +33,7 @@ abstract interface class UserActivityRepository {
 
   /// 클라우드 병합용 일별 학습 기록([log])을 로컬 DB에 저장(`UPSERT`)합니다.
   Future<Result<void>> saveDailyLog(DailyStudyLog log);
+
+  /// 로컬 DB의 사용자 학습 옵션 및 일별 학습 기록을 모두 초기화합니다.
+  Future<Result<void>> clearAllActivity();
 }

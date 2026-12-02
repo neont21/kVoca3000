@@ -5,6 +5,7 @@ import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
 import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository.dart';
 import 'package:k_voca_3000/data/repositories/user_activity/user_activity_repository.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
+import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
@@ -101,30 +102,57 @@ final class SyncUserDataUseCase {
     }
   }
 
-  Future<(int, int)> _syncStudyProgress(String userId) async {
-    final dirtyResult = await _studyProgressRepository.getDirtyProgress();
-    final dirtyList = switch (dirtyResult) {
-      Ok(:final value) => value,
-      Error(:final error) => throw error,
-    };
-
-    if (dirtyList.isNotEmpty) {
-      await _syncService.pushStudyProgress(
-        userId: userId,
-        dirtyRecords: dirtyList,
-      );
-      final markResult = await _studyProgressRepository.markAsSynced(
-        dirtyList.map((record) => record.wordId),
-      );
-      switch (markResult) {
+  /// 로그아웃 또는 계정 탈퇴 시 기기의 사용자 학습 데이터 4개 테이블만 초기화합니다.
+  ///
+  /// 3,000단어·구문 예문 등 정적 번들 테이블은 그대로 유지됩니다.
+  Future<Result<void>> clearLocalUserData() async {
+    try {
+      final progressResult = await _studyProgressRepository.clearAllProgress();
+      switch (progressResult) {
         case Ok():
           break;
         case Error(:final error):
           throw error;
       }
+      final attemptsResult = await _grammarRepository.clearAllAttempts();
+      switch (attemptsResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+      final activityResult = await _userActivityRepository.clearAllActivity();
+      switch (activityResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
     }
+  }
 
+  /// 계정 탈퇴 시 Firestore에 저장된 사용자의 모든 학습 데이터를 영구 삭제합니다.
+  ///
+  /// 반드시 Firebase Auth 계정 삭제(`deleteAccount`) 이전에 호출해야
+  /// 보안 규칙(`request.auth.uid == userId`)을 통과할 수 있습니다.
+  Future<Result<void>> deleteAllRemoteUserData({required String userId}) async {
+    try {
+      await _syncService.deleteAllUserData(userId: userId);
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  Future<(int, int)> _syncStudyProgress(String userId) async {
     final remoteList = await _syncService.pullStudyProgress(userId: userId);
+    final remoteMap = <String, StudyProgress>{
+      for (final record in remoteList) record.wordId: record,
+    };
+
     final localMapResult = await _studyProgressRepository.getAllProgressMap();
     final localMap = switch (localMapResult) {
       Ok(:final value) => value,
@@ -147,23 +175,29 @@ final class SyncUserDataUseCase {
       }
     }
 
-    return (dirtyList.length, pulledCount);
-  }
-
-  Future<(int, int)> _syncGrammarAttempts(String userId) async {
-    final dirtyResult = await _grammarRepository.getDirtyAttempts();
+    final dirtyResult = await _studyProgressRepository.getDirtyProgress();
     final dirtyList = switch (dirtyResult) {
       Ok(:final value) => value,
       Error(:final error) => throw error,
     };
 
-    if (dirtyList.isNotEmpty) {
-      await _syncService.pushGrammarAttempts(
+    // 원격에 없거나 로컬이 더 최신인 레코드만 업로드하여 오래된 로컬 기록의 덮어쓰기를 방지합니다.
+    final recordsToPush = dirtyList
+        .where((local) {
+          final remote = remoteMap[local.wordId];
+          return remote == null || local.updatedAt.isAfter(remote.updatedAt);
+        })
+        .toList(growable: false);
+
+    if (recordsToPush.isNotEmpty) {
+      await _syncService.pushStudyProgress(
         userId: userId,
-        dirtyAttempts: dirtyList,
+        dirtyRecords: recordsToPush,
       );
-      final markResult = await _grammarRepository.markAttemptsAsSynced(
-        dirtyList.map((attempt) => attempt.sentenceId),
+    }
+    if (dirtyList.isNotEmpty) {
+      final markResult = await _studyProgressRepository.markAsSynced(
+        dirtyList.map((record) => record.wordId),
       );
       switch (markResult) {
         case Ok():
@@ -173,7 +207,15 @@ final class SyncUserDataUseCase {
       }
     }
 
+    return (recordsToPush.length, pulledCount);
+  }
+
+  Future<(int, int)> _syncGrammarAttempts(String userId) async {
     final remoteList = await _syncService.pullGrammarAttempts(userId: userId);
+    final remoteMap = <String, GrammarAttempt>{
+      for (final attempt in remoteList) attempt.sentenceId: attempt,
+    };
+
     final localMapResult = await _grammarRepository.getAllAttemptsBySentenceId();
     final localMap = switch (localMapResult) {
       Ok(:final value) => value,
@@ -196,7 +238,38 @@ final class SyncUserDataUseCase {
       }
     }
 
-    return (dirtyList.length, pulledCount);
+    final dirtyResult = await _grammarRepository.getDirtyAttempts();
+    final dirtyList = switch (dirtyResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    final attemptsToPush = dirtyList
+        .where((local) {
+          final remote = remoteMap[local.sentenceId];
+          return remote == null || local.updatedAt.isAfter(remote.updatedAt);
+        })
+        .toList(growable: false);
+
+    if (attemptsToPush.isNotEmpty) {
+      await _syncService.pushGrammarAttempts(
+        userId: userId,
+        dirtyAttempts: attemptsToPush,
+      );
+    }
+    if (dirtyList.isNotEmpty) {
+      final markResult = await _grammarRepository.markAttemptsAsSynced(
+        dirtyList.map((attempt) => attempt.sentenceId),
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    return (attemptsToPush.length, pulledCount);
   }
 
   Future<void> _syncUserPreferences(String userId) async {

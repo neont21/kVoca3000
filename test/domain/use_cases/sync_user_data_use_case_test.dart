@@ -72,6 +72,9 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
       remoteLogs;
+
+  @override
+  Future<void> deleteAllUserData({required String userId}) async {}
 }
 
 void main() {
@@ -216,7 +219,8 @@ void main() {
         .execute(userId: 'uid_test');
     switch (result) {
       case Ok(:final value):
-        expect(value.pushedProgressCount, 2);
+        // w_0002는 원격이 더 최신이므로 업로드 대상에서 제외되고 w_0001만 업로드됩니다.
+        expect(value.pushedProgressCount, 1);
         expect(value.pulledProgressCount, 1);
         expect(value.pushedAttemptCount, 1);
         expect(value.pulledLogCount, 1);
@@ -257,5 +261,92 @@ void main() {
     }
     expect(fakeSync.pushedLogs.single.vocabCount, 12);
     expect(fakeSync.pushedLogs.single.grammarCount, 3);
+  });
+
+  test('오래된 로컬 미동기화(isDirty) 진도는 더 최신 원격 진도를 덮어쓰지 않고 원격 값으로 갱신된다', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+
+    await ContentSyncLocalService(
+      contentSyncDao: testDatabase.contentSyncDao,
+    ).applyBundle(
+      manifest: BundleManifest(
+        bundleId: 'test',
+        bundleVersion: 1,
+        publishedAt: DateTime.utc(2026, 12, 2),
+        wordCount: 1,
+        sentenceCount: 0,
+        sha256: 'sha',
+      ),
+      words: const <Word>[
+        Word(id: 'w_0001', headword: 'apple', level: WordLevel.elementary),
+      ],
+      sentences: const <GrammarSentence>[],
+    );
+
+    final fakeSync = _FakeSyncService()
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_0001',
+          stability: 12.0,
+          difficulty: 3.0,
+          elapsedDays: 5,
+          scheduledDays: 14,
+          repetitions: 5,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: DateTime.utc(2026, 12, 20),
+          updatedAt: DateTime.utc(2026, 12, 2, 12),
+          isDirty: false,
+        ),
+      ];
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final progressRepo = container.read(studyProgressRepositoryProvider);
+    // 비회원 기기의 오래된(10시) isDirty=true 기록
+    await progressRepo.saveProgress(
+      StudyProgress(
+        wordId: 'w_0001',
+        stability: 1.0,
+        difficulty: 6.0,
+        elapsedDays: 0,
+        scheduledDays: 1,
+        repetitions: 1,
+        lapses: 1,
+        state: FsrsState.learning,
+        dueAt: DateTime.utc(2026, 12, 3),
+        updatedAt: DateTime.utc(2026, 12, 2, 10),
+        isDirty: true,
+      ),
+    );
+
+    final result = await container
+        .read(syncUserDataUseCaseProvider)
+        .execute(userId: 'user-1');
+    switch (result) {
+      case Ok(:final value):
+        expect(value.pushedProgressCount, 0);
+        expect(value.pulledProgressCount, 1);
+      case Error(:final error):
+        fail('동기화 실패: $error');
+    }
+
+    // 오래된 로컬 기록은 원격으로 업로드되지 않아야 하며, 로컬은 원격 최신값(reps=5)으로 갱신됩니다.
+    expect(fakeSync.pushedProgress, isEmpty);
+    final updated = await progressRepo.getProgressByWordId('w_0001');
+    switch (updated) {
+      case Ok(:final value):
+        expect(value?.repetitions, 5);
+        expect(value?.isDirty, isFalse);
+      case Error(:final error):
+        fail('조회 실패: $error');
+    }
   });
 }

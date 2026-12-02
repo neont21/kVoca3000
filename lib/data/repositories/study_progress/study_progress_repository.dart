@@ -26,4 +26,7 @@ abstract interface class StudyProgressRepository {
 
   /// 동기화 완료된 [wordIds]의 `isDirty` 플래그를 `false`로 일괄 갱신합니다.
   Future<Result<void>> markAsSynced(Iterable<String> wordIds);
+
+  /// 로컬 DB의 모든 단어 학습 진도를 초기화합니다(로그아웃·계정 탈퇴용).
+  Future<Result<void>> clearAllProgress();
 }

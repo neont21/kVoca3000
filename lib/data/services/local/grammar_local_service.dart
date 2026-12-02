@@ -133,6 +133,13 @@ final class GrammarLocalService {
     });
   }
 
+  /// 로컬 DB의 모든 Track 2 구문 풀이 기록을 초기화합니다.
+  Future<void> clearAllAttempts() {
+    return _guardDatabase('clearAllAttempts', () async {
+      await _grammarDao.deleteAllAttempts();
+    });
+  }
+
   Future<T> _guardDatabase<T>(
     String operation,
     Future<T> Function() action,

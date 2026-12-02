@@ -102,4 +102,12 @@ class UserActivityDao extends DatabaseAccessor<AppDatabase>
           ..where((table) => table.dateKey.isIn(dateKeys)))
         .write(const DailyStudyLogsCompanion(isDirty: Value(false)));
   }
+
+  /// 로컬에 저장된 사용자 학습 옵션과 일별 학습 기록을 트랜잭션으로 모두 삭제합니다.
+  Future<void> deleteAllActivity() {
+    return transaction(() async {
+      await delete(userPreferencesRecords).go();
+      await delete(dailyStudyLogs).go();
+    });
+  }
 }

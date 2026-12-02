@@ -31,4 +31,7 @@ abstract interface class GrammarRepository {
 
   /// 동기화 완료된 Track 2 풀이 기록([sentenceIds])의 `isDirty` 플래그를 해제합니다.
   Future<Result<void>> markAttemptsAsSynced(Iterable<String> sentenceIds);
+
+  /// 로컬 DB의 모든 Track 2 구문 풀이 기록을 초기화합니다(정적 문장은 유지).
+  Future<Result<void>> clearAllAttempts();
 }

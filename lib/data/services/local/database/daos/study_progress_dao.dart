@@ -58,4 +58,9 @@ class StudyProgressDao extends DatabaseAccessor<AppDatabase>
           ..where((record) => record.wordId.isIn(wordIds)))
         .write(const StudyProgressRecordsCompanion(isDirty: Value(false)));
   }
+
+  /// 로컬에 저장된 모든 단어 학습 진도 행을 삭제합니다(로그아웃·계정 탈퇴 시 초기화용).
+  Future<void> deleteAllRecords() async {
+    await delete(studyProgressRecords).go();
+  }
 }

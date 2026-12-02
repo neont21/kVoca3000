@@ -91,4 +91,14 @@ final class GrammarRepositoryLocal implements GrammarRepository {
       return Result.error(error, stackTrace);
     }
   }
+
+  @override
+  Future<Result<void>> clearAllAttempts() async {
+    try {
+      await _grammarLocalService.clearAllAttempts();
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
 }

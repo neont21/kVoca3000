@@ -96,6 +96,13 @@ final class StudyProgressLocalService {
     });
   }
 
+  /// 로컬 DB의 모든 단어 학습 진도를 초기화합니다.
+  Future<void> clearAllProgress() {
+    return _guardDatabase('clearAllProgress', () async {
+      await _studyProgressDao.deleteAllRecords();
+    });
+  }
+
   Future<T> _guardDatabase<T>(
     String operation,
     Future<T> Function() action,

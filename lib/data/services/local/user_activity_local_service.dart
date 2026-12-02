@@ -127,6 +127,13 @@ final class UserActivityLocalService {
     });
   }
 
+  /// 로컬 DB의 사용자 학습 옵션과 일별 학습 기록을 모두 초기화합니다.
+  Future<void> clearAllActivity() {
+    return _guardDatabase('clearAllActivity', () async {
+      await _userActivityDao.deleteAllActivity();
+    });
+  }
+
   Future<T> _guardDatabase<T>(
     String operation,
     Future<T> Function() action,

@@ -110,6 +110,9 @@ abstract interface class SyncService {
 
   /// 원격에 저장된 사용자의 일별 학습 기록 목록을 내려받습니다.
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId});
+
+  /// 계정 탈퇴 시 원격에 저장된 사용자의 모든 하위 컬렉션 문서를 영구 삭제합니다.
+  Future<void> deleteAllUserData({required String userId});
 }
 
 /// 원격 정적 어휘·구문 번들 조회 및 다운로드 추상 인터페이스입니다.
@@ -196,6 +199,9 @@ final class NoOpSyncService implements SyncService {
   @override
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
       const <DailyStudyLog>[];
+
+  @override
+  Future<void> deleteAllUserData({required String userId}) async {}
 }
 
 /// 오프라인 전용 구성에서 사용하는 비활성 [RemoteContentService] 구현체입니다.

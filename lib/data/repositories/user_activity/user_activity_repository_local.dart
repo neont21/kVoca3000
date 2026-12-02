@@ -99,4 +99,14 @@ final class UserActivityRepositoryLocal implements UserActivityRepository {
       return Result.error(error, stackTrace);
     }
   }
+
+  @override
+  Future<Result<void>> clearAllActivity() async {
+    try {
+      await _localService.clearAllActivity();
+      return const Result.ok(null);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
 }

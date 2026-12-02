@@ -82,4 +82,14 @@ final class StudyProgressRepositoryLocal implements StudyProgressRepository {
       return Result.error(error, stackTrace);
     }
   }
+
+  @override
+  Future<Result<void>> clearAllProgress() async {
+    try {
+      await _studyProgressLocalService.clearAllProgress();
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
 }
