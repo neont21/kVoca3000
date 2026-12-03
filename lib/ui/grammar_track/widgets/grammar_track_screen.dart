@@ -1,5 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:k_voca_3000/config/dependencies.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
+import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_ui_state.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_view_model.dart';
@@ -16,9 +21,24 @@ final class GrammarTrackScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final trackState = ref.watch(grammarTrackViewModelProvider);
+    final bookmarkedSentenceIds =
+        ref.watch(bookmarkedSentenceIdsStreamProvider).value ??
+        const <String>{};
 
     return Scaffold(
-      appBar: AppBar(title: const Text('구문·문법')),
+      appBar: AppBar(
+        title: const Text('구문·문법'),
+        actions: <Widget>[
+          CompactAppBarActionButton(
+            icon: bookmarkedSentenceIds.isNotEmpty
+                ? Icons.bookmark_rounded
+                : Icons.bookmark_border_rounded,
+            tooltip: '북마크 구문장',
+            isHighlighted: bookmarkedSentenceIds.isNotEmpty,
+            onPressed: () => context.push(AppRoutes.sentenceBookmarks),
+          ),
+        ],
+      ),
       body: trackState.when(
         loading: () => const LoadingStateView(message: '연계 구문 문장을 불러오는 중입니다.'),
         error: (error, stackTrace) => ErrorStateView(
@@ -54,6 +74,7 @@ final class _GrammarTrackBody extends ConsumerWidget {
         children: <Widget>[
           GrammarCategoryFilterBar(
             selectedCategories: session.selectedCategories,
+            categoryProgress: session.categoryProgress,
             onApply: notifier.applyCategories,
             onSelectAll: notifier.selectAllCategories,
           ),
@@ -122,6 +143,28 @@ final class _GrammarTrackBody extends ConsumerWidget {
                           style: textTheme.labelSmall?.copyWith(
                             color: colorScheme.onSurfaceVariant,
                           ),
+                        ),
+                        Builder(
+                          builder: (bookmarkContext) {
+                            final bookmarkedIds =
+                                ref
+                                    .watch(bookmarkedSentenceIdsStreamProvider)
+                                    .value ??
+                                const <String>{};
+                            final isBookmarked = bookmarkedIds.contains(
+                              currentItem.sentence.id,
+                            );
+                            return BookmarkToggleButton(
+                              isBookmarked: isBookmarked,
+                              onPressed: () => ref
+                                  .read(bookmarkRepositoryProvider)
+                                  .setBookmarked(
+                                    itemType: BookmarkItemType.sentence,
+                                    itemId: currentItem.sentence.id,
+                                    isBookmarked: !isBookmarked,
+                                  ),
+                            );
+                          },
                         ),
                       ],
                     ),

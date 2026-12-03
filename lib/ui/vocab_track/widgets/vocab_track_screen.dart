@@ -1,6 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
+import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_view_model.dart';
@@ -19,9 +24,23 @@ final class VocabTrackScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final trackState = ref.watch(vocabTrackViewModelProvider);
+    final bookmarkedWordIds =
+        ref.watch(bookmarkedWordIdsStreamProvider).value ?? const <String>{};
 
     return Scaffold(
-      appBar: AppBar(title: const Text('단어 학습')),
+      appBar: AppBar(
+        title: const Text('단어 학습'),
+        actions: <Widget>[
+          CompactAppBarActionButton(
+            icon: bookmarkedWordIds.isNotEmpty
+                ? Icons.bookmark_rounded
+                : Icons.bookmark_border_rounded,
+            tooltip: '북마크 단어장',
+            isHighlighted: bookmarkedWordIds.isNotEmpty,
+            onPressed: () => context.push(AppRoutes.wordBookmarks),
+          ),
+        ],
+      ),
       body: trackState.when(
         loading: () => const LoadingStateView(message: '단어 학습 세션을 준비하는 중입니다.'),
         error: (error, stackTrace) => ErrorStateView(
@@ -103,19 +122,40 @@ final class _VocabTrackBody extends ConsumerWidget {
             const SizedBox(height: AppDimensions.spacingLarge),
             Expanded(
               child: SingleChildScrollView(
-                child: switch (session.studyMode) {
-                  VocabStudyMode.flashcard => VocabFlashcard(
-                    card: currentCard,
-                    isRevealed: session.isRevealed,
-                    onReveal: notifier.revealAnswer,
-                  ),
-                  VocabStudyMode.multipleChoice => VocabQuizCard(
-                    card: currentCard,
-                    options: session.quizOptions,
-                    selectedOptionIndex: session.selectedOptionIndex,
-                    onSelectOption: notifier.selectQuizOption,
-                  ),
-                },
+                child: Builder(
+                  builder: (cardContext) {
+                    final bookmarkedIds =
+                        ref.watch(bookmarkedWordIdsStreamProvider).value ??
+                        const <String>{};
+                    final isBookmarked = bookmarkedIds.contains(
+                      currentCard.word.id,
+                    );
+                    Future<void> toggleBookmark() => ref
+                        .read(bookmarkRepositoryProvider)
+                        .setBookmarked(
+                          itemType: BookmarkItemType.word,
+                          itemId: currentCard.word.id,
+                          isBookmarked: !isBookmarked,
+                        );
+                    return switch (session.studyMode) {
+                      VocabStudyMode.flashcard => VocabFlashcard(
+                        card: currentCard,
+                        isRevealed: session.isRevealed,
+                        onReveal: notifier.revealAnswer,
+                        isBookmarked: isBookmarked,
+                        onToggleBookmark: toggleBookmark,
+                      ),
+                      VocabStudyMode.multipleChoice => VocabQuizCard(
+                        card: currentCard,
+                        options: session.quizOptions,
+                        selectedOptionIndex: session.selectedOptionIndex,
+                        onSelectOption: notifier.selectQuizOption,
+                        isBookmarked: isBookmarked,
+                        onToggleBookmark: toggleBookmark,
+                      ),
+                    };
+                  },
+                ),
               ),
             ),
             const SizedBox(height: AppDimensions.spacingLarge),

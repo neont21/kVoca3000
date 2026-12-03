@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:k_voca_3000/config/dependencies.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/vocab_list/view_models/vocab_list_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_list/view_models/vocab_list_view_model.dart';
@@ -73,6 +76,8 @@ final class _VocabListBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(vocabListViewModelProvider(level).notifier);
+    final bookmarkedIds =
+        ref.watch(bookmarkedWordIdsStreamProvider).value ?? const <String>{};
     final filteredItems = uiState.filteredItems;
     final counts = uiState.statusCounts;
 
@@ -158,12 +163,23 @@ final class _VocabListBody extends ConsumerWidget {
                       const SizedBox(height: AppDimensions.spacingSmall),
                   itemBuilder: (context, index) {
                     final item = filteredItems[index];
+                    final isBookmarked = bookmarkedIds.contains(item.word.id);
                     return _VocabWordCard(
                       item: item,
+                      isBookmarked: isBookmarked,
+                      onToggleBookmark: () => ref
+                          .read(bookmarkRepositoryProvider)
+                          .setBookmarked(
+                            itemType: BookmarkItemType.word,
+                            itemId: item.word.id,
+                            isBookmarked: !isBookmarked,
+                          ),
                       onTap: () => _openDetailSheet(
                         context: context,
+                        ref: ref,
                         notifier: notifier,
                         item: item,
+                        initialIsBookmarked: isBookmarked,
                       ),
                     );
                   },
@@ -175,29 +191,47 @@ final class _VocabListBody extends ConsumerWidget {
 
   void _openDetailSheet({
     required BuildContext context,
+    required WidgetRef ref,
     required VocabListViewModel notifier,
     required VocabListItem item,
+    required bool initialIsBookmarked,
   }) {
     showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (sheetContext) => WordDetailSheet(
         initialItem: item,
+        initialIsBookmarked: initialIsBookmarked,
         loadExampleSentence: notifier.loadExampleSentence,
         onUpdateMastery: (targetItem, rating) => notifier.updateWordMastery(
           item: targetItem,
           rating: rating,
         ),
+        onToggleBookmark: (nextValue) => ref
+            .read(bookmarkRepositoryProvider)
+            .setBookmarked(
+              itemType: BookmarkItemType.word,
+              itemId: item.word.id,
+              isBookmarked: nextValue,
+            ),
       ),
     );
   }
 }
 
 final class _VocabWordCard extends StatelessWidget {
-  const _VocabWordCard({required this.item, required this.onTap});
+  const _VocabWordCard({
+    required this.item,
+    required this.isBookmarked,
+    required this.onToggleBookmark,
+    required this.onTap,
+  });
 
   final VocabListItem item;
+  final bool isBookmarked;
+  final VoidCallback onToggleBookmark;
   final VoidCallback onTap;
 
   @override
@@ -211,7 +245,12 @@ final class _VocabWordCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: AppDimensions.cardPadding,
+          padding: const EdgeInsets.fromLTRB(
+            AppDimensions.spacingLarge,
+            AppDimensions.spacingMedium,
+            AppDimensions.spacingSmall,
+            AppDimensions.spacingMedium,
+          ),
           child: Row(
             children: <Widget>[
               Expanded(
@@ -238,6 +277,10 @@ final class _VocabWordCard extends StatelessWidget {
               ),
               const SizedBox(width: AppDimensions.spacingSmall),
               MasteryStatusBadge(status: item.masteryStatus),
+              BookmarkToggleButton(
+                isBookmarked: isBookmarked,
+                onPressed: onToggleBookmark,
+              ),
             ],
           ),
         ),

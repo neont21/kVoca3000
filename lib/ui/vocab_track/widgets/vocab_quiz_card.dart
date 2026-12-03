@@ -1,5 +1,6 @@
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +17,8 @@ final class VocabQuizCard extends StatelessWidget {
     required this.options,
     required this.selectedOptionIndex,
     required this.onSelectOption,
+    this.isBookmarked = false,
+    this.onToggleBookmark,
   });
 
   /// 현재 출제 중인 단어 학습 카드.
@@ -29,6 +32,12 @@ final class VocabQuizCard extends StatelessWidget {
 
   /// 보기 탭 시 호출되는 콜백.
   final ValueChanged<int> onSelectOption;
+
+  /// 현재 단어의 북마크 활성화 여부.
+  final bool isBookmarked;
+
+  /// 북마크 버튼 탭 시 호출할 콜백 (`null`이면 북마크 버튼을 숨깁니다).
+  final VoidCallback? onToggleBookmark;
 
   @override
   Widget build(BuildContext context) {
@@ -53,11 +62,21 @@ final class VocabQuizCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 LevelBadge(level: card.word.level),
-                Text(
-                  '복습 ${card.progress.repetitions}회',
-                  style: textTheme.labelMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      '복습 ${card.progress.repetitions}회',
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    if (onToggleBookmark != null)
+                      BookmarkToggleButton(
+                        isBookmarked: isBookmarked,
+                        onPressed: onToggleBookmark!,
+                      ),
+                  ],
                 ),
               ],
             ),

@@ -2,9 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/routing/routes.dart';
+import 'package:k_voca_3000/ui/bookmarks/widgets/bookmark_study_screen.dart';
+import 'package:k_voca_3000/ui/bookmarks/widgets/sentence_bookmarks_screen.dart';
+import 'package:k_voca_3000/ui/bookmarks/widgets/word_bookmarks_screen.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/grammar_track_screen.dart';
 import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
 import 'package:k_voca_3000/ui/vocab_list/widgets/vocab_list_screen.dart';
+import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_track_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -44,6 +48,25 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.vocabTrack,
                 builder: (context, state) => const VocabTrackScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: AppRoutes.wordBookmarksSegment,
+                    builder: (context, state) => const WordBookmarksScreen(),
+                    routes: <RouteBase>[
+                      GoRoute(
+                        path: AppRoutes.wordBookmarkStudySegment,
+                        builder: (context, state) {
+                          final modeName = state.uri.queryParameters['mode'];
+                          final mode = VocabStudyMode.values.firstWhere(
+                            (candidate) => candidate.name == modeName,
+                            orElse: () => VocabStudyMode.flashcard,
+                          );
+                          return BookmarkStudyScreen(studyMode: mode);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
@@ -52,6 +75,13 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppRoutes.grammarTrack,
                 builder: (context, state) => const GrammarTrackScreen(),
+                routes: <RouteBase>[
+                  GoRoute(
+                    path: AppRoutes.sentenceBookmarksSegment,
+                    builder: (context, state) =>
+                        const SentenceBookmarksScreen(),
+                  ),
+                ],
               ),
             ],
           ),

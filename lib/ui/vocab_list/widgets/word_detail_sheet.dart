@@ -2,6 +2,7 @@ import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
 import 'package:k_voca_3000/ui/vocab_list/view_models/vocab_list_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_list/widgets/mastery_status_badge.dart';
@@ -15,6 +16,8 @@ final class WordDetailSheet extends StatefulWidget {
     required this.initialItem,
     required this.loadExampleSentence,
     required this.onUpdateMastery,
+    this.initialIsBookmarked = false,
+    this.onToggleBookmark,
   });
 
   /// 시트를 열 때 전달된 단어 항목.
@@ -31,12 +34,19 @@ final class WordDetailSheet extends StatefulWidget {
   )
   onUpdateMastery;
 
+  /// 시트를 열 때의 초기 북마크 상태.
+  final bool initialIsBookmarked;
+
+  /// 북마크 토글 시 호출할 비동기 콜백.
+  final Future<void> Function(bool nextValue)? onToggleBookmark;
+
   @override
   State<WordDetailSheet> createState() => _WordDetailSheetState();
 }
 
 final class _WordDetailSheetState extends State<WordDetailSheet> {
   late VocabListItem _item;
+  late bool _isBookmarked;
   GrammarSentence? _exampleSentence;
   bool _isLoadingExample = true;
   bool _isUpdatingMastery = false;
@@ -45,6 +55,7 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
   void initState() {
     super.initState();
     _item = widget.initialItem;
+    _isBookmarked = widget.initialIsBookmarked;
     _fetchExample();
   }
 
@@ -112,6 +123,17 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
                     style: textTheme.labelMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
+                  ),
+                if (widget.onToggleBookmark != null)
+                  BookmarkToggleButton(
+                    isBookmarked: _isBookmarked,
+                    onPressed: () async {
+                      final nextValue = !_isBookmarked;
+                      setState(() {
+                        _isBookmarked = nextValue;
+                      });
+                      await widget.onToggleBookmark!(nextValue);
+                    },
                   ),
               ],
             ),
