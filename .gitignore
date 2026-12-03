@@ -58,3 +58,6 @@ scripts/raw_data/
 
 # FVM Version Cache
 .fvm/
+
+# Firebase CLI local cache
+.firebase/
