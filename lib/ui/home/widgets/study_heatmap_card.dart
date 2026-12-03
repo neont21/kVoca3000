@@ -45,6 +45,9 @@ final class StudyHeatmapCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
     final semanticTheme = theme.extension<LearningSemanticTheme>()!;
+    final activeDayCount = heatmapDays
+        .where((day) => !day.isFuture && day.activityScore > 0)
+        .length;
 
     return Card(
       child: Padding(
@@ -52,9 +55,14 @@ final class StudyHeatmapCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppDimensions.spacingSmall,
+              runSpacing: AppDimensions.spacingSmall,
               children: <Widget>[
-                Expanded(
+                Semantics(
+                  header: true,
                   child: Text('학습 기록', style: textTheme.titleMedium),
                 ),
                 _StreakBadge(
@@ -86,11 +94,16 @@ final class StudyHeatmapCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppDimensions.spacingLarge),
-            _SquareHeatmapGrid(
-              heatmapDays: heatmapDays,
-              semanticTheme: semanticTheme,
-              colorScheme: colorScheme,
-              textTheme: textTheme,
+            Semantics(
+              container: true,
+              label: '최근 16주 학습 잔디, 총 $activeDayCount일 학습 기록',
+              excludeSemantics: true,
+              child: _SquareHeatmapGrid(
+                heatmapDays: heatmapDays,
+                semanticTheme: semanticTheme,
+                colorScheme: colorScheme,
+                textTheme: textTheme,
+              ),
             ),
             const SizedBox(height: AppDimensions.spacingMedium),
             Wrap(
@@ -105,10 +118,12 @@ final class StudyHeatmapCard extends StatelessWidget {
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-                _HeatmapLegend(
-                  semanticTheme: semanticTheme,
-                  textTheme: textTheme,
-                  colorScheme: colorScheme,
+                ExcludeSemantics(
+                  child: _HeatmapLegend(
+                    semanticTheme: semanticTheme,
+                    textTheme: textTheme,
+                    colorScheme: colorScheme,
+                  ),
                 ),
               ],
             ),
@@ -141,63 +156,67 @@ final class _TodayMetricTile extends StatelessWidget {
     final progress = (count / goal).clamp(0.0, 1.0);
     final isCompleted = count >= goal;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.spacingMedium,
-        vertical: AppDimensions.spacingSmall,
-      ),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLow,
-        borderRadius: AppDimensions.borderRadiusMedium,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppDimensions.spacingExtraSmall),
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
+    return MergeSemantics(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppDimensions.spacingMedium,
+          vertical: AppDimensions.spacingSmall,
+        ),
+        decoration: BoxDecoration(
+          color: colorScheme.surfaceContainerLow,
+          borderRadius: AppDimensions.borderRadiusMedium,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Flexible(
                   child: Text(
-                    '$count / $goal$unit',
+                    label,
                     maxLines: 1,
-                    style: textTheme.labelLarge?.copyWith(
-                      color: isCompleted
-                          ? semanticTheme.correctForeground
-                          : colorScheme.onSurface,
-                      fontWeight: FontWeight.w700,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppDimensions.spacingSmall),
-          ClipRRect(
-            borderRadius: AppDimensions.borderRadiusExtraSmall,
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: AppDimensions.spacingExtraSmall,
-              color: isCompleted
-                  ? semanticTheme.heatmapLevel4
-                  : colorScheme.primary,
-              backgroundColor: colorScheme.surfaceContainerHighest,
+                const SizedBox(width: AppDimensions.spacingExtraSmall),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      '$count / $goal$unit',
+                      maxLines: 1,
+                      style: textTheme.labelLarge?.copyWith(
+                        color: isCompleted
+                            ? semanticTheme.correctForeground
+                            : colorScheme.onSurface,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: AppDimensions.spacingSmall),
+            ExcludeSemantics(
+              child: ClipRRect(
+                borderRadius: AppDimensions.borderRadiusExtraSmall,
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: AppDimensions.spacingExtraSmall,
+                  color: isCompleted
+                      ? semanticTheme.heatmapLevel4
+                      : colorScheme.primary,
+                  backgroundColor: colorScheme.surfaceContainerHighest,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -312,10 +331,13 @@ final class _SquareHeatmapGrid extends StatelessWidget {
                     SizedBox(
                       height: cellSize,
                       child: Center(
-                        child: Text(
-                          _weekdayLabels[dayRow],
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            _weekdayLabels[dayRow],
+                            style: textTheme.labelSmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
                       ),

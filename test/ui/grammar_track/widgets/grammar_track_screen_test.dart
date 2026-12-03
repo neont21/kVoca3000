@@ -80,7 +80,10 @@ void main() {
     expect(find.text('완료 1/2'), findsOneWidget);
 
     // 마지막 오답 문장 졸업 후 '다음 구문' 탭 -> 기존 항목 재노출 없이 빈 오답 상태 표시
-    await tester.tap(find.textContaining('다음 구문'));
+    final nextSentenceButton = find.textContaining('다음 구문');
+    await tester.ensureVisible(nextSentenceButton);
+    await tester.pumpAndSettle();
+    await tester.tap(nextSentenceButton);
     await tester.pumpAndSettle();
     expect(find.text('오답 복습할 구문이 없습니다'), findsOneWidget);
     expect(find.text('전체 구문으로 돌아가기'), findsOneWidget);

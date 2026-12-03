@@ -91,34 +91,36 @@ final class _SentenceBookmarksBody extends ConsumerWidget {
             AppDimensions.spacingLarge,
             AppDimensions.spacingSmall,
           ),
-          child: TextField(
-            controller: searchController,
-            onChanged: notifier.setSearchQuery,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: '영어 구문, 해석 또는 문법 항목 검색',
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: uiState.searchQuery.isEmpty
-                  ? null
-                  : IconButton(
-                      onPressed: () {
-                        searchController.clear();
-                        notifier.setSearchQuery('');
-                      },
-                      icon: const Icon(Icons.clear_rounded),
-                      tooltip: '검색어 지우기',
-                    ),
+          child: Semantics(
+            label: '북마크 구문 검색',
+            child: TextField(
+              controller: searchController,
+              onChanged: notifier.setSearchQuery,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: '영어 구문, 해석 또는 문법 항목 검색',
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: uiState.searchQuery.isEmpty
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          searchController.clear();
+                          notifier.setSearchQuery('');
+                        },
+                        icon: const Icon(Icons.clear_rounded),
+                        tooltip: '검색어 지우기',
+                      ),
+              ),
             ),
           ),
         ),
         if (categoryCounts.length > 1)
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimensions.spacingLarge,
-              ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.spacingLarge,
+            ),
+            child: Row(
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.only(
@@ -248,32 +250,34 @@ final class _BookmarkedSentenceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      '${sentence.grammarCategory.displayLabel} · ${sentence.curriculumFormName}',
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.primary,
+                child: MergeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '${sentence.grammarCategory.displayLabel} · ${sentence.curriculumFormName}',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colorScheme.primary,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: AppDimensions.spacingExtraSmall),
-                    Text(
-                      sentence.englishText,
-                      style: textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
+                      const SizedBox(height: AppDimensions.spacingExtraSmall),
+                      Text(
+                        sentence.englishText,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppDimensions.spacingExtraSmall),
-                    Text(
-                      sentence.koreanTranslation,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
+                      const SizedBox(height: AppDimensions.spacingExtraSmall),
+                      Text(
+                        sentence.koreanTranslation,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               BookmarkToggleButton(
@@ -371,7 +375,10 @@ final class _SentenceBookmarkDetailSheetState
               ),
             ),
             const SizedBox(height: AppDimensions.spacingLarge),
-            Text('한국어 해석', style: textTheme.labelMedium),
+            Semantics(
+              header: true,
+              child: Text('한국어 해석', style: textTheme.labelMedium),
+            ),
             const SizedBox(height: AppDimensions.spacingExtraSmall),
             Text(sentence.koreanTranslation, style: textTheme.bodyLarge),
             const SizedBox(height: AppDimensions.spacingMedium),

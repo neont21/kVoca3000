@@ -21,38 +21,44 @@ final class LevelProgressCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final percentage = (summary.progressRatio * 100).round();
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: AppDimensions.cardPadding,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  LevelBadge(level: summary.level),
-                  const Spacer(),
-                  Text(
-                    '${summary.studiedWords} / ${summary.totalWords} ($percentage%)',
-                    style: textTheme.labelMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+    return Semantics(
+      button: onTap != null,
+      label:
+          '${summary.level.displayLabel}, 전체 ${summary.totalWords}개 중 ${summary.studiedWords}개 학습, $percentage%',
+      excludeSemantics: true,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: AppDimensions.cardPadding,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    LevelBadge(level: summary.level),
+                    const Spacer(),
+                    Text(
+                      '${summary.studiedWords} / ${summary.totalWords} ($percentage%)',
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                  if (onTap != null) ...<Widget>[
-                    const SizedBox(width: AppDimensions.spacingExtraSmall),
-                    Icon(
-                      Icons.chevron_right_rounded,
-                      size: 18,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    if (onTap != null) ...<Widget>[
+                      const SizedBox(width: AppDimensions.spacingExtraSmall),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ],
                   ],
-                ],
-              ),
-              const SizedBox(height: AppDimensions.spacingMedium),
-              LinearProgressIndicator(value: summary.progressRatio),
-            ],
+                ),
+                const SizedBox(height: AppDimensions.spacingMedium),
+                LinearProgressIndicator(value: summary.progressRatio),
+              ],
+            ),
           ),
         ),
       ),

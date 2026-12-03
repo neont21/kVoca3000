@@ -72,13 +72,16 @@ final class AccountSyncSheet extends ConsumerWidget {
                 Icon(headerIcon, color: headerIconColor),
                 const SizedBox(width: AppDimensions.spacingSmall),
                 Expanded(
-                  child: Text('클라우드 동기화', style: textTheme.titleLarge),
+                  child: Semantics(
+                    header: true,
+                    child: Text('클라우드 동기화', style: textTheme.titleLarge),
+                  ),
                 ),
               ],
             ),
             if (accountState.isBusy) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingSmall),
-              const LinearProgressIndicator(),
+              const LinearProgressIndicator(semanticsLabel: '동기화 진행 중'),
             ],
             if (!isOnline) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingMedium),
@@ -434,24 +437,28 @@ final class _FeedbackBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      padding: AppDimensions.buttonPadding,
-      decoration: BoxDecoration(
-        color: containerColor,
-        borderRadius: AppDimensions.borderRadiusMedium,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Icon(icon, color: foregroundColor),
-          const SizedBox(width: AppDimensions.spacingSmall),
-          Expanded(
-            child: Text(
-              message,
-              style: textTheme.bodySmall?.copyWith(color: foregroundColor),
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        padding: AppDimensions.buttonPadding,
+        decoration: BoxDecoration(
+          color: containerColor,
+          borderRadius: AppDimensions.borderRadiusMedium,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Icon(icon, color: foregroundColor),
+            const SizedBox(width: AppDimensions.spacingSmall),
+            Expanded(
+              child: Text(
+                message,
+                style: textTheme.bodySmall?.copyWith(color: foregroundColor),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

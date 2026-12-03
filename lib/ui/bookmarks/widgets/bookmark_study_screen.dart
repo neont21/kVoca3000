@@ -104,6 +104,8 @@ final class _BookmarkStudyBody extends ConsumerWidget {
               value: session.queue.isEmpty
                   ? 0
                   : session.currentIndex / session.queue.length,
+              semanticsLabel:
+                  '학습 진행률 (${session.currentIndex + 1} / ${session.queue.length})',
             ),
             const SizedBox(height: AppDimensions.spacingLarge),
             Expanded(

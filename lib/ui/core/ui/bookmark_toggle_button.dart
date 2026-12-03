@@ -23,13 +23,15 @@ final class BookmarkToggleButton extends StatelessWidget {
 
     return IconButton(
       tooltip: tooltipText,
-      visualDensity: VisualDensity.compact,
+      isSelected: isBookmarked,
       onPressed: onPressed,
       icon: Icon(
-        isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-        color: isBookmarked
-            ? colorScheme.primary
-            : colorScheme.onSurfaceVariant,
+        Icons.bookmark_border_rounded,
+        color: colorScheme.onSurfaceVariant,
+      ),
+      selectedIcon: Icon(
+        Icons.bookmark_rounded,
+        color: colorScheme.primary,
       ),
     );
   }
@@ -71,6 +73,7 @@ final class CompactAppBarActionButton extends StatelessWidget {
       padding: const EdgeInsets.only(right: AppDimensions.spacingSmall),
       child: Tooltip(
         message: tooltip,
+        excludeFromSemantics: true,
         child: Semantics(
           button: true,
           label: tooltip,

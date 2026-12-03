@@ -94,33 +94,35 @@ final class _VocabListBody extends ConsumerWidget {
             AppDimensions.spacingLarge,
             AppDimensions.spacingSmall,
           ),
-          child: TextField(
-            controller: searchController,
-            onChanged: notifier.setSearchQuery,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: '영단어 또는 한국어 뜻 검색',
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: uiState.searchQuery.isEmpty
-                  ? null
-                  : IconButton(
-                      onPressed: () {
-                        searchController.clear();
-                        notifier.setSearchQuery('');
-                      },
-                      icon: const Icon(Icons.clear_rounded),
-                      tooltip: '검색어 지우기',
-                    ),
+          child: Semantics(
+            label: '단어 검색',
+            child: TextField(
+              controller: searchController,
+              onChanged: notifier.setSearchQuery,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: '영단어 또는 한국어 뜻 검색',
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: uiState.searchQuery.isEmpty
+                    ? null
+                    : IconButton(
+                        onPressed: () {
+                          searchController.clear();
+                          notifier.setSearchQuery('');
+                        },
+                        icon: const Icon(Icons.clear_rounded),
+                        tooltip: '검색어 지우기',
+                      ),
+              ),
             ),
           ),
         ),
-        SizedBox(
-          height: 44,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.spacingLarge,
-            ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.spacingLarge,
+          ),
+          child: Row(
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.only(right: AppDimensions.spacingSmall),
@@ -137,7 +139,9 @@ final class _VocabListBody extends ConsumerWidget {
                   ),
                   child: FilterChip(
                     selected: uiState.statusFilter == status,
-                    label: Text('${status.displayLabel} (${counts[status] ?? 0})'),
+                    label: Text(
+                      '${status.displayLabel} (${counts[status] ?? 0})',
+                    ),
                     onSelected: (_) => notifier.setStatusFilter(
                       uiState.statusFilter == status ? null : status,
                     ),
@@ -186,12 +190,14 @@ final class _VocabListBody extends ConsumerWidget {
                     }
 
                     if (constraints.maxWidth >= AdaptiveBreakpoints.medium) {
+                      final scaledExtent =
+                          24 + MediaQuery.textScalerOf(context).scale(64);
                       return GridView.builder(
                         padding: listPadding,
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                            SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
-                              mainAxisExtent: 84,
+                              mainAxisExtent: scaledExtent,
                               crossAxisSpacing: AppDimensions.spacingSmall,
                               mainAxisSpacing: AppDimensions.spacingSmall,
                             ),
@@ -283,25 +289,27 @@ final class _VocabWordCard extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      item.word.headword,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                child: MergeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        item.word.headword,
+                        style: textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppDimensions.spacingExtraSmall),
-                    Text(
-                      item.primaryMeaningSummary,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
+                      const SizedBox(height: AppDimensions.spacingExtraSmall),
+                      Text(
+                        item.primaryMeaningSummary,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(width: AppDimensions.spacingSmall),

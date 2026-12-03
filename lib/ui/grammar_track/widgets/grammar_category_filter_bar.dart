@@ -228,7 +228,10 @@ final class _GrammarRoadmapFilterSheetState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text('구문·문법 4단계 로드맵', style: textTheme.titleMedium),
+                  Semantics(
+                    header: true,
+                    child: Text('구문·문법 4단계 로드맵', style: textTheme.titleMedium),
+                  ),
                   TextButton(
                     onPressed: () {
                       setState(() {
@@ -313,33 +316,38 @@ final class _RoadmapStepSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimensions.spacingSmall,
-                vertical: AppDimensions.spacingExtraSmall,
-              ),
-              decoration: BoxDecoration(
-                color: colorScheme.secondaryContainer,
-                borderRadius: AppDimensions.borderRadiusSmall,
-              ),
-              child: Text(
-                step.stepBadge,
-                style: textTheme.labelSmall?.copyWith(
-                  color: colorScheme.onSecondaryContainer,
-                  fontWeight: FontWeight.w700,
+        Semantics(
+          header: true,
+          child: Row(
+            children: <Widget>[
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimensions.spacingSmall,
+                  vertical: AppDimensions.spacingExtraSmall,
+                ),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondaryContainer,
+                  borderRadius: AppDimensions.borderRadiusSmall,
+                ),
+                child: Text(
+                  step.stepBadge,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: colorScheme.onSecondaryContainer,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: AppDimensions.spacingSmall),
-            Text(
-              step.title,
-              style: textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
+              const SizedBox(width: AppDimensions.spacingSmall),
+              Expanded(
+                child: Text(
+                  step.title,
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: AppDimensions.spacingExtraSmall),
         Text(
@@ -386,80 +394,86 @@ final class _RoadmapCategoryTile extends StatelessWidget {
     final wrong = progress?.wrongCount ?? 0;
     final ratio = progress?.masteryRatio ?? 0;
 
-    return Material(
-      color: isSelected
-          ? colorScheme.primaryContainer.withValues(alpha: 0.35)
-          : colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: AppDimensions.borderRadiusMedium,
-        side: BorderSide(
-          color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
-          width: AppDimensions.borderWidthThin,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.spacingMedium,
-            vertical: AppDimensions.spacingSmall,
+    return Semantics(
+      button: true,
+      checked: isSelected,
+      child: Material(
+        color: isSelected
+            ? colorScheme.primaryContainer.withValues(alpha: 0.35)
+            : colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppDimensions.borderRadiusMedium,
+          side: BorderSide(
+            color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
+            width: AppDimensions.borderWidthThin,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Icon(
-                    isSelected
-                        ? Icons.check_circle_rounded
-                        : Icons.radio_button_unchecked_rounded,
-                    size: 20,
-                    color: isSelected
-                        ? colorScheme.primary
-                        : colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: AppDimensions.spacingSmall),
-                  Expanded(
-                    child: Text(
-                      category.displayLabel,
-                      style: textTheme.bodyMedium?.copyWith(
-                        fontWeight: isSelected
-                            ? FontWeight.w600
-                            : FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  if (wrong > 0) ...<Widget>[
-                    Text(
-                      '오답 $wrong',
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.error,
-                      ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.spacingMedium,
+              vertical: AppDimensions.spacingSmall,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      isSelected
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      size: 20,
+                      color: isSelected
+                          ? colorScheme.primary
+                          : colorScheme.onSurfaceVariant,
                     ),
                     const SizedBox(width: AppDimensions.spacingSmall),
-                  ],
-                  if (total > 0)
-                    Text(
-                      '$mastered / $total',
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
+                    Expanded(
+                      child: Text(
+                        category.displayLabel,
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                        ),
                       ),
                     ),
-                ],
-              ),
-              if (total > 0) ...<Widget>[
-                const SizedBox(height: AppDimensions.spacingSmall),
-                ClipRRect(
-                  borderRadius: AppDimensions.borderRadiusExtraSmall,
-                  child: LinearProgressIndicator(
-                    value: ratio,
-                    minHeight: 4,
-                    backgroundColor: colorScheme.surfaceContainerHighest,
-                  ),
+                    if (wrong > 0) ...<Widget>[
+                      Text(
+                        '오답 $wrong',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colorScheme.error,
+                        ),
+                      ),
+                      const SizedBox(width: AppDimensions.spacingSmall),
+                    ],
+                    if (total > 0)
+                      Text(
+                        '$mastered / $total',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
                 ),
+                if (total > 0) ...<Widget>[
+                  const SizedBox(height: AppDimensions.spacingSmall),
+                  ExcludeSemantics(
+                    child: ClipRRect(
+                      borderRadius: AppDimensions.borderRadiusExtraSmall,
+                      child: LinearProgressIndicator(
+                        value: ratio,
+                        minHeight: 4,
+                        backgroundColor: colorScheme.surfaceContainerHighest,
+                      ),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

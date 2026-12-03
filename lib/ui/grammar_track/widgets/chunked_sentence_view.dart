@@ -83,6 +83,7 @@ final class ChunkedSentenceView extends StatelessWidget {
       spans.add(
         TextSpan(
           text: displayedText,
+          semanticsLabel: '$displayedText, ${_roleLabel(chunk.role)}',
           style: baseStyle?.copyWith(
             color: foregroundColor,
             backgroundColor: backgroundColor,
@@ -110,6 +111,16 @@ final class ChunkedSentenceView extends StatelessWidget {
         theme.objectComplementContainer,
       ),
       ChunkRole.modifier => (theme.modifierForeground, theme.modifierContainer),
+    };
+  }
+
+  String _roleLabel(ChunkRole role) {
+    return switch (role) {
+      ChunkRole.subject => '주어',
+      ChunkRole.verb => '동사',
+      ChunkRole.object => '목적어',
+      ChunkRole.complement => '보어',
+      ChunkRole.modifier => '수식어구',
     };
   }
 }

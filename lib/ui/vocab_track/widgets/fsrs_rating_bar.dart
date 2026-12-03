@@ -130,15 +130,23 @@ final class _RatingButton extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Text(
-            label,
-            style: textTheme.labelLarge?.copyWith(color: foregroundColor),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: textTheme.labelLarge?.copyWith(color: foregroundColor),
+            ),
           ),
           if (intervalLabel != null) ...<Widget>[
             const SizedBox(height: AppDimensions.spacingExtraSmall),
-            Text(
-              intervalLabel!,
-              style: textTheme.labelSmall?.copyWith(color: foregroundColor),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                intervalLabel!,
+                maxLines: 1,
+                style: textTheme.labelSmall?.copyWith(color: foregroundColor),
+              ),
             ),
           ],
         ],

@@ -130,46 +130,50 @@ final class VocabQuizCard extends StatelessWidget {
             ],
             if (hasAnswered) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingLarge),
-              Container(
-                padding: const EdgeInsets.all(AppDimensions.spacingMedium),
-                decoration: BoxDecoration(
-                  color: isCorrectAnswer
-                      ? (semanticTheme?.correctContainer ??
-                            colorScheme.secondaryContainer)
-                      : (semanticTheme?.incorrectContainer ??
-                            colorScheme.errorContainer),
-                  borderRadius: BorderRadius.circular(
-                    AppDimensions.radiusMedium,
-                  ),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Icon(
-                      isCorrectAnswer
-                          ? Icons.check_circle_rounded
-                          : Icons.cancel_rounded,
-                      color: isCorrectAnswer
-                          ? (semanticTheme?.correctForeground ??
-                                colorScheme.secondary)
-                          : (semanticTheme?.incorrectForeground ??
-                                colorScheme.error),
+              Semantics(
+                container: true,
+                liveRegion: true,
+                child: Container(
+                  padding: const EdgeInsets.all(AppDimensions.spacingMedium),
+                  decoration: BoxDecoration(
+                    color: isCorrectAnswer
+                        ? (semanticTheme?.correctContainer ??
+                              colorScheme.secondaryContainer)
+                        : (semanticTheme?.incorrectContainer ??
+                              colorScheme.errorContainer),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radiusMedium,
                     ),
-                    const SizedBox(width: AppDimensions.spacingSmall),
-                    Expanded(
-                      child: Text(
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      Icon(
                         isCorrectAnswer
-                            ? '정답입니다! 아래에서 확신도를 선택해 주세요.'
-                            : '오답입니다! 다시 학습 대상에 등록되었습니다.',
-                        style: textTheme.labelLarge?.copyWith(
-                          color: isCorrectAnswer
-                              ? (semanticTheme?.correctForeground ??
-                                    colorScheme.onSecondaryContainer)
-                              : (semanticTheme?.incorrectForeground ??
-                                    colorScheme.onErrorContainer),
+                            ? Icons.check_circle_rounded
+                            : Icons.cancel_rounded,
+                        color: isCorrectAnswer
+                            ? (semanticTheme?.correctForeground ??
+                                  colorScheme.secondary)
+                            : (semanticTheme?.incorrectForeground ??
+                                  colorScheme.error),
+                      ),
+                      const SizedBox(width: AppDimensions.spacingSmall),
+                      Expanded(
+                        child: Text(
+                          isCorrectAnswer
+                              ? '정답입니다! 아래에서 확신도를 선택해 주세요.'
+                              : '오답입니다! 다시 학습 대상에 등록되었습니다.',
+                          style: textTheme.labelLarge?.copyWith(
+                            color: isCorrectAnswer
+                                ? (semanticTheme?.correctForeground ??
+                                      colorScheme.onSecondaryContainer)
+                                : (semanticTheme?.incorrectForeground ??
+                                      colorScheme.onErrorContainer),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               if (card.exampleSentence != null) ...<Widget>[
@@ -258,44 +262,61 @@ final class _QuizOptionButton extends StatelessWidget {
       }
     }
 
-    return Material(
-      color: backgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
-        side: BorderSide(color: borderColor),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppDimensions.spacingMedium,
-            vertical: isCompactHeight
-                ? AppDimensions.spacingSmall
-                : AppDimensions.spacingMedium,
-          ),
-          child: Row(
-            children: <Widget>[
-              Text(
-                '${index + 1}.',
-                style: textTheme.labelLarge?.copyWith(color: foregroundColor),
+    final semanticValue = hasAnswered
+        ? (option.isCorrect ? '정답' : (isSelected ? '오답' : null))
+        : null;
+
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      enabled: onTap != null,
+      value: semanticValue,
+      child: Material(
+        color: backgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
+          side: BorderSide(color: borderColor),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTargetSize,
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppDimensions.spacingMedium,
+                vertical: isCompactHeight
+                    ? AppDimensions.spacingSmall
+                    : AppDimensions.spacingMedium,
               ),
-              const SizedBox(width: AppDimensions.spacingSmall),
-              Expanded(
-                child: Text(
-                  option.label,
-                  style:
-                      (isCompactHeight
-                              ? textTheme.bodyMedium
-                              : textTheme.bodyLarge)
-                          ?.copyWith(color: foregroundColor),
-                ),
+              child: Row(
+                children: <Widget>[
+                  Text(
+                    '${index + 1}.',
+                    style: textTheme.labelLarge?.copyWith(
+                      color: foregroundColor,
+                    ),
+                  ),
+                  const SizedBox(width: AppDimensions.spacingSmall),
+                  Expanded(
+                    child: Text(
+                      option.label,
+                      style:
+                          (isCompactHeight
+                                  ? textTheme.bodyMedium
+                                  : textTheme.bodyLarge)
+                              ?.copyWith(color: foregroundColor),
+                    ),
+                  ),
+                  if (trailingIcon != null) ...<Widget>[
+                    const SizedBox(width: AppDimensions.spacingSmall),
+                    Icon(trailingIcon, color: borderColor),
+                  ],
+                ],
               ),
-              if (trailingIcon != null) ...<Widget>[
-                const SizedBox(width: AppDimensions.spacingSmall),
-                Icon(trailingIcon, color: borderColor),
-              ],
-            ],
+            ),
           ),
         ),
       ),

@@ -20,7 +20,9 @@ final class LoadingStateView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const CircularProgressIndicator(),
+            CircularProgressIndicator(
+              semanticsLabel: message ?? '불러오는 중',
+            ),
             if (message != null) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingLarge),
               Text(

@@ -41,9 +41,11 @@ final class VocabFlashcard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final word = card.word;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
+    return Semantics(
+      hint: isRevealed ? null : '뜻과 예문을 보려면 탭하세요',
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
         onTap: isRevealed ? null : onReveal,
         child: Padding(
           padding: AppDimensions.studyCardPadding,
@@ -163,6 +165,7 @@ final class VocabFlashcard extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

@@ -241,35 +241,46 @@ final class _BrushPaletteChip extends StatelessWidget {
     final (foreground, background) = _colorsForBucket(syntaxTheme, bucket);
     final textTheme = Theme.of(context).textTheme;
 
-    return Material(
-      color: background,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
-        side: BorderSide(
-          color: isSelected ? foreground : background,
-          width: isSelected ? 2 : 1,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.spacingMedium,
-            vertical: AppDimensions.spacingSmall,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: '${bucket.displayLabel} 브러시',
+      excludeSemantics: true,
+      child: Material(
+        color: background,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
+          side: BorderSide(
+            color: isSelected ? foreground : background,
+            width: isSelected ? 2 : 1,
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              if (isSelected) ...<Widget>[
-                Icon(Icons.check_rounded, size: 16, color: foreground),
-                const SizedBox(width: AppDimensions.spacingExtraSmall),
-              ],
-              Text(
-                bucket.displayLabel,
-                style: textTheme.labelMedium?.copyWith(color: foreground),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTargetSize,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.spacingMedium,
+                vertical: AppDimensions.spacingSmall,
               ),
-            ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (isSelected) ...<Widget>[
+                    Icon(Icons.check_rounded, size: 16, color: foreground),
+                    const SizedBox(width: AppDimensions.spacingExtraSmall),
+                  ],
+                  Text(
+                    bucket.displayLabel,
+                    style: textTheme.labelMedium?.copyWith(color: foreground),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -325,47 +336,67 @@ final class _TappableWordChip extends StatelessWidget {
           : colorScheme.outlineVariant;
     }
 
-    return Material(
-      color: backgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppDimensions.radiusSmall),
-        side: BorderSide(color: borderColor, width: showValidation ? 2 : 1),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.spacingMedium,
-            vertical: AppDimensions.spacingSmall,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                token.text,
-                style: textTheme.bodyLarge?.copyWith(
-                  color: foregroundColor,
-                  fontWeight: assignedBucket != null
-                      ? FontWeight.w600
-                      : FontWeight.w400,
-                ),
+    final roleText = assignedBucket?.displayLabel ?? '미지정';
+    final hasValidationMark =
+        showValidation &&
+        (assignedBucket != null || token.expectedBucket != null);
+    final semanticValue = hasValidationMark
+        ? '$roleText, ${isTokenCorrect ? '정답' : '오답'}'
+        : roleText;
+
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: token.text,
+      value: semanticValue,
+      excludeSemantics: true,
+      child: Material(
+        color: backgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimensions.radiusSmall),
+          side: BorderSide(color: borderColor, width: showValidation ? 2 : 1),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: AppDimensions.minTouchTargetSize,
+              minHeight: AppDimensions.minTouchTargetSize,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.spacingMedium,
+                vertical: AppDimensions.spacingSmall,
               ),
-              if (showValidation &&
-                  (assignedBucket != null ||
-                      token.expectedBucket != null)) ...<Widget>[
-                const SizedBox(width: AppDimensions.spacingExtraSmall),
-                Icon(
-                  isTokenCorrect
-                      ? Icons.check_circle_outline_rounded
-                      : Icons.highlight_off_rounded,
-                  size: 14,
-                  color: isTokenCorrect
-                      ? learningTheme.correctForeground
-                      : learningTheme.incorrectForeground,
-                ),
-              ],
-            ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Text(
+                    token.text,
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: foregroundColor,
+                      fontWeight: assignedBucket != null
+                          ? FontWeight.w600
+                          : FontWeight.w400,
+                    ),
+                  ),
+                  if (hasValidationMark) ...<Widget>[
+                    const SizedBox(width: AppDimensions.spacingExtraSmall),
+                    Icon(
+                      isTokenCorrect
+                          ? Icons.check_circle_outline_rounded
+                          : Icons.highlight_off_rounded,
+                      size: 14,
+                      color: isTokenCorrect
+                          ? learningTheme.correctForeground
+                          : learningTheme.incorrectForeground,
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -392,28 +423,34 @@ final class _QuizResultBanner extends StatelessWidget {
         ? learningTheme.correctForeground
         : learningTheme.incorrectForeground;
 
-    return Container(
-      padding: const EdgeInsets.all(AppDimensions.spacingMedium),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
-      ),
-      child: Row(
-        children: <Widget>[
-          Icon(
-            isCorrect ? Icons.check_circle_rounded : Icons.error_outline_rounded,
-            color: foreground,
-          ),
-          const SizedBox(width: AppDimensions.spacingSmall),
-          Expanded(
-            child: Text(
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(AppDimensions.spacingMedium),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
+        ),
+        child: Row(
+          children: <Widget>[
+            Icon(
               isCorrect
-                  ? '정답입니다! 문장의 핵심 구조를 정확히 파악했습니다.'
-                  : '일부 단어의 구문 역할이 다릅니다. 아래 오답 해설을 확인해 보세요.',
-              style: textTheme.labelLarge?.copyWith(color: foreground),
+                  ? Icons.check_circle_rounded
+                  : Icons.error_outline_rounded,
+              color: foreground,
             ),
-          ),
-        ],
+            const SizedBox(width: AppDimensions.spacingSmall),
+            Expanded(
+              child: Text(
+                isCorrect
+                    ? '정답입니다! 문장의 핵심 구조를 정확히 파악했습니다.'
+                    : '일부 단어의 구문 역할이 다릅니다. 아래 오답 해설을 확인해 보세요.',
+                style: textTheme.labelLarge?.copyWith(color: foreground),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

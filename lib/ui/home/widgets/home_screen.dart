@@ -79,9 +79,12 @@ final class _HomeDashboardBody extends StatelessWidget {
     final levelProgressSection = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(
-          '수준별 어휘 진도 (${dashboard.totalStudiedWords} / ${dashboard.totalWords})',
-          style: textTheme.titleMedium,
+        Semantics(
+          header: true,
+          child: Text(
+            '수준별 어휘 진도 (${dashboard.totalStudiedWords} / ${dashboard.totalWords})',
+            style: textTheme.titleMedium,
+          ),
         ),
         const SizedBox(height: AppDimensions.spacingMedium),
         for (final summary in dashboard.levelSummaries) ...<Widget>[
@@ -159,6 +162,11 @@ final class _AccountActionButton extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isSignedInOffline = isSignedIn && !isOnline;
     final tooltipText = isSignedInOffline ? '오프라인 상태 (학습 가능)' : '계정 및 동기화';
+    final semanticLabel = switch ((isSignedIn, isOnline)) {
+      (true, true) => '계정 및 동기화 (로그인됨)',
+      (true, false) => '계정 및 동기화 (오프라인 상태, 학습 가능)',
+      (false, _) => '계정 및 동기화',
+    };
 
     final containerColor = switch ((isSignedIn, isOnline)) {
       (true, true) => colorScheme.primaryContainer,
@@ -181,9 +189,10 @@ final class _AccountActionButton extends StatelessWidget {
       padding: const EdgeInsets.only(right: AppDimensions.spacingSmall),
       child: Tooltip(
         message: tooltipText,
+        excludeFromSemantics: true,
         child: Semantics(
           button: true,
-          label: tooltipText,
+          label: semanticLabel,
           child: InkResponse(
             onTap: onPressed,
             radius: AppDimensions.radiusExtraLarge,

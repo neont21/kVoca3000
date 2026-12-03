@@ -10,10 +10,12 @@ final class GoogleBrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: CustomPaint(painter: _GoogleBrandMarkPainter()),
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: CustomPaint(painter: _GoogleBrandMarkPainter()),
+      ),
     );
   }
 }

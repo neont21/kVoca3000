@@ -124,26 +124,34 @@ final class _GrammarTrackBody extends ConsumerWidget {
                     child: Row(
                       children: <Widget>[
                         Expanded(
-                          child: Text(
-                            currentItem.sentence.grammarCategory.displayLabel,
-                            style: textTheme.labelLarge?.copyWith(
-                              color: colorScheme.primary,
-                            ),
-                          ),
-                        ),
-                        if (currentItem.matchedWeakWordIds.isNotEmpty) ...<Widget>[
-                          Text(
-                            '오답 연계 ${currentItem.matchedWeakWordIds.length}단어',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.error,
-                            ),
-                          ),
-                          const SizedBox(width: AppDimensions.spacingSmall),
-                        ],
-                        Text(
-                          '완료 ${session.masteredCount}/${session.totalSentenceCount}',
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
+                          child: Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: AppDimensions.spacingSmall,
+                            runSpacing: AppDimensions.spacingExtraSmall,
+                            children: <Widget>[
+                              Text(
+                                currentItem
+                                    .sentence
+                                    .grammarCategory
+                                    .displayLabel,
+                                style: textTheme.labelLarge?.copyWith(
+                                  color: colorScheme.primary,
+                                ),
+                              ),
+                              if (currentItem.matchedWeakWordIds.isNotEmpty)
+                                Text(
+                                  '오답 연계 ${currentItem.matchedWeakWordIds.length}단어',
+                                  style: textTheme.labelSmall?.copyWith(
+                                    color: colorScheme.error,
+                                  ),
+                                ),
+                              Text(
+                                '완료 ${session.masteredCount}/${session.totalSentenceCount}',
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         Builder(

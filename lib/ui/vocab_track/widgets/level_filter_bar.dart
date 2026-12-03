@@ -202,7 +202,10 @@ final class _VocabFilterBottomSheetState
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text('단어 학습 필터', style: textTheme.titleMedium),
+            Semantics(
+              header: true,
+              child: Text('단어 학습 필터', style: textTheme.titleMedium),
+            ),
             const SizedBox(height: AppDimensions.spacingMedium),
             Text(
               '어휘 수준',

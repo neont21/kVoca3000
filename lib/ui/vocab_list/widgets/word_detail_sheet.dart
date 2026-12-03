@@ -155,7 +155,10 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
             const SizedBox(height: AppDimensions.spacingLarge),
             const Divider(),
             const SizedBox(height: AppDimensions.spacingMedium),
-            Text('품사 및 뜻', style: textTheme.labelLarge),
+            Semantics(
+              header: true,
+              child: Text('품사 및 뜻', style: textTheme.labelLarge),
+            ),
             const SizedBox(height: AppDimensions.spacingSmall),
             for (final sense in word.senses)
               Padding(
@@ -166,13 +169,18 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: <Widget>[
-                    SizedBox(
-                      width: 88,
-                      child: Text(
-                        sense.partOfSpeech,
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colorScheme.primary,
-                          fontWeight: FontWeight.w600,
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 72),
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          right: AppDimensions.spacingSmall,
+                        ),
+                        child: Text(
+                          sense.partOfSpeech,
+                          style: textTheme.labelMedium?.copyWith(
+                            color: colorScheme.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
@@ -187,7 +195,7 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
               ),
             if (_isLoadingExample) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingSmall),
-              const LinearProgressIndicator(),
+              const LinearProgressIndicator(semanticsLabel: '예문 불러오는 중'),
             ] else if (_exampleSentence != null) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingSmall),
               Container(
@@ -217,7 +225,10 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
               ),
             ],
             const SizedBox(height: AppDimensions.spacingExtraLarge),
-            Text('이해도 변경', style: textTheme.labelLarge),
+            Semantics(
+              header: true,
+              child: Text('이해도 변경', style: textTheme.labelLarge),
+            ),
             const SizedBox(height: AppDimensions.spacingSmall),
             Row(
               children: <Widget>[
@@ -298,32 +309,37 @@ final class _MasteryActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return FilledButton.tonal(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor: backgroundColor,
-        foregroundColor: foregroundColor,
-        padding: const EdgeInsets.symmetric(
-          vertical: AppDimensions.spacingMedium,
-          horizontal: AppDimensions.spacingExtraSmall,
+    return Semantics(
+      selected: isSelected,
+      child: FilledButton.tonal(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: backgroundColor,
+          foregroundColor: foregroundColor,
+          padding: const EdgeInsets.symmetric(
+            vertical: AppDimensions.spacingMedium,
+            horizontal: AppDimensions.spacingExtraSmall,
+          ),
+          side: isSelected
+              ? BorderSide(
+                  color: foregroundColor,
+                  width: AppDimensions.borderWidthFocused,
+                )
+              : null,
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppDimensions.borderRadiusMedium,
+          ),
         ),
-        side: isSelected
-            ? BorderSide(
-                color: foregroundColor,
-                width: AppDimensions.borderWidthFocused,
-              )
-            : null,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppDimensions.borderRadiusMedium,
-        ),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: textTheme.labelMedium?.copyWith(
-          color: foregroundColor,
-          fontWeight: FontWeight.w700,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: textTheme.labelMedium?.copyWith(
+              color: foregroundColor,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ),
       ),
     );
