@@ -1,6 +1,80 @@
 # 케이보카 3000 (K-Voca 3000)
 
-[2022 개정 영어과 교육과정 \[별표 3\] 기본 어휘 목록(3,000단어)](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458)을 바탕으로 단어 암기와 구문·문법 학습을 함께 진행하는 오프라인 우선 Flutter 앱입니다.
+[![CI](https://github.com/neont21/kVoca3000/actions/workflows/ci.yml/badge.svg)](https://github.com/neont21/kVoca3000/actions/workflows/ci.yml)
+[![Web App](https://img.shields.io/badge/Web_App-kvoca3000.neonsigntrap.com-2563EB?logo=googlechrome&logoColor=white)](https://kvoca3000.neonsigntrap.com)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.13+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+![Platforms](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Web-475569)
+![Offline-First](https://img.shields.io/badge/Offline--First-Drift%20SQLite%20%2F%20WASM-0F766E?logo=sqlite&logoColor=white)
+
+[2022 개정 영어과 교육과정](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458) \[별표 3\] 기본 어휘 목록(3,000단어)과 [별표 4] 언어 형식을 바탕으로, 영단어 암기와 구문·문법 학습을 함께 진행하는 오프라인 우선 Flutter 앱입니다.
+
+> 별도 설치 없이 [웹 버전](https://kvoca3000.neonsigntrap.com)에서 바로 체험해 볼 수 있습니다.
+
+## 미리보기
+
+<table>
+  <tr>
+    <th width="25%">홈 대시보드</th>
+    <th width="25%">Track 1: 단어 학습</th>
+    <th width="25%">Track 2: 끊어 읽기</th>
+    <th width="25%">4단계 문법 로드맵</th>
+  </tr>
+  <tr>
+    <td width="25%" align="center"><img src="docs/screenshots/phone_home.png" alt="홈 대시보드" width="100%" /></td>
+    <td width="25%" align="center"><img src="docs/screenshots/phone_vocab.png" alt="단어 학습" width="100%" /></td>
+    <td width="25%" align="center"><img src="docs/screenshots/phone_grammar.png" alt="구문 끊어 읽기" width="100%" /></td>
+    <td width="25%" align="center"><img src="docs/screenshots/phone_roadmap.png" alt="4단계 문법 로드맵" width="100%" /></td>
+  </tr>
+</table>
+
+<details>
+<summary>태블릿 · 대화면 적응형 레이아웃 보기</summary>
+
+![태블릿 홈 대시보드](docs/screenshots/tablet_home.png)
+
+</details>
+
+## 아키텍처 및 데이터 흐름
+
+### 1. 오프라인 우선 저장소 · 클라우드 동기화 · 무중단 번들 업데이트
+
+```mermaid
+flowchart LR
+    subgraph Pipeline["오프라인 데이터 파이프라인 (scripts/)"]
+        MOE["교육부 고시 PDF<br/>별표 3 어휘 · 별표 4 언어 형식"] --> PY["uv + Pydantic<br/>pdfplumber + spaCy"]
+        OPEN["오픈 라이선스 데이터셋<br/>Wiktionary · ipa-dict · Tatoeba"] --> PY
+        PY --> BUNDLE["정적 JSON 번들<br/>manifest · words · grammar"]
+    end
+
+    subgraph Cloud["Firebase (선택적 온라인 기능)"]
+        STORAGE["Firebase Storage<br/>bundles/latest/"]
+        FIRESTORE["Cloud Firestore<br/>사용자 학습 백업"]
+        AUTH["Firebase Auth<br/>Google · Apple"]
+    end
+
+    subgraph App["Flutter 앱 (iOS · Android · Web)"]
+        DRIFT["Drift 로컬 DB<br/>SQLite FFI / sqlite3.wasm"]
+        UI["MVVM UI 계층<br/>Riverpod + go_router"]
+        DRIFT <--> UI
+    end
+
+    BUNDLE -->|"번들 배포"| STORAGE
+    STORAGE -->|"논블로킹 버전 확인<br/>SHA-256 검증 + UPSERT"| DRIFT
+    AUTH -->|"로그인 시 귀속"| FIRESTORE
+    DRIFT <-->|"Pull-First LWW 양방향 병합<br/>일별 기록 max · 북마크 Tombstone"| FIRESTORE
+```
+
+### 2. Track 1 ↔ Track 2 연계 학습 루프
+
+```mermaid
+flowchart TD
+    T1["Track 1: 단어 학습<br/>플래시카드 · 4지선다 퀴즈"] --> FSRS["FSRS-5 간격 반복 스케줄링<br/>체감 난이도 · 확신도 반영"]
+    FSRS --> DB["Drift 로컬 학습 기록<br/>이해도 · 오답 이력 · 북마크"]
+    DB -->|"학습·오답 단어 가중치 전달"| REC["구문 추천 유스케이스<br/>RecommendGrammarSentencesUseCase"]
+    REC --> T2["Track 2: 구문·문법 학습<br/>단어 단위 S/V/O·C/수식어 끊어 읽기"]
+    T2 -->|"풀이 이력 · 일별 학습량 반영"| DB
+```
 
 ## 주요 기능
 
@@ -44,6 +118,8 @@
 k_voca_3000/
 ├── assets/
 │   └── data/              # 정제된 어휘·구문 JSON 번들 (manifest, words_3000, grammar_sentences)
+├── docs/
+│   └── screenshots/       # README 미리보기용 경량 스크린샷
 ├── scripts/               # Python 데이터 수집·정제·검증 파이프라인
 ├── firestore.rules        # Cloud Firestore 소유자 격리 및 스키마 검증 보안 규칙
 ├── storage.rules          # Firebase Storage 정적 번들 읽기 전용 보안 규칙
@@ -69,7 +145,20 @@ k_voca_3000/
 └── test/                  # 단위 테스트 및 위젯 테스트
 ```
 
-## 데이터 출처
+## 데이터 출처 및 라이선스
 
-- **어휘·문법 목록:** [대한민국 교육부 고시 제2022-33호 \[별책 14\] 《영어과 교육과정》](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458) [별표 3] 기본 어휘 목록 및 [별표 2] 언어 형식
-- **사전·발음·예문 데이터:** 상업용 사전 크롤링 없이 오픈 라이선스 데이터셋(한국어·영어 Wiktionary CC-BY-SA 3.0, `ipa-dict` MIT, Tatoeba CC-BY 2.0) 및 3,000단어 전수 검수 보완 사전 사용
+본 프로젝트의 정적 어휘·구문 번들(`assets/data/`)은 상업용 사전 크롤링 없이 공공 원문과 오픈 라이선스 데이터셋을 가공·검수하여 구축했습니다.
+
+| 항목 | 출처 | 라이선스 | 비고 (가공 여부) |
+| --- | --- | --- | --- |
+| 기본 어휘 3,000단어 · 40개 문법 범주 | [대한민국 교육부 고시 제2022-33호 \[별책 14\] 《영어과 교육과정》](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458) (`[별표 3]`, `[별표 4]`) | 공공 원문 (저작권법 제7조 비보호) | PDF에서 어휘·언어 형식 구조화 추출 |
+| 품사 · 한국어 핵심 뜻 · IPA 발음기호 | [Wiktionary](https://www.wiktionary.org/) ([Kaikki.org](https://kaikki.org/) 추출 JSONL) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) / [3.0](https://creativecommons.org/licenses/by-sa/3.0/) & GFDL | 3,000단어 기준 한국어 뜻 정제 및 전수 검수 가공 |
+| 미국식 IPA 발음기호 보완 | [open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict) (`en_US.txt`) | [MIT License](https://opensource.org/license/mit) | Wiktionary 누락 발음기호 폴백 보완 |
+| 어휘 통제 예문 & 구문 풀 | [Tatoeba](https://tatoeba.org/) 영-한 병렬 코퍼스 | [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) | 3,000단어 어휘 통제율 100% 필터링 및 자체 검수 예문 병행 |
+| 구문 끊어 읽기 의존 구문 분석 | [spaCy](https://spacy.io/) (`en_core_web_sm`) | [MIT License](https://opensource.org/license/mit) | 자동 청크 생성 후 수동 검수 |
+| 간격 반복 스케줄링 알고리즘 | [FSRS-5 (open-spaced-repetition)](https://github.com/open-spaced-repetition/fsrs4anki) | [MIT License](https://opensource.org/license/mit) | Dart 도메인 유스케이스로 구현 |
+| 웹 SQLite 런타임 에셋 | `web/sqlite3.wasm` ([sqlite3.dart](https://github.com/simolus3/sqlite3.dart)), `web/drift_worker.js` ([drift](https://github.com/simolus3/drift)) | SQLite Public Domain / [MIT License](https://opensource.org/license/mit) | 웹 오프라인 로컬 DB 구동용 |
+
+> **라이선스 구분 안내**
+> - **소스코드 (`lib/`, `scripts/` 등) 및 자체 디자인·브랜드 에셋:** Copyright © 2026 케이보카 팀 (K-Voca 3000). **All Rights Reserved.** 저장소는 학습 및 참고 목적의 열람을 위해 공개되어 있으며, 사전 서면 동의 없는 무단 복제·상업적 이용·스토어 재배포를 금합니다.
+> - **파생 어휘·예문 데이터 (`assets/data/`):** Wiktionary 및 Tatoeba에서 파생된 데이터 부분은 각 원천 라이선스([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/))의 조건을 따릅니다.
