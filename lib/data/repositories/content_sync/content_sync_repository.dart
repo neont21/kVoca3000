@@ -9,4 +9,9 @@ abstract interface class ContentSyncRepository {
 
   /// 현재 로컬 DB에 설치된 번들 버전 코드를 조회합니다. 미설치 시 `null`을 반환합니다.
   Future<Result<int?>> getInstalledVersion(String bundleId);
+
+  /// 원격 Storage의 최신 번들 버전을 확인해 더 상위 버전이 있으면 무결성 검증 후 적용합니다.
+  ///
+  /// 실제로 원격 번들이 적용되었으면 `true`, 최신 상태이거나 원격 번들이 없으면 `false`를 반환합니다.
+  Future<Result<bool>> syncFromRemoteIfNewer();
 }

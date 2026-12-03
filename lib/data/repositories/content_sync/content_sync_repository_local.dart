@@ -1,19 +1,23 @@
 import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository.dart';
 import 'package:k_voca_3000/data/services/local/asset_bundle_loader_service.dart';
 import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart';
+import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/utils/app_exception.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
-/// [ContentSyncLocalService]와 [AssetBundleLoaderService]를 조합한 [ContentSyncRepository] 구현체입니다.
+/// [ContentSyncLocalService], [AssetBundleLoaderService] 및 [RemoteContentService]를
+/// 조합한 [ContentSyncRepository] 구현체입니다.
 final class ContentSyncRepositoryLocal implements ContentSyncRepository {
-  /// [contentSyncLocalService]와 [assetLoader]를 주입받아 [ContentSyncRepositoryLocal]을 생성합니다.
+  /// 로컬 시딩 서비스·에셋 로더 및 선택적 원격 콘텐츠 서비스를 주입받아 생성합니다.
   const ContentSyncRepositoryLocal({
     required this._contentSyncLocalService,
     required this._assetLoader,
+    this._remoteContentService = const NoOpRemoteContentService(),
   });
 
   final ContentSyncLocalService _contentSyncLocalService;
   final AssetBundleLoaderService _assetLoader;
+  final RemoteContentService _remoteContentService;
 
   @override
   Future<Result<int?>> getInstalledVersion(String bundleId) async {
@@ -53,6 +57,36 @@ final class ContentSyncRepositoryLocal implements ContentSyncRepository {
     } on AssetBundleNotFoundException {
       // 정적 번들 에셋이 아직 배치되지 않은 경우에만 복구 가능한 상태로 간주하고 시딩을 건너뜁니다.
       return const Result.ok(false);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
+  Future<Result<bool>> syncFromRemoteIfNewer() async {
+    try {
+      final remoteManifest = await _remoteContentService.fetchLatestManifest();
+      if (remoteManifest == null) {
+        return const Result.ok(false);
+      }
+
+      final installed = await _contentSyncLocalService.fetchInstalledVersion(
+        remoteManifest.bundleId,
+      );
+      if (installed != null &&
+          installed.versionCode >= remoteManifest.bundleVersion) {
+        return const Result.ok(false);
+      }
+
+      final remoteBundle = await _remoteContentService.downloadLatestBundle();
+      await _contentSyncLocalService.applyBundle(
+        manifest: remoteBundle.manifest,
+        words: remoteBundle.words,
+        sentences: remoteBundle.sentences,
+      );
+      return const Result.ok(true);
     } on AppException catch (error, stackTrace) {
       return Result.error(error, stackTrace);
     } on Exception catch (error, stackTrace) {

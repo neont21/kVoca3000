@@ -21,6 +21,7 @@ import 'package:k_voca_3000/data/services/local/study_progress_local_service.dar
 import 'package:k_voca_3000/data/services/local/user_activity_local_service.dart';
 import 'package:k_voca_3000/data/services/local/vocab_local_service.dart';
 import 'package:k_voca_3000/data/services/remote/firebase_auth_service.dart';
+import 'package:k_voca_3000/data/services/remote/firebase_remote_content_service.dart';
 import 'package:k_voca_3000/data/services/remote/firestore_sync_service.dart';
 import 'package:k_voca_3000/data/services/remote/network_status_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
@@ -115,9 +116,13 @@ final Provider<SyncService> syncServiceProvider = Provider<SyncService>(
       : const NoOpSyncService(),
 );
 
-/// 원격 콘텐츠 번들 서비스 Provider (클라우드 연동 시 구현체 override).
+/// 원격 정적 번들 업데이트 서비스 Provider (Firebase 초기화 환경에서는 [FirebaseRemoteContentService] 사용).
 final Provider<RemoteContentService> remoteContentServiceProvider =
-    Provider<RemoteContentService>((ref) => const NoOpRemoteContentService());
+    Provider<RemoteContentService>(
+      (ref) => Firebase.apps.isNotEmpty
+          ? FirebaseRemoteContentService()
+          : const NoOpRemoteContentService(),
+    );
 
 /// 기기 네트워크 연결 상태 감지 서비스 Provider.
 final Provider<NetworkStatusService> networkStatusServiceProvider =
@@ -166,12 +171,13 @@ final StreamProvider<Map<String, StudyProgress>> studyProgressStreamProvider =
       (ref) => ref.watch(studyProgressRepositoryProvider).watchAllProgressMap(),
     );
 
-/// 정적 콘텐츠 시딩 Repository Provider.
+/// 정적 콘텐츠 시딩 및 원격 번들 갱신 Repository Provider.
 final Provider<ContentSyncRepository> contentSyncRepositoryProvider =
     Provider<ContentSyncRepository>(
       (ref) => ContentSyncRepositoryLocal(
         contentSyncLocalService: ref.watch(contentSyncLocalServiceProvider),
         assetLoader: ref.watch(assetBundleLoaderServiceProvider),
+        remoteContentService: ref.watch(remoteContentServiceProvider),
       ),
     );
 
