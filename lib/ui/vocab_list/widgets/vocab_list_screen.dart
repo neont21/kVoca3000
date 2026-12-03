@@ -3,6 +3,7 @@ import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/vocab_list/view_models/vocab_list_ui_state.dart';
@@ -81,9 +82,11 @@ final class _VocabListBody extends ConsumerWidget {
     final filteredItems = uiState.filteredItems;
     final counts = uiState.statusCounts;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
+    return AdaptiveContentContainer(
+      maxWidth: AdaptiveBreakpoints.listContentMaxWidth,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppDimensions.spacingLarge,
@@ -151,41 +154,63 @@ final class _VocabListBody extends ConsumerWidget {
                   title: '조건에 맞는 단어가 없습니다',
                   subtitle: '다른 검색어를 입력하거나 이해도 필터를 변경해 보세요.',
                 )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppDimensions.spacingLarge,
-                    AppDimensions.spacingExtraSmall,
-                    AppDimensions.spacingLarge,
-                    AppDimensions.spacingExtraLarge,
-                  ),
-                  itemCount: filteredItems.length,
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: AppDimensions.spacingSmall),
-                  itemBuilder: (context, index) {
-                    final item = filteredItems[index];
-                    final isBookmarked = bookmarkedIds.contains(item.word.id);
-                    return _VocabWordCard(
-                      item: item,
-                      isBookmarked: isBookmarked,
-                      onToggleBookmark: () => ref
-                          .read(bookmarkRepositoryProvider)
-                          .setBookmarked(
-                            itemType: BookmarkItemType.word,
-                            itemId: item.word.id,
-                            isBookmarked: !isBookmarked,
-                          ),
-                      onTap: () => _openDetailSheet(
-                        context: context,
-                        ref: ref,
-                        notifier: notifier,
+              : LayoutBuilder(
+                  builder: (context, constraints) {
+                    const listPadding = EdgeInsets.fromLTRB(
+                      AppDimensions.spacingLarge,
+                      AppDimensions.spacingExtraSmall,
+                      AppDimensions.spacingLarge,
+                      AppDimensions.spacingExtraLarge,
+                    );
+                    Widget buildWordCard(int index) {
+                      final item = filteredItems[index];
+                      final isBookmarked = bookmarkedIds.contains(item.word.id);
+                      return _VocabWordCard(
                         item: item,
-                        initialIsBookmarked: isBookmarked,
-                      ),
+                        isBookmarked: isBookmarked,
+                        onToggleBookmark: () => ref
+                            .read(bookmarkRepositoryProvider)
+                            .setBookmarked(
+                              itemType: BookmarkItemType.word,
+                              itemId: item.word.id,
+                              isBookmarked: !isBookmarked,
+                            ),
+                        onTap: () => _openDetailSheet(
+                          context: context,
+                          ref: ref,
+                          notifier: notifier,
+                          item: item,
+                          initialIsBookmarked: isBookmarked,
+                        ),
+                      );
+                    }
+
+                    if (constraints.maxWidth >= AdaptiveBreakpoints.medium) {
+                      return GridView.builder(
+                        padding: listPadding,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisExtent: 84,
+                              crossAxisSpacing: AppDimensions.spacingSmall,
+                              mainAxisSpacing: AppDimensions.spacingSmall,
+                            ),
+                        itemCount: filteredItems.length,
+                        itemBuilder: (context, index) => buildWordCard(index),
+                      );
+                    }
+                    return ListView.separated(
+                      padding: listPadding,
+                      itemCount: filteredItems.length,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppDimensions.spacingSmall),
+                      itemBuilder: (context, index) => buildWordCard(index),
                     );
                   },
                 ),
         ),
       ],
+      ),
     );
   }
 
@@ -199,8 +224,12 @@ final class _VocabListBody extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
+      useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(
+        maxWidth: AdaptiveBreakpoints.bottomSheetMaxWidth,
+      ),
       builder: (sheetContext) => WordDetailSheet(
         initialItem: item,
         initialIsBookmarked: initialIsBookmarked,

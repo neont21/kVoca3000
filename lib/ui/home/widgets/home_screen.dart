@@ -5,6 +5,7 @@ import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/account/view_models/account_sync_view_model.dart';
 import 'package:k_voca_3000/ui/account/widgets/account_sync_sheet.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_ui_state.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_view_model.dart';
@@ -68,35 +69,70 @@ final class _HomeDashboardBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: ListView(
-        padding: AppDimensions.screenPadding,
-        children: <Widget>[
-          StudyHeatmapCard(
-            todayVocabCount: dashboard.todayVocabCount,
-            todayGrammarCount: dashboard.todayGrammarCount,
-            currentStreakDays: dashboard.currentStreakDays,
-            hasMetDailyGoal: dashboard.hasMetDailyGoal,
-            heatmapDays: dashboard.heatmapDays,
+    final heatmapCard = StudyHeatmapCard(
+      todayVocabCount: dashboard.todayVocabCount,
+      todayGrammarCount: dashboard.todayGrammarCount,
+      currentStreakDays: dashboard.currentStreakDays,
+      hasMetDailyGoal: dashboard.hasMetDailyGoal,
+      heatmapDays: dashboard.heatmapDays,
+    );
+    final levelProgressSection = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          '수준별 어휘 진도 (${dashboard.totalStudiedWords} / ${dashboard.totalWords})',
+          style: textTheme.titleMedium,
+        ),
+        const SizedBox(height: AppDimensions.spacingMedium),
+        for (final summary in dashboard.levelSummaries) ...<Widget>[
+          LevelProgressCard(
+            summary: summary,
+            onTap: () => context.push(AppRoutes.levelWordsPath(summary.level)),
           ),
-          const SizedBox(height: AppDimensions.spacingExtraLarge),
-          Text(
-            '수준별 어휘 진도 (${dashboard.totalStudiedWords} / ${dashboard.totalWords})',
-            style: textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppDimensions.spacingMedium),
-          for (final summary in dashboard.levelSummaries) ...<Widget>[
-            LevelProgressCard(
-              summary: summary,
-              onTap: () =>
-                  context.push(AppRoutes.levelWordsPath(summary.level)),
-            ),
-            const SizedBox(height: AppDimensions.spacingSmall),
-          ],
+          const SizedBox(height: AppDimensions.spacingSmall),
         ],
-      ),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useTwoPane = constraints.maxWidth >= AdaptiveBreakpoints.medium;
+
+        return RefreshIndicator(
+          onRefresh: onRefresh,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: useTwoPane
+                ? const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.spacingExtraLarge,
+                    vertical: AppDimensions.spacingLarge,
+                  )
+                : AppDimensions.screenPadding,
+            child: AdaptiveContentContainer(
+              maxWidth: AdaptiveBreakpoints.listContentMaxWidth,
+              child: useTwoPane
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(flex: 6, child: heatmapCard),
+                        SizedBox(
+                          width: AdaptiveBreakpoints.verticalHingeGap(context),
+                        ),
+                        Expanded(flex: 5, child: levelProgressSection),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        heatmapCard,
+                        const SizedBox(height: AppDimensions.spacingExtraLarge),
+                        levelProgressSection,
+                      ],
+                    ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

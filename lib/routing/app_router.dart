@@ -5,6 +5,7 @@ import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/bookmarks/widgets/bookmark_study_screen.dart';
 import 'package:k_voca_3000/ui/bookmarks/widgets/sentence_bookmarks_screen.dart';
 import 'package:k_voca_3000/ui/bookmarks/widgets/word_bookmarks_screen.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/grammar_track_screen.dart';
 import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
 import 'package:k_voca_3000/ui/vocab_list/widgets/vocab_list_screen.dart';
@@ -93,42 +94,92 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// 3개 최상위 학습 탭을 전환하는 공용 하단 [NavigationBar] 쉘 스캐폴드입니다.
+/// 3개 최상위 학습 탭을 가용 너비에 따라 하단 [NavigationBar](<600pt) 또는
+/// 좌측 [NavigationRail](>=600pt, 폴더블·태블릿·데스크톱)로 전환하는 적응형 쉘 스캐폴드입니다.
 final class _AppShellScaffold extends StatelessWidget {
   const _AppShellScaffold({required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
+  void _onSelectDestination(int destinationIndex) {
+    navigationShell.goBranch(
+      destinationIndex,
+      initialLocation: destinationIndex == navigationShell.currentIndex,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (destinationIndex) {
-          navigationShell.goBranch(
-            destinationIndex,
-            initialLocation: destinationIndex == navigationShell.currentIndex,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useNavigationRail =
+            constraints.maxWidth >= AdaptiveBreakpoints.medium;
+        if (!useNavigationRail) {
+          return Scaffold(
+            body: navigationShell,
+            bottomNavigationBar: NavigationBar(
+              selectedIndex: navigationShell.currentIndex,
+              onDestinationSelected: _onSelectDestination,
+              destinations: const <NavigationDestination>[
+                NavigationDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home_rounded),
+                  label: '홈',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.style_outlined),
+                  selectedIcon: Icon(Icons.style_rounded),
+                  label: '단어 학습',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book_rounded),
+                  label: '구문·문법',
+                ),
+              ],
+            ),
           );
-        },
-        destinations: const <NavigationDestination>[
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: '홈',
+        }
+
+        final isExtended =
+            constraints.maxWidth >= AdaptiveBreakpoints.expanded;
+        return Scaffold(
+          body: Row(
+            children: <Widget>[
+              SafeArea(
+                right: false,
+                child: NavigationRail(
+                  selectedIndex: navigationShell.currentIndex,
+                  onDestinationSelected: _onSelectDestination,
+                  extended: isExtended,
+                  labelType: isExtended
+                      ? NavigationRailLabelType.none
+                      : NavigationRailLabelType.all,
+                  destinations: const <NavigationRailDestination>[
+                    NavigationRailDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded),
+                      label: Text('홈'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.style_outlined),
+                      selectedIcon: Icon(Icons.style_rounded),
+                      label: Text('단어 학습'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book_rounded),
+                      label: Text('구문·문법'),
+                    ),
+                  ],
+                ),
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: navigationShell),
+            ],
           ),
-          NavigationDestination(
-            icon: Icon(Icons.style_outlined),
-            selectedIcon: Icon(Icons.style_rounded),
-            label: '단어 학습',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: '구문·문법',
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

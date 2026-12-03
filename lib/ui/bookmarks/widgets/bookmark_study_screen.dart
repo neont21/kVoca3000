@@ -4,6 +4,7 @@ import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/ui/bookmarks/view_models/bookmark_study_view_model.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_track/widgets/fsrs_rating_bar.dart';
@@ -93,9 +94,10 @@ final class _BookmarkStudyBody extends ConsumerWidget {
 
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: AppDimensions.screenPadding,
-        child: Column(
+      child: AdaptiveContentContainer(
+        child: Padding(
+          padding: AppDimensions.screenPadding,
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             LinearProgressIndicator(
@@ -163,6 +165,7 @@ final class _BookmarkStudyBody extends ConsumerWidget {
                       ),
             },
           ],
+        ),
         ),
       ),
     );

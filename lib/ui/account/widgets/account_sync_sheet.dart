@@ -6,6 +6,7 @@ import 'package:k_voca_3000/ui/account/view_models/account_sync_view_model.dart'
 import 'package:k_voca_3000/ui/account/widgets/google_brand_mark.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Google·Apple 소셜 로그인 및 클라우드 양방향 동기화 상태를 관리하는 바텀시트입니다.
@@ -18,8 +19,12 @@ final class AccountSyncSheet extends ConsumerWidget {
     return showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
+      useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(
+        maxWidth: AdaptiveBreakpoints.bottomSheetMaxWidth,
+      ),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppDimensions.radiusExtraLarge),
@@ -49,6 +54,8 @@ final class AccountSyncSheet extends ConsumerWidget {
 
     return SafeArea(
       top: false,
+      left: false,
+      right: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppDimensions.spacingExtraLarge,

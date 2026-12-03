@@ -4,6 +4,7 @@ import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_ui_state.dart';
@@ -67,9 +68,10 @@ final class _GrammarTrackBody extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
 
-    return Padding(
-      padding: AppDimensions.screenPadding,
-      child: Column(
+    return AdaptiveContentContainer(
+      child: Padding(
+        padding: AppDimensions.screenPadding,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           GrammarCategoryFilterBar(
@@ -194,6 +196,7 @@ final class _GrammarTrackBody extends ConsumerWidget {
               ),
             ),
         ],
+      ),
       ),
     );
   }

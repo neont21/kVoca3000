@@ -1,5 +1,6 @@
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_ui_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -141,8 +142,12 @@ final class GrammarCategoryFilterBar extends StatelessWidget {
     final result = await showModalBottomSheet<Set<GrammarCategory>>(
       context: context,
       useRootNavigator: true,
+      useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(
+        maxWidth: AdaptiveBreakpoints.bottomSheetMaxWidth,
+      ),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppDimensions.radiusExtraLarge),
@@ -205,6 +210,8 @@ final class _GrammarRoadmapFilterSheetState
 
     return SafeArea(
       top: false,
+      left: false,
+      right: false,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
         child: Padding(

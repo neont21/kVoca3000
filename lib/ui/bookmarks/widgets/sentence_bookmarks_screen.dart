@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/ui/bookmarks/view_models/sentence_bookmarks_view_model.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/chunked_sentence_view.dart';
@@ -78,9 +79,11 @@ final class _SentenceBookmarksBody extends ConsumerWidget {
     final filteredSentences = uiState.filteredSentences;
     final categoryCounts = uiState.categoryCounts;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
+    return AdaptiveContentContainer(
+      maxWidth: AdaptiveBreakpoints.sentenceListMaxWidth,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppDimensions.spacingLarge,
@@ -179,6 +182,7 @@ final class _SentenceBookmarksBody extends ConsumerWidget {
                 ),
         ),
       ],
+      ),
     );
   }
 
@@ -190,8 +194,12 @@ final class _SentenceBookmarksBody extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
+      useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(
+        maxWidth: AdaptiveBreakpoints.bottomSheetMaxWidth,
+      ),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppDimensions.radiusExtraLarge),
@@ -309,6 +317,8 @@ final class _SentenceBookmarkDetailSheetState
 
     return SafeArea(
       top: false,
+      left: false,
+      right: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppDimensions.spacingExtraLarge,

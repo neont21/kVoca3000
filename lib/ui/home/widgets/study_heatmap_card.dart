@@ -93,8 +93,11 @@ final class StudyHeatmapCard extends StatelessWidget {
               textTheme: textTheme,
             ),
             const SizedBox(height: AppDimensions.spacingMedium),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppDimensions.spacingSmall,
+              runSpacing: AppDimensions.spacingExtraSmall,
               children: <Widget>[
                 Text(
                   '1세트 = 단어 20 · 구문 5',
@@ -153,19 +156,31 @@ final class _TodayMetricTile extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              Text(
-                label,
-                style: textTheme.labelMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
-              Text(
-                '$count / $goal$unit',
-                style: textTheme.labelLarge?.copyWith(
-                  color: isCompleted
-                      ? semanticTheme.correctForeground
-                      : colorScheme.onSurface,
-                  fontWeight: FontWeight.w700,
+              const SizedBox(width: AppDimensions.spacingExtraSmall),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    '$count / $goal$unit',
+                    maxLines: 1,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: isCompleted
+                          ? semanticTheme.correctForeground
+                          : colorScheme.onSurface,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
               ),
             ],

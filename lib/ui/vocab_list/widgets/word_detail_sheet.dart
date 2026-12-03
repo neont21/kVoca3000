@@ -100,6 +100,9 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
     final word = _item.word;
 
     return SafeArea(
+      top: false,
+      left: false,
+      right: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppDimensions.spacingExtraLarge,

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/bookmarks/view_models/word_bookmarks_view_model.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
@@ -83,9 +84,11 @@ final class _WordBookmarksBody extends ConsumerWidget {
     final filteredItems = uiState.filteredItems;
     final counts = uiState.statusCounts;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
+    return AdaptiveContentContainer(
+      maxWidth: AdaptiveBreakpoints.listContentMaxWidth,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
         Padding(
           padding: const EdgeInsets.fromLTRB(
             AppDimensions.spacingLarge,
@@ -153,29 +156,50 @@ final class _WordBookmarksBody extends ConsumerWidget {
                   title: '조건에 맞는 북마크 단어가 없습니다',
                   subtitle: '다른 검색어를 입력하거나 이해도 필터를 변경해 보세요.',
                 )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppDimensions.spacingLarge,
-                    AppDimensions.spacingExtraSmall,
-                    AppDimensions.spacingLarge,
-                    AppDimensions.spacingLarge,
-                  ),
-                  itemCount: filteredItems.length,
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: AppDimensions.spacingSmall),
-                  itemBuilder: (context, index) {
-                    final item = filteredItems[index];
-                    return _BookmarkedWordCard(
-                      item: item,
-                      onTap: () => _openDetailSheet(
-                        context: context,
-                        notifier: notifier,
+              : LayoutBuilder(
+                  builder: (context, constraints) {
+                    const listPadding = EdgeInsets.fromLTRB(
+                      AppDimensions.spacingLarge,
+                      AppDimensions.spacingExtraSmall,
+                      AppDimensions.spacingLarge,
+                      AppDimensions.spacingLarge,
+                    );
+                    Widget buildWordCard(int index) {
+                      final item = filteredItems[index];
+                      return _BookmarkedWordCard(
                         item: item,
-                      ),
-                      onRemoveBookmark: () => notifier.setWordBookmarked(
-                        wordId: item.word.id,
-                        isBookmarked: false,
-                      ),
+                        onTap: () => _openDetailSheet(
+                          context: context,
+                          notifier: notifier,
+                          item: item,
+                        ),
+                        onRemoveBookmark: () => notifier.setWordBookmarked(
+                          wordId: item.word.id,
+                          isBookmarked: false,
+                        ),
+                      );
+                    }
+
+                    if (constraints.maxWidth >= AdaptiveBreakpoints.medium) {
+                      return GridView.builder(
+                        padding: listPadding,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisExtent: 86,
+                              crossAxisSpacing: AppDimensions.spacingSmall,
+                              mainAxisSpacing: AppDimensions.spacingSmall,
+                            ),
+                        itemCount: filteredItems.length,
+                        itemBuilder: (context, index) => buildWordCard(index),
+                      );
+                    }
+                    return ListView.separated(
+                      padding: listPadding,
+                      itemCount: filteredItems.length,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: AppDimensions.spacingSmall),
+                      itemBuilder: (context, index) => buildWordCard(index),
                     );
                   },
                 ),
@@ -227,6 +251,7 @@ final class _WordBookmarksBody extends ConsumerWidget {
           ),
         ),
       ],
+      ),
     );
   }
 
@@ -238,8 +263,12 @@ final class _WordBookmarksBody extends ConsumerWidget {
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
+      useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
+      constraints: const BoxConstraints(
+        maxWidth: AdaptiveBreakpoints.bottomSheetMaxWidth,
+      ),
       builder: (sheetContext) => WordDetailSheet(
         initialItem: item,
         initialIsBookmarked: true,
