@@ -1,0 +1,15 @@
+# 케이보카 3000 iOS · Android(Adaptive + Monochrome) · Web 런처 아이콘 생성 설정
+# 실행 명령: fvm dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/branding/app_icon.png"
+  adaptive_icon_background: "#2B59C3"
+  adaptive_icon_foreground: "assets/branding/app_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/branding/app_icon_foreground.png"
+  web:
+    generate: true
+    image_path: "assets/branding/app_icon.png"
+    background_color: "#2B59C3"
+    theme_color: "#2B59C3"

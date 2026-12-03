@@ -1,0 +1,17 @@
+# 케이보카 3000 iOS LaunchScreen · Android 12+ SplashScreen(라이트/다크) 생성 설정
+# 실행 명령: fvm dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#F9F9FF"
+  color_dark: "#121318"
+  image: "assets/branding/splash_logo_light.png"
+  image_dark: "assets/branding/splash_logo_dark.png"
+
+  android_12:
+    color: "#F9F9FF"
+    color_dark: "#121318"
+    image: "assets/branding/splash_logo_light.png"
+    image_dark: "assets/branding/splash_logo_dark.png"
+    icon_background_color: "#F9F9FF"
+    icon_background_color_dark: "#121318"
+
+  web: true
