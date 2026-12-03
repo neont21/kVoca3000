@@ -1,0 +1,173 @@
+:root {
+  --bg-light: #f9f9ff;
+  --bg-dark: #121318;
+  --text-light: #1a1b20;
+  --text-dark: #e2e2e9;
+  --secondary-text-light: #44464f;
+  --secondary-text-dark: #c5c6d0;
+  --brand-light: #2b59c3;
+  --brand-dark: #b5c4ff;
+  --brand-on-light: #ffffff;
+  --brand-on-dark: #002a78;
+  --card-bg-light: #f2f3fa;
+  --card-bg-dark: #1e1f25;
+  --border-light: #dfe1ec;
+  --border-dark: #33353e;
+
+  --bg-color: var(--bg-light);
+  --text-color: var(--text-light);
+  --secondary-text: var(--secondary-text-light);
+  --brand-color: var(--brand-light);
+  --brand-on-color: var(--brand-on-light);
+  --card-bg: var(--card-bg-light);
+  --border-color: var(--border-light);
+
+  /* Fallback for browsers without light-dark() support */
+  @media (prefers-color-scheme: dark) {
+    --bg-color: var(--bg-dark);
+    --text-color: var(--text-dark);
+    --secondary-text: var(--secondary-text-dark);
+    --brand-color: var(--brand-dark);
+    --brand-on-color: var(--brand-on-dark);
+    --card-bg: var(--card-bg-dark);
+    --border-color: var(--border-dark);
+  }
+
+  /* Modern light-dark() progressive enhancement */
+  @supports (color: light-dark(white, black)) {
+    --bg-color: light-dark(var(--bg-light), var(--bg-dark));
+    --text-color: light-dark(var(--text-light), var(--text-dark));
+    --secondary-text: light-dark(
+      var(--secondary-text-light),
+      var(--secondary-text-dark)
+    );
+    --brand-color: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-on-color: light-dark(var(--brand-on-light), var(--brand-on-dark));
+    --card-bg: light-dark(var(--card-bg-light), var(--card-bg-dark));
+    --border-color: light-dark(var(--border-light), var(--border-dark));
+  }
+
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Pretendard", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.75;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 8px;
+  color: var(--brand-color);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--brand-color);
+  padding-left: 10px;
+}
+
+p,
+li {
+  font-size: 0.98rem;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+.info-box {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+}
+
+.contact-button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+  background-color: var(--brand-color);
+  color: var(--brand-on-color);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.contact-button:hover {
+  opacity: 0.9;
+  text-decoration: none;
+}
+
+.faq-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+
+.faq-question {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.faq-answer {
+  font-size: 0.95rem;
+  color: var(--secondary-text);
+}
+
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--secondary-text);
+  text-align: center;
+}
+
+a {
+  color: var(--brand-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  opacity: 0.85;
+}

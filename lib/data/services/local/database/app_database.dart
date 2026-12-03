@@ -78,6 +78,12 @@ class AppDatabase extends _$AppDatabase {
   );
 
   static QueryExecutor _openDefaultConnection() {
-    return driftDatabase(name: 'k_voca_3000_db');
+    return driftDatabase(
+      name: 'k_voca_3000_db',
+      web: DriftWebOptions(
+        sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+        driftWorker: Uri.parse('drift_worker.js'),
+      ),
+    );
   }
 }

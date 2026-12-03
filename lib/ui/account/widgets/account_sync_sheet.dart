@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
+import 'package:k_voca_3000/config/legal_links.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/use_cases/sync_user_data_use_case.dart';
 import 'package:k_voca_3000/ui/account/view_models/account_sync_view_model.dart';
@@ -8,6 +9,7 @@ import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
 import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Google·Apple 소셜 로그인 및 클라우드 양방향 동기화 상태를 관리하는 바텀시트입니다.
 final class AccountSyncSheet extends ConsumerWidget {
@@ -285,6 +287,8 @@ final class _SignedOutSection extends StatelessWidget {
           ),
           label: const Text('Apple로 계속하기'),
         ),
+        const SizedBox(height: AppDimensions.spacingMedium),
+        const _LegalLinksSection(showConsentCaption: true),
       ],
     );
   }
@@ -406,6 +410,8 @@ final class _SignedInSection extends StatelessWidget {
             child: const Text('계정 탈퇴'),
           ),
         ),
+        const SizedBox(height: AppDimensions.spacingExtraSmall),
+        const _LegalLinksSection(showConsentCaption: false),
       ],
     );
   }
@@ -460,6 +466,91 @@ final class _FeedbackBanner extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// 이용약관·개인정보 처리방침·고객 지원 외부 웹 문서를 여는 하단 법적 링크 섹션입니다.
+final class _LegalLinksSection extends StatelessWidget {
+  const _LegalLinksSection({required this.showConsentCaption});
+
+  /// 비로그인 상태에서 로그인 진행 시 약관 동의 안내 문구를 함께 표시할지 여부.
+  final bool showConsentCaption;
+
+  Future<void> _openDocument(BuildContext context, Uri uri) async {
+    final launched = await launchUrl(
+      uri,
+      mode: LaunchMode.inAppBrowserView,
+      webOnlyWindowName: '_blank',
+    );
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('브라우저를 열 수 없습니다. 잠시 후 다시 시도해 주세요.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final linkStyle = ButtonStyle(
+      foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+        if (states.contains(WidgetState.hovered) ||
+            states.contains(WidgetState.pressed) ||
+            states.contains(WidgetState.focused)) {
+          return colorScheme.primary;
+        }
+        return colorScheme.onSurfaceVariant;
+      }),
+      overlayColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
+      splashFactory: NoSplash.splashFactory,
+      textStyle: WidgetStatePropertyAll<TextStyle?>(
+        textTheme.labelMedium?.copyWith(
+          decoration: TextDecoration.underline,
+        ),
+      ),
+      padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
+        EdgeInsets.symmetric(horizontal: AppDimensions.spacingSmall),
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        if (showConsentCaption) ...<Widget>[
+          Text(
+            '계속 진행하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다.',
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppDimensions.spacingExtraSmall),
+        ],
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: AppDimensions.spacingExtraSmall,
+          children: <Widget>[
+            TextButton(
+              onPressed: () =>
+                  _openDocument(context, LegalLinks.termsOfService),
+              style: linkStyle,
+              child: const Text('이용약관'),
+            ),
+            TextButton(
+              onPressed: () => _openDocument(context, LegalLinks.privacyPolicy),
+              style: linkStyle,
+              child: const Text('개인정보 처리방침'),
+            ),
+            TextButton(
+              onPressed: () => _openDocument(context, LegalLinks.support),
+              style: linkStyle,
+              child: const Text('고객 지원'),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
