@@ -104,13 +104,13 @@ void main() {
     final skipResult = await repository.syncFromRemoteIfNewer();
     switch (skipResult) {
       case Ok(:final value):
-        expect(value, isFalse);
+        expect(value, isNull);
       case Error(:final error):
         fail('예상치 못한 오류: $error');
     }
     expect(fakeRemote.downloadCallCount, 0);
 
-    // 3. 원격 버전이 v2로 올라가면 다운로드 후 UPSERT 적용 + 기존 진도 보존
+    // 3. 원격 버전이 v2로 올라가면 다운로드 후 UPSERT 적용 + 기존 진도 보존 + 안내 문구 반환
     final v2Manifest = BundleManifest(
       bundleId: 'k_voca_3000_core',
       bundleVersion: 2,
@@ -118,6 +118,7 @@ void main() {
       wordCount: 2,
       sentenceCount: 0,
       sha256: 'v2-sha',
+      updateNotice: '구문·문법 학습 예문이 20개 추가되었습니다.',
     );
     fakeRemote
       ..latestManifest = v2Manifest
@@ -147,7 +148,9 @@ void main() {
     final applyResult = await repository.syncFromRemoteIfNewer();
     switch (applyResult) {
       case Ok(:final value):
-        expect(value, isTrue);
+        expect(value, isNotNull);
+        expect(value!.bundleVersion, 2);
+        expect(value.updateNotice, '구문·문법 학습 예문이 20개 추가되었습니다.');
       case Error(:final error):
         fail('원격 번들 적용 실패: $error');
     }

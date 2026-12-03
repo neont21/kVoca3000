@@ -77,6 +77,7 @@ _BundleManifest _$BundleManifestFromJson(Map<String, dynamic> json) =>
       wordCount: (json['wordCount'] as num).toInt(),
       sentenceCount: (json['sentenceCount'] as num).toInt(),
       sha256: json['sha256'] as String,
+      updateNotice: json['updateNotice'] as String?,
     );
 
 Map<String, dynamic> _$BundleManifestToJson(_BundleManifest instance) =>
@@ -87,4 +88,5 @@ Map<String, dynamic> _$BundleManifestToJson(_BundleManifest instance) =>
       'wordCount': instance.wordCount,
       'sentenceCount': instance.sentenceCount,
       'sha256': instance.sha256,
+      'updateNotice': instance.updateNotice,
     };

@@ -607,7 +607,7 @@ as bool,
 /// @nodoc
 mixin _$BundleManifest {
 
- String get bundleId; int get bundleVersion; DateTime get publishedAt; int get wordCount; int get sentenceCount; String get sha256;
+ String get bundleId; int get bundleVersion; DateTime get publishedAt; int get wordCount; int get sentenceCount; String get sha256; String? get updateNotice;
 /// Create a copy of BundleManifest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -621,20 +621,20 @@ $BundleManifestCopyWith<BundleManifest> get copyWith => _$BundleManifestCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as BundleManifest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BundleManifest&&(identical(other.bundleId, _this.bundleId) || other.bundleId == _this.bundleId)&&(identical(other.bundleVersion, _this.bundleVersion) || other.bundleVersion == _this.bundleVersion)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&(identical(other.sentenceCount, _this.sentenceCount) || other.sentenceCount == _this.sentenceCount)&&(identical(other.sha256, _this.sha256) || other.sha256 == _this.sha256));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BundleManifest&&(identical(other.bundleId, _this.bundleId) || other.bundleId == _this.bundleId)&&(identical(other.bundleVersion, _this.bundleVersion) || other.bundleVersion == _this.bundleVersion)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt)&&(identical(other.wordCount, _this.wordCount) || other.wordCount == _this.wordCount)&&(identical(other.sentenceCount, _this.sentenceCount) || other.sentenceCount == _this.sentenceCount)&&(identical(other.sha256, _this.sha256) || other.sha256 == _this.sha256)&&(identical(other.updateNotice, _this.updateNotice) || other.updateNotice == _this.updateNotice));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as BundleManifest;
-  return Object.hash(runtimeType,_this.bundleId,_this.bundleVersion,_this.publishedAt,_this.wordCount,_this.sentenceCount,_this.sha256);
+  return Object.hash(runtimeType,_this.bundleId,_this.bundleVersion,_this.publishedAt,_this.wordCount,_this.sentenceCount,_this.sha256,_this.updateNotice);
 }
 
 @override
 String toString() {
   final _this = this as BundleManifest;
-  return 'BundleManifest(bundleId: ${_this.bundleId}, bundleVersion: ${_this.bundleVersion}, publishedAt: ${_this.publishedAt}, wordCount: ${_this.wordCount}, sentenceCount: ${_this.sentenceCount}, sha256: ${_this.sha256})';
+  return 'BundleManifest(bundleId: ${_this.bundleId}, bundleVersion: ${_this.bundleVersion}, publishedAt: ${_this.publishedAt}, wordCount: ${_this.wordCount}, sentenceCount: ${_this.sentenceCount}, sha256: ${_this.sha256}, updateNotice: ${_this.updateNotice})';
 }
 
 
@@ -645,7 +645,7 @@ abstract mixin class $BundleManifestCopyWith<$Res>  {
   factory $BundleManifestCopyWith(BundleManifest value, $Res Function(BundleManifest) _then) = _$BundleManifestCopyWithImpl;
 @useResult
 $Res call({
- String bundleId, int bundleVersion, DateTime publishedAt, int wordCount, int sentenceCount, String sha256
+ String bundleId, int bundleVersion, DateTime publishedAt, int wordCount, int sentenceCount, String sha256, String? updateNotice
 });
 
 
@@ -662,7 +662,7 @@ class _$BundleManifestCopyWithImpl<$Res>
 
 /// Create a copy of BundleManifest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? bundleId = null,Object? bundleVersion = null,Object? publishedAt = null,Object? wordCount = null,Object? sentenceCount = null,Object? sha256 = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? bundleId = null,Object? bundleVersion = null,Object? publishedAt = null,Object? wordCount = null,Object? sentenceCount = null,Object? sha256 = null,Object? updateNotice = freezed,}) {
   return _then(BundleManifest(
 bundleId: null == bundleId ? _self.bundleId : bundleId // ignore: cast_nullable_to_non_nullable
 as String,bundleVersion: null == bundleVersion ? _self.bundleVersion : bundleVersion // ignore: cast_nullable_to_non_nullable
@@ -670,7 +670,8 @@ as int,publishedAt: null == publishedAt ? _self.publishedAt : publishedAt // ign
 as DateTime,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,sentenceCount: null == sentenceCount ? _self.sentenceCount : sentenceCount // ignore: cast_nullable_to_non_nullable
 as int,sha256: null == sha256 ? _self.sha256 : sha256 // ignore: cast_nullable_to_non_nullable
-as String,
+as String,updateNotice: freezed == updateNotice ? _self.updateNotice : updateNotice // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -755,10 +756,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String bundleId,  int bundleVersion,  DateTime publishedAt,  int wordCount,  int sentenceCount,  String sha256)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String bundleId,  int bundleVersion,  DateTime publishedAt,  int wordCount,  int sentenceCount,  String sha256,  String? updateNotice)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BundleManifest() when $default != null:
-return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordCount,_that.sentenceCount,_that.sha256);case _:
+return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordCount,_that.sentenceCount,_that.sha256,_that.updateNotice);case _:
   return orElse();
 
 }
@@ -776,10 +777,10 @@ return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordC
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String bundleId,  int bundleVersion,  DateTime publishedAt,  int wordCount,  int sentenceCount,  String sha256)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String bundleId,  int bundleVersion,  DateTime publishedAt,  int wordCount,  int sentenceCount,  String sha256,  String? updateNotice)  $default,) {final _that = this;
 switch (_that) {
 case _BundleManifest():
-return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordCount,_that.sentenceCount,_that.sha256);case _:
+return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordCount,_that.sentenceCount,_that.sha256,_that.updateNotice);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -796,10 +797,10 @@ return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordC
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String bundleId,  int bundleVersion,  DateTime publishedAt,  int wordCount,  int sentenceCount,  String sha256)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String bundleId,  int bundleVersion,  DateTime publishedAt,  int wordCount,  int sentenceCount,  String sha256,  String? updateNotice)?  $default,) {final _that = this;
 switch (_that) {
 case _BundleManifest() when $default != null:
-return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordCount,_that.sentenceCount,_that.sha256);case _:
+return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordCount,_that.sentenceCount,_that.sha256,_that.updateNotice);case _:
   return null;
 
 }
@@ -811,7 +812,7 @@ return $default(_that.bundleId,_that.bundleVersion,_that.publishedAt,_that.wordC
 @JsonSerializable()
 
 class _BundleManifest implements BundleManifest {
-  const _BundleManifest({required this.bundleId, required this.bundleVersion, required this.publishedAt, required this.wordCount, required this.sentenceCount, required this.sha256});
+  const _BundleManifest({required this.bundleId, required this.bundleVersion, required this.publishedAt, required this.wordCount, required this.sentenceCount, required this.sha256, this.updateNotice});
   factory _BundleManifest.fromJson(Map<String, dynamic> json) => _$BundleManifestFromJson(json);
 
 @override final  String bundleId;
@@ -820,6 +821,7 @@ class _BundleManifest implements BundleManifest {
 @override final  int wordCount;
 @override final  int sentenceCount;
 @override final  String sha256;
+@override final  String? updateNotice;
 
 /// Create a copy of BundleManifest
 /// with the given fields replaced by the non-null parameter values.
@@ -834,18 +836,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BundleManifest&&(identical(other.bundleId, bundleId) || other.bundleId == bundleId)&&(identical(other.bundleVersion, bundleVersion) || other.bundleVersion == bundleVersion)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&(identical(other.sentenceCount, sentenceCount) || other.sentenceCount == sentenceCount)&&(identical(other.sha256, sha256) || other.sha256 == sha256));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BundleManifest&&(identical(other.bundleId, bundleId) || other.bundleId == bundleId)&&(identical(other.bundleVersion, bundleVersion) || other.bundleVersion == bundleVersion)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.wordCount, wordCount) || other.wordCount == wordCount)&&(identical(other.sentenceCount, sentenceCount) || other.sentenceCount == sentenceCount)&&(identical(other.sha256, sha256) || other.sha256 == sha256)&&(identical(other.updateNotice, updateNotice) || other.updateNotice == updateNotice));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,bundleId,bundleVersion,publishedAt,wordCount,sentenceCount,sha256);
+    return Object.hash(runtimeType,bundleId,bundleVersion,publishedAt,wordCount,sentenceCount,sha256,updateNotice);
 }
 
 @override
 String toString() {
-    return 'BundleManifest(bundleId: $bundleId, bundleVersion: $bundleVersion, publishedAt: $publishedAt, wordCount: $wordCount, sentenceCount: $sentenceCount, sha256: $sha256)';
+    return 'BundleManifest(bundleId: $bundleId, bundleVersion: $bundleVersion, publishedAt: $publishedAt, wordCount: $wordCount, sentenceCount: $sentenceCount, sha256: $sha256, updateNotice: $updateNotice)';
 }
 
 
@@ -856,7 +858,7 @@ abstract mixin class _$BundleManifestCopyWith<$Res> implements $BundleManifestCo
   factory _$BundleManifestCopyWith(_BundleManifest value, $Res Function(_BundleManifest) _then) = __$BundleManifestCopyWithImpl;
 @override @useResult
 $Res call({
- String bundleId, int bundleVersion, DateTime publishedAt, int wordCount, int sentenceCount, String sha256
+ String bundleId, int bundleVersion, DateTime publishedAt, int wordCount, int sentenceCount, String sha256, String? updateNotice
 });
 
 
@@ -873,7 +875,7 @@ class __$BundleManifestCopyWithImpl<$Res>
 
 /// Create a copy of BundleManifest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? bundleId = null,Object? bundleVersion = null,Object? publishedAt = null,Object? wordCount = null,Object? sentenceCount = null,Object? sha256 = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? bundleId = null,Object? bundleVersion = null,Object? publishedAt = null,Object? wordCount = null,Object? sentenceCount = null,Object? sha256 = null,Object? updateNotice = freezed,}) {
   return _then(_BundleManifest(
 bundleId: null == bundleId ? _self.bundleId : bundleId // ignore: cast_nullable_to_non_nullable
 as String,bundleVersion: null == bundleVersion ? _self.bundleVersion : bundleVersion // ignore: cast_nullable_to_non_nullable
@@ -881,7 +883,8 @@ as int,publishedAt: null == publishedAt ? _self.publishedAt : publishedAt // ign
 as DateTime,wordCount: null == wordCount ? _self.wordCount : wordCount // ignore: cast_nullable_to_non_nullable
 as int,sentenceCount: null == sentenceCount ? _self.sentenceCount : sentenceCount // ignore: cast_nullable_to_non_nullable
 as int,sha256: null == sha256 ? _self.sha256 : sha256 // ignore: cast_nullable_to_non_nullable
-as String,
+as String,updateNotice: freezed == updateNotice ? _self.updateNotice : updateNotice // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

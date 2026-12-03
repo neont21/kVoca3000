@@ -7,6 +7,7 @@ import 'package:k_voca_3000/firebase_options.dart';
 import 'package:k_voca_3000/routing/app_router.dart';
 import 'package:k_voca_3000/ui/core/themes/app_theme.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_view_model.dart';
+import 'package:k_voca_3000/ui/home/view_models/content_update_notice_provider.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_view_model.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_view_model.dart';
 import 'package:k_voca_3000/utils/result.dart';
@@ -63,12 +64,18 @@ final class _KVocaAppState extends ConsumerState<KVocaApp> {
       return;
     }
     switch (remoteResult) {
-      case Ok(value: true):
+      case Ok(value: final appliedManifest?):
+        final updateNotice = appliedManifest.updateNotice?.trim();
+        if (updateNotice != null && updateNotice.isNotEmpty) {
+          ref
+              .read(contentUpdateNoticeProvider.notifier)
+              .showNotice(updateNotice);
+        }
         // 원격에서 상위 번들이 적용된 경우에만 학습 탭 ViewModel을 무효화해 즉시 반영합니다.
         ref.invalidate(homeViewModelProvider);
         ref.invalidate(vocabTrackViewModelProvider);
         ref.invalidate(grammarTrackViewModelProvider);
-      case Ok(value: false):
+      case Ok(value: null):
         break;
       case Error():
         // 오프라인·네트워크 장애 시 기존 로컬 번들로 정상 학습을 계속합니다.

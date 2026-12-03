@@ -39,6 +39,7 @@ def build_static_bundle(
     output_dir: Path,
     bundle_version: int = 1,
     published_at: datetime | None = None,
+    update_notice: str | None = None,
 ) -> BundleManifest:
     """3,000단어 수량 및 어휘 통제 100%를 최종 검증한 뒤 정적 JSON 번들 3종을 기록합니다.
 
@@ -67,6 +68,7 @@ def build_static_bundle(
         word_count=len(words),
         sentence_count=len(sentences),
         sha256=combined_hash,
+        update_notice=update_notice,
     )
 
     output_dir.mkdir(parents=True, exist_ok=True)

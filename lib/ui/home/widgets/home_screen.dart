@@ -7,8 +7,10 @@ import 'package:k_voca_3000/ui/account/widgets/account_sync_sheet.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
+import 'package:k_voca_3000/ui/home/view_models/content_update_notice_provider.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_ui_state.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_view_model.dart';
+import 'package:k_voca_3000/ui/home/widgets/content_update_notice_banner.dart';
 import 'package:k_voca_3000/ui/home/widgets/level_progress_card.dart';
 import 'package:k_voca_3000/ui/home/widgets/study_heatmap_card.dart';
 import 'package:k_voca_3000/utils/app_exception.dart';
@@ -24,6 +26,7 @@ final class HomeScreen extends ConsumerWidget {
     final homeState = ref.watch(homeViewModelProvider);
     final accountState = ref.watch(accountSyncViewModelProvider);
     final isOnline = ref.watch(isOnlineStreamProvider).value ?? true;
+    final updateNotice = ref.watch(contentUpdateNoticeProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -50,6 +53,9 @@ final class HomeScreen extends ConsumerWidget {
         ),
         data: (dashboard) => _HomeDashboardBody(
           dashboard: dashboard,
+          updateNotice: updateNotice,
+          onDismissUpdateNotice: () =>
+              ref.read(contentUpdateNoticeProvider.notifier).dismiss(),
           onRefresh: () => ref.read(homeViewModelProvider.notifier).refresh(),
         ),
       ),
@@ -60,10 +66,14 @@ final class HomeScreen extends ConsumerWidget {
 final class _HomeDashboardBody extends StatelessWidget {
   const _HomeDashboardBody({
     required this.dashboard,
+    required this.updateNotice,
+    required this.onDismissUpdateNotice,
     required this.onRefresh,
   });
 
   final HomeUiState dashboard;
+  final String? updateNotice;
+  final VoidCallback onDismissUpdateNotice;
   final Future<void> Function() onRefresh;
 
   @override
@@ -113,8 +123,18 @@ final class _HomeDashboardBody extends StatelessWidget {
                 : AppDimensions.screenPadding,
             child: AdaptiveContentContainer(
               maxWidth: AdaptiveBreakpoints.listContentMaxWidth,
-              child: useTwoPane
-                  ? Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (updateNotice case final noticeMessage?) ...<Widget>[
+                    ContentUpdateNoticeBanner(
+                      message: noticeMessage,
+                      onDismiss: onDismissUpdateNotice,
+                    ),
+                    const SizedBox(height: AppDimensions.spacingLarge),
+                  ],
+                  if (useTwoPane)
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Expanded(flex: 6, child: heatmapCard),
@@ -124,14 +144,13 @@ final class _HomeDashboardBody extends StatelessWidget {
                         Expanded(flex: 5, child: levelProgressSection),
                       ],
                     )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        heatmapCard,
-                        const SizedBox(height: AppDimensions.spacingExtraLarge),
-                        levelProgressSection,
-                      ],
-                    ),
+                  else ...<Widget>[
+                    heatmapCard,
+                    const SizedBox(height: AppDimensions.spacingExtraLarge),
+                    levelProgressSection,
+                  ],
+                ],
+              ),
             ),
           ),
         );

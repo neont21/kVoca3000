@@ -2,6 +2,7 @@ import 'package:k_voca_3000/data/repositories/content_sync/content_sync_reposito
 import 'package:k_voca_3000/data/services/local/asset_bundle_loader_service.dart';
 import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
+import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/utils/app_exception.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
@@ -65,11 +66,11 @@ final class ContentSyncRepositoryLocal implements ContentSyncRepository {
   }
 
   @override
-  Future<Result<bool>> syncFromRemoteIfNewer() async {
+  Future<Result<BundleManifest?>> syncFromRemoteIfNewer() async {
     try {
       final remoteManifest = await _remoteContentService.fetchLatestManifest();
       if (remoteManifest == null) {
-        return const Result.ok(false);
+        return const Result.ok(null);
       }
 
       final installed = await _contentSyncLocalService.fetchInstalledVersion(
@@ -77,7 +78,7 @@ final class ContentSyncRepositoryLocal implements ContentSyncRepository {
       );
       if (installed != null &&
           installed.versionCode >= remoteManifest.bundleVersion) {
-        return const Result.ok(false);
+        return const Result.ok(null);
       }
 
       final remoteBundle = await _remoteContentService.downloadLatestBundle();
@@ -86,7 +87,7 @@ final class ContentSyncRepositoryLocal implements ContentSyncRepository {
         words: remoteBundle.words,
         sentences: remoteBundle.sentences,
       );
-      return const Result.ok(true);
+      return Result.ok(remoteBundle.manifest);
     } on AppException catch (error, stackTrace) {
       return Result.error(error, stackTrace);
     } on Exception catch (error, stackTrace) {

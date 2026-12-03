@@ -120,6 +120,7 @@ abstract class BundleManifest with _$BundleManifest {
     required int wordCount,
     required int sentenceCount,
     required String sha256,
+    String? updateNotice,
   }) = _BundleManifest;
 
   /// JSON 맵으로부터 [BundleManifest]를 역직렬화합니다.

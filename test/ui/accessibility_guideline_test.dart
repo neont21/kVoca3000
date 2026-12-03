@@ -14,6 +14,8 @@ import 'package:k_voca_3000/ui/core/themes/app_theme.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_ui_state.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/chunk_highlight_quiz_card.dart';
+import 'package:k_voca_3000/ui/home/view_models/content_update_notice_provider.dart';
+import 'package:k_voca_3000/ui/home/widgets/content_update_notice_banner.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_quiz_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -248,6 +250,51 @@ void main() {
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      } finally {
+        semanticsHandle.dispose();
+      }
+    },
+  );
+
+  testWidgets(
+    '콘텐츠 업데이트 안내 배너는 홈 상단에 표시되고 닫기 버튼 탭 시 숨겨지며 접근성 가이드라인을 충족한다',
+    (WidgetTester tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(390, 844);
+      addTearDown(tester.view.reset);
+
+      final semanticsHandle = tester.ensureSemantics();
+      try {
+        final container = _createTestContainer();
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const KVocaApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ContentUpdateNoticeBanner), findsNothing);
+
+        container
+            .read(contentUpdateNoticeProvider.notifier)
+            .showNotice('구문·문법 학습 예문이 20개 추가되었습니다.');
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ContentUpdateNoticeBanner), findsOneWidget);
+        expect(find.text('구문·문법 학습 예문이 20개 추가되었습니다.'), findsOneWidget);
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+
+        await tester.tap(find.byTooltip('업데이트 안내 닫기'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ContentUpdateNoticeBanner), findsNothing);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
       } finally {
         semanticsHandle.dispose();
       }

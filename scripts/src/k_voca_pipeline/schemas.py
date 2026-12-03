@@ -260,3 +260,7 @@ class BundleManifest(ImmutableBundleModel):
         pattern=r"^[a-f0-9]{64}$",
         description="words_3000.json 및 grammar_sentences.json 결합 SHA-256 해시.",
     )
+    update_notice: str | None = Field(
+        default=None,
+        description="원격 번들 적용 시 앱 홈 상단 배너에 1회성으로 표시할 선택적 변경 안내 문구.",
+    )
