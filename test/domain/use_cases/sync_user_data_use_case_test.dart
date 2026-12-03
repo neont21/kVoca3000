@@ -8,6 +8,7 @@ import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
@@ -15,12 +16,14 @@ final class _FakeSyncService implements SyncService {
   final List<StudyProgress> pushedProgress = <StudyProgress>[];
   final List<GrammarAttempt> pushedAttempts = <GrammarAttempt>[];
   final List<DailyStudyLog> pushedLogs = <DailyStudyLog>[];
+  final List<UserBookmark> pushedBookmarks = <UserBookmark>[];
   UserPreferences? pushedPreferences;
 
   List<StudyProgress> remoteProgress = const <StudyProgress>[];
   List<GrammarAttempt> remoteAttempts = const <GrammarAttempt>[];
   UserPreferences? remotePreferences;
   List<DailyStudyLog> remoteLogs = const <DailyStudyLog>[];
+  List<UserBookmark> remoteBookmarks = const <UserBookmark>[];
 
   @override
   Future<void> pushStudyProgress({
@@ -72,6 +75,18 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
       remoteLogs;
+
+  @override
+  Future<void> pushBookmarks({
+    required String userId,
+    required List<UserBookmark> dirtyBookmarks,
+  }) async {
+    pushedBookmarks.addAll(dirtyBookmarks);
+  }
+
+  @override
+  Future<List<UserBookmark>> pullBookmarks({required String userId}) async =>
+      remoteBookmarks;
 
   @override
   Future<void> deleteAllUserData({required String userId}) async {}
@@ -347,6 +362,91 @@ void main() {
         expect(value?.isDirty, isFalse);
       case Error(:final error):
         fail('조회 실패: $error');
+    }
+  });
+
+  test('SyncUserDataUseCase가 단어·구문 북마크의 Tombstone LWW 병합을 정확히 수행한다', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+
+    final older = DateTime.utc(2026, 12, 2, 10);
+    final newer = DateTime.utc(2026, 12, 2, 12);
+
+    final fakeSync = _FakeSyncService()
+      ..remoteBookmarks = <UserBookmark>[
+        // 원격에서 더 최근에 해제된(Tombstone) 단어 북마크
+        UserBookmark(
+          itemType: BookmarkItemType.word,
+          itemId: 'w_0001',
+          isBookmarked: false,
+          updatedAt: newer,
+          isDirty: false,
+        ),
+        // 원격에만 존재하는 구문 북마크
+        UserBookmark(
+          itemType: BookmarkItemType.sentence,
+          itemId: 's_0002',
+          isBookmarked: true,
+          updatedAt: newer,
+          isDirty: false,
+        ),
+      ];
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final bookmarkRepo = container.read(bookmarkRepositoryProvider);
+    // 로컬의 오래된(10시) 활성 단어 북마크 -> 원격의 12시 Tombstone으로 해제되어야 함
+    await bookmarkRepo.setBookmarked(
+      itemType: BookmarkItemType.word,
+      itemId: 'w_0001',
+      isBookmarked: true,
+      updatedAt: older,
+    );
+    // 로컬에만 새로 추가된 구문 북마크 -> 원격으로 업로드되어야 함
+    await bookmarkRepo.setBookmarked(
+      itemType: BookmarkItemType.sentence,
+      itemId: 's_0001',
+      isBookmarked: true,
+      updatedAt: newer,
+    );
+
+    final result = await container
+        .read(syncUserDataUseCaseProvider)
+        .execute(userId: 'user-1');
+    switch (result) {
+      case Ok(:final value):
+        expect(value.pushedBookmarkCount, 1);
+        expect(value.pulledBookmarkCount, 2);
+      case Error(:final error):
+        fail('북마크 동기화 실패: $error');
+    }
+
+    expect(fakeSync.pushedBookmarks.single.bookmarkId, 'sentence_s_0001');
+
+    final activeWords = await bookmarkRepo.getActiveIdsByType(
+      BookmarkItemType.word,
+    );
+    switch (activeWords) {
+      case Ok(:final value):
+        expect(value, isEmpty);
+      case Error(:final error):
+        fail('단어 북마크 조회 실패: $error');
+    }
+
+    final activeSentences = await bookmarkRepo.getActiveIdsByType(
+      BookmarkItemType.sentence,
+    );
+    switch (activeSentences) {
+      case Ok(:final value):
+        expect(value, const <String>{'s_0001', 's_0002'});
+      case Error(:final error):
+        fail('구문 북마크 조회 실패: $error');
     }
   });
 }

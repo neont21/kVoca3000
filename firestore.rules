@@ -59,6 +59,15 @@ rules_version = '2';
 //      - grammarCount: int (필수, 0..2000) - 일일 풀이 문법 문장 수
 //      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
 //
+// 5. 컬렉션: users/{userId}/bookmarks/{bookmarkId}
+//    문서 ID: {itemType}_{itemId} (string, 1..80자, 예: 'word_w_0001', 'sentence_s_0001')
+//    필드:
+//      - bookmarkId: string (필수, 불변, {bookmarkId} 및 '{itemType}_{itemId}'와 일치, 1..80자)
+//      - itemType: string (필수, 불변, 열거형: 'word' | 'sentence')
+//      - itemId: string (필수, 불변, 1..64자)
+//      - isBookmarked: bool (필수) - 북마크 활성 여부 (LWW 동기화를 위한 툼스톤 해제 지원)
+//      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -241,6 +250,33 @@ service cloud.firestore {
              isValidIso8601String(data.updatedAt);
     }
 
+    // users/{userId}/bookmarks/{bookmarkId} 문서 페이로드를 검증합니다.
+    function isValidBookmark(data, bookmarkId) {
+      let fields = [
+        'bookmarkId',
+        'itemType',
+        'itemId',
+        'isBookmarked',
+        'updatedAt'
+      ];
+      let validItemTypes = ['word', 'sentence'];
+
+      return hasOnlyAllowedFields(fields) &&
+             hasRequiredFields(fields) &&
+             data.bookmarkId is string &&
+             data.bookmarkId == bookmarkId &&
+             data.bookmarkId.size() >= 1 &&
+             data.bookmarkId.size() <= 80 &&
+             data.itemType is string &&
+             data.itemType in validItemTypes &&
+             data.itemId is string &&
+             data.itemId.size() >= 1 &&
+             data.itemId.size() <= 64 &&
+             data.bookmarkId == data.itemType + '_' + data.itemId &&
+             data.isBookmarked is bool &&
+             isValidIso8601String(data.updatedAt);
+    }
+
     // ===============================================================
     // 컬렉션 접근 규칙
     // ===============================================================
@@ -291,6 +327,17 @@ service cloud.firestore {
         allow update: if isOwner(userId) &&
                          areImmutableFieldsUnchanged(['dateKey']) &&
                          isValidDailyLog(request.resource.data, dateKey);
+        allow delete: if isOwner(userId);
+      }
+
+      // 단어 및 문장 통합 북마크 기록 (LWW 동기화 툼스톤 및 계정 삭제 정리 지원)
+      match /bookmarks/{bookmarkId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) &&
+                         isValidBookmark(request.resource.data, bookmarkId);
+        allow update: if isOwner(userId) &&
+                         areImmutableFieldsUnchanged(['bookmarkId', 'itemType', 'itemId']) &&
+                         isValidBookmark(request.resource.data, bookmarkId);
         allow delete: if isOwner(userId);
       }
     }

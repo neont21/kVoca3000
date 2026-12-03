@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 
 /// 인증된 사용자 계정의 불변 요약 모델입니다.
@@ -111,6 +112,15 @@ abstract interface class SyncService {
   /// 원격에 저장된 사용자의 일별 학습 기록 목록을 내려받습니다.
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId});
 
+  /// 로컬에서 변경된(`isDirty == true`) 단어·구문 북마크를 원격에 업로드합니다.
+  Future<void> pushBookmarks({
+    required String userId,
+    required List<UserBookmark> dirtyBookmarks,
+  });
+
+  /// 원격에 저장된 사용자의 전체 단어·구문 북마크(Tombstone 포함)를 내려받습니다.
+  Future<List<UserBookmark>> pullBookmarks({required String userId});
+
   /// 계정 탈퇴 시 원격에 저장된 사용자의 모든 하위 컬렉션 문서를 영구 삭제합니다.
   Future<void> deleteAllUserData({required String userId});
 }
@@ -199,6 +209,16 @@ final class NoOpSyncService implements SyncService {
   @override
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
       const <DailyStudyLog>[];
+
+  @override
+  Future<void> pushBookmarks({
+    required String userId,
+    required List<UserBookmark> dirtyBookmarks,
+  }) async {}
+
+  @override
+  Future<List<UserBookmark>> pullBookmarks({required String userId}) async =>
+      const <UserBookmark>[];
 
   @override
   Future<void> deleteAllUserData({required String userId}) async {}

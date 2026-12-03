@@ -1,12 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:k_voca_3000/data/repositories/bookmark/bookmark_repository.dart';
 import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
 import 'package:k_voca_3000/data/repositories/study_progress/study_progress_repository.dart';
 import 'package:k_voca_3000/data/repositories/user_activity/user_activity_repository.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
 /// 양방향 클라우드 동기화 완료 후 반영 건수를 요약하는 불변 모델입니다.
@@ -20,6 +22,8 @@ final class SyncSummary {
     required this.pulledAttemptCount,
     required this.pushedLogCount,
     required this.pulledLogCount,
+    this.pushedBookmarkCount = 0,
+    this.pulledBookmarkCount = 0,
     required this.syncedAt,
   });
 
@@ -41,6 +45,12 @@ final class SyncSummary {
   /// 클라우드에서 내려받아 로컬에 병합한 일별 학습 기록 건수.
   final int pulledLogCount;
 
+  /// 클라우드로 업로드한 단어·구문 북마크 건수.
+  final int pushedBookmarkCount;
+
+  /// 클라우드에서 내려받아 로컬에 반영한 단어·구문 북마크 건수.
+  final int pulledBookmarkCount;
+
   /// 동기화 완료 시각 (UTC).
   final DateTime syncedAt;
 
@@ -51,32 +61,36 @@ final class SyncSummary {
       pushedAttemptCount +
       pulledAttemptCount +
       pushedLogCount +
-      pulledLogCount;
+      pulledLogCount +
+      pushedBookmarkCount +
+      pulledBookmarkCount;
 }
 
 /// 로컬 Drift DB와 Cloud Firestore 간 양방향 동기화를 조율하는 유스케이스입니다.
 ///
-/// - **단어 진도(`StudyProgress`)·구문 풀이(`GrammarAttempt`)·학습 옵션(`UserPreferences`)**:
-///   `updatedAt` 기준 **Last-Write-Wins (LWW)** 정책으로 충돌을 해결합니다.
+/// - **단어 진도(`StudyProgress`)·구문 풀이(`GrammarAttempt`)·학습 옵션(`UserPreferences`)·북마크(`UserBookmark`)**:
+///   `updatedAt` 기준 **Pull 우선 Last-Write-Wins (LWW)** 정책으로 충돌을 해결합니다.
 /// - **일별 학습 기록(`DailyStudyLog`)**:
 ///   여러 기기에서 같은 날 학습한 기록이 유실되지 않도록 항목별 최댓값(`max`)으로 병합합니다.
 final class SyncUserDataUseCase {
-  /// 로컬 Repository 3종과 원격 [SyncService]를 주입받아 생성합니다.
+  /// 로컬 Repository 4종과 원격 [SyncService]를 주입받아 생성합니다.
   const SyncUserDataUseCase({
     required this._studyProgressRepository,
     required this._grammarRepository,
     required this._userActivityRepository,
+    required this._bookmarkRepository,
     required this._syncService,
   });
 
   final StudyProgressRepository _studyProgressRepository;
   final GrammarRepository _grammarRepository;
   final UserActivityRepository _userActivityRepository;
+  final BookmarkRepository _bookmarkRepository;
   final SyncService _syncService;
 
   static const String _allHistoryMinDateKey = '2000-01-01';
 
-  /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록)를 양방향 동기화합니다.
+  /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록·북마크)를 양방향 동기화합니다.
   Future<Result<SyncSummary>> execute({required String userId}) async {
     try {
       final (pushedProgress, pulledProgress) = await _syncStudyProgress(userId);
@@ -85,6 +99,7 @@ final class SyncUserDataUseCase {
       );
       await _syncUserPreferences(userId);
       final (pushedLogs, pulledLogs) = await _syncDailyLogs(userId);
+      final (pushedBookmarks, pulledBookmarks) = await _syncBookmarks(userId);
 
       return Result.ok(
         SyncSummary(
@@ -94,6 +109,8 @@ final class SyncUserDataUseCase {
           pulledAttemptCount: pulledAttempts,
           pushedLogCount: pushedLogs,
           pulledLogCount: pulledLogs,
+          pushedBookmarkCount: pushedBookmarks,
+          pulledBookmarkCount: pulledBookmarks,
           syncedAt: DateTime.now().toUtc(),
         ),
       );
@@ -102,7 +119,7 @@ final class SyncUserDataUseCase {
     }
   }
 
-  /// 로그아웃 또는 계정 탈퇴 시 기기의 사용자 학습 데이터 4개 테이블만 초기화합니다.
+  /// 로그아웃 또는 계정 탈퇴 시 기기의 사용자 학습 데이터 5개 테이블만 초기화합니다.
   ///
   /// 3,000단어·구문 예문 등 정적 번들 테이블은 그대로 유지됩니다.
   Future<Result<void>> clearLocalUserData() async {
@@ -123,6 +140,13 @@ final class SyncUserDataUseCase {
       }
       final activityResult = await _userActivityRepository.clearAllActivity();
       switch (activityResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+      final bookmarkResult = await _bookmarkRepository.clearAllBookmarks();
+      switch (bookmarkResult) {
         case Ok():
           break;
         case Error(:final error):
@@ -387,5 +411,67 @@ final class SyncUserDataUseCase {
     }
 
     return (dirtyLogs.length, pulledCount);
+  }
+
+  Future<(int, int)> _syncBookmarks(String userId) async {
+    final remoteList = await _syncService.pullBookmarks(userId: userId);
+    final remoteMap = <String, UserBookmark>{
+      for (final bookmark in remoteList) bookmark.bookmarkId: bookmark,
+    };
+
+    final localMapResult = await _bookmarkRepository.getAllBookmarksMap();
+    final localMap = switch (localMapResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    var pulledCount = 0;
+    for (final remote in remoteList) {
+      final local = localMap[remote.bookmarkId];
+      if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
+        final saveResult = await _bookmarkRepository.saveBookmark(
+          remote.copyWith(isDirty: false),
+        );
+        switch (saveResult) {
+          case Ok():
+            pulledCount += 1;
+          case Error(:final error):
+            throw error;
+        }
+      }
+    }
+
+    final dirtyResult = await _bookmarkRepository.getDirtyBookmarks();
+    final dirtyList = switch (dirtyResult) {
+      Ok(:final value) => value,
+      Error(:final error) => throw error,
+    };
+
+    final bookmarksToPush = dirtyList
+        .where((local) {
+          final remote = remoteMap[local.bookmarkId];
+          return remote == null || local.updatedAt.isAfter(remote.updatedAt);
+        })
+        .toList(growable: false);
+
+    if (bookmarksToPush.isNotEmpty) {
+      await _syncService.pushBookmarks(
+        userId: userId,
+        dirtyBookmarks: bookmarksToPush,
+      );
+    }
+    if (dirtyList.isNotEmpty) {
+      final markResult = await _bookmarkRepository.markBookmarksAsSynced(
+        dirtyList.map((bookmark) => bookmark.bookmarkId),
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    return (bookmarksToPush.length, pulledCount);
   }
 }

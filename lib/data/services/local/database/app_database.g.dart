@@ -3855,6 +3855,445 @@ class DailyStudyLogsCompanion extends UpdateCompanion<DailyStudyLogRow> {
   }
 }
 
+class $UserBookmarksTable extends UserBookmarks
+    with TableInfo<$UserBookmarksTable, UserBookmarkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserBookmarksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _bookmarkIdMeta = const VerificationMeta(
+    'bookmarkId',
+  );
+  @override
+  late final GeneratedColumn<String> bookmarkId = GeneratedColumn<String>(
+    'bookmark_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemTypeMeta = const VerificationMeta(
+    'itemType',
+  );
+  @override
+  late final GeneratedColumn<String> itemType = GeneratedColumn<String>(
+    'item_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isBookmarkedMeta = const VerificationMeta(
+    'isBookmarked',
+  );
+  @override
+  late final GeneratedColumn<bool> isBookmarked = GeneratedColumn<bool>(
+    'is_bookmarked',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_bookmarked" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isDirtyMeta = const VerificationMeta(
+    'isDirty',
+  );
+  @override
+  late final GeneratedColumn<bool> isDirty = GeneratedColumn<bool>(
+    'is_dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    bookmarkId,
+    itemType,
+    itemId,
+    isBookmarked,
+    updatedAt,
+    isDirty,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_bookmarks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserBookmarkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('bookmark_id')) {
+      context.handle(
+        _bookmarkIdMeta,
+        bookmarkId.isAcceptableOrUnknown(data['bookmark_id']!, _bookmarkIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bookmarkIdMeta);
+    }
+    if (data.containsKey('item_type')) {
+      context.handle(
+        _itemTypeMeta,
+        itemType.isAcceptableOrUnknown(data['item_type']!, _itemTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemTypeMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('is_bookmarked')) {
+      context.handle(
+        _isBookmarkedMeta,
+        isBookmarked.isAcceptableOrUnknown(
+          data['is_bookmarked']!,
+          _isBookmarkedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('is_dirty')) {
+      context.handle(
+        _isDirtyMeta,
+        isDirty.isAcceptableOrUnknown(data['is_dirty']!, _isDirtyMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {bookmarkId};
+  @override
+  UserBookmarkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserBookmarkRow(
+      bookmarkId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bookmark_id'],
+      )!,
+      itemType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_type'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      isBookmarked: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_bookmarked'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      isDirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_dirty'],
+      )!,
+    );
+  }
+
+  @override
+  $UserBookmarksTable createAlias(String alias) {
+    return $UserBookmarksTable(attachedDatabase, alias);
+  }
+}
+
+class UserBookmarkRow extends DataClass implements Insertable<UserBookmarkRow> {
+  /// `{itemType}_{itemId}` 형식의 결정적 기본 키 (Firestore 문서 ID와 1:1 일치).
+  final String bookmarkId;
+
+  /// 북마크 대상 종류 (`word` 또는 `sentence`).
+  final String itemType;
+
+  /// 대상 항목의 고유 식별자 (`wordId` 또는 `sentenceId`).
+  final String itemId;
+
+  /// 현재 북마크 활성화 여부 (`false`는 LWW 동기화용 해제 Tombstone).
+  final bool isBookmarked;
+
+  /// 클라우드 LWW 병합용 최종 수정 시각 (UTC).
+  final DateTime updatedAt;
+
+  /// 클라우드 미동기화 변경 여부.
+  final bool isDirty;
+  const UserBookmarkRow({
+    required this.bookmarkId,
+    required this.itemType,
+    required this.itemId,
+    required this.isBookmarked,
+    required this.updatedAt,
+    required this.isDirty,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['bookmark_id'] = Variable<String>(bookmarkId);
+    map['item_type'] = Variable<String>(itemType);
+    map['item_id'] = Variable<String>(itemId);
+    map['is_bookmarked'] = Variable<bool>(isBookmarked);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['is_dirty'] = Variable<bool>(isDirty);
+    return map;
+  }
+
+  UserBookmarksCompanion toCompanion(bool nullToAbsent) {
+    return UserBookmarksCompanion(
+      bookmarkId: Value(bookmarkId),
+      itemType: Value(itemType),
+      itemId: Value(itemId),
+      isBookmarked: Value(isBookmarked),
+      updatedAt: Value(updatedAt),
+      isDirty: Value(isDirty),
+    );
+  }
+
+  factory UserBookmarkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserBookmarkRow(
+      bookmarkId: serializer.fromJson<String>(json['bookmarkId']),
+      itemType: serializer.fromJson<String>(json['itemType']),
+      itemId: serializer.fromJson<String>(json['itemId']),
+      isBookmarked: serializer.fromJson<bool>(json['isBookmarked']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      isDirty: serializer.fromJson<bool>(json['isDirty']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'bookmarkId': serializer.toJson<String>(bookmarkId),
+      'itemType': serializer.toJson<String>(itemType),
+      'itemId': serializer.toJson<String>(itemId),
+      'isBookmarked': serializer.toJson<bool>(isBookmarked),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'isDirty': serializer.toJson<bool>(isDirty),
+    };
+  }
+
+  UserBookmarkRow copyWith({
+    String? bookmarkId,
+    String? itemType,
+    String? itemId,
+    bool? isBookmarked,
+    DateTime? updatedAt,
+    bool? isDirty,
+  }) => UserBookmarkRow(
+    bookmarkId: bookmarkId ?? this.bookmarkId,
+    itemType: itemType ?? this.itemType,
+    itemId: itemId ?? this.itemId,
+    isBookmarked: isBookmarked ?? this.isBookmarked,
+    updatedAt: updatedAt ?? this.updatedAt,
+    isDirty: isDirty ?? this.isDirty,
+  );
+  UserBookmarkRow copyWithCompanion(UserBookmarksCompanion data) {
+    return UserBookmarkRow(
+      bookmarkId: data.bookmarkId.present
+          ? data.bookmarkId.value
+          : this.bookmarkId,
+      itemType: data.itemType.present ? data.itemType.value : this.itemType,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      isBookmarked: data.isBookmarked.present
+          ? data.isBookmarked.value
+          : this.isBookmarked,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      isDirty: data.isDirty.present ? data.isDirty.value : this.isDirty,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserBookmarkRow(')
+          ..write('bookmarkId: $bookmarkId, ')
+          ..write('itemType: $itemType, ')
+          ..write('itemId: $itemId, ')
+          ..write('isBookmarked: $isBookmarked, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('isDirty: $isDirty')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    bookmarkId,
+    itemType,
+    itemId,
+    isBookmarked,
+    updatedAt,
+    isDirty,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserBookmarkRow &&
+          other.bookmarkId == this.bookmarkId &&
+          other.itemType == this.itemType &&
+          other.itemId == this.itemId &&
+          other.isBookmarked == this.isBookmarked &&
+          other.updatedAt == this.updatedAt &&
+          other.isDirty == this.isDirty);
+}
+
+class UserBookmarksCompanion extends UpdateCompanion<UserBookmarkRow> {
+  final Value<String> bookmarkId;
+  final Value<String> itemType;
+  final Value<String> itemId;
+  final Value<bool> isBookmarked;
+  final Value<DateTime> updatedAt;
+  final Value<bool> isDirty;
+  final Value<int> rowid;
+  const UserBookmarksCompanion({
+    this.bookmarkId = const Value.absent(),
+    this.itemType = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.isBookmarked = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.isDirty = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserBookmarksCompanion.insert({
+    required String bookmarkId,
+    required String itemType,
+    required String itemId,
+    this.isBookmarked = const Value.absent(),
+    required DateTime updatedAt,
+    this.isDirty = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : bookmarkId = Value(bookmarkId),
+       itemType = Value(itemType),
+       itemId = Value(itemId),
+       updatedAt = Value(updatedAt);
+  static Insertable<UserBookmarkRow> custom({
+    Expression<String>? bookmarkId,
+    Expression<String>? itemType,
+    Expression<String>? itemId,
+    Expression<bool>? isBookmarked,
+    Expression<DateTime>? updatedAt,
+    Expression<bool>? isDirty,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (bookmarkId != null) 'bookmark_id': bookmarkId,
+      if (itemType != null) 'item_type': itemType,
+      if (itemId != null) 'item_id': itemId,
+      if (isBookmarked != null) 'is_bookmarked': isBookmarked,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (isDirty != null) 'is_dirty': isDirty,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserBookmarksCompanion copyWith({
+    Value<String>? bookmarkId,
+    Value<String>? itemType,
+    Value<String>? itemId,
+    Value<bool>? isBookmarked,
+    Value<DateTime>? updatedAt,
+    Value<bool>? isDirty,
+    Value<int>? rowid,
+  }) {
+    return UserBookmarksCompanion(
+      bookmarkId: bookmarkId ?? this.bookmarkId,
+      itemType: itemType ?? this.itemType,
+      itemId: itemId ?? this.itemId,
+      isBookmarked: isBookmarked ?? this.isBookmarked,
+      updatedAt: updatedAt ?? this.updatedAt,
+      isDirty: isDirty ?? this.isDirty,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (bookmarkId.present) {
+      map['bookmark_id'] = Variable<String>(bookmarkId.value);
+    }
+    if (itemType.present) {
+      map['item_type'] = Variable<String>(itemType.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (isBookmarked.present) {
+      map['is_bookmarked'] = Variable<bool>(isBookmarked.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (isDirty.present) {
+      map['is_dirty'] = Variable<bool>(isDirty.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserBookmarksCompanion(')
+          ..write('bookmarkId: $bookmarkId, ')
+          ..write('itemType: $itemType, ')
+          ..write('itemId: $itemId, ')
+          ..write('isBookmarked: $isBookmarked, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('isDirty: $isDirty, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3875,6 +4314,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $UserPreferencesRecordsTable userPreferencesRecords =
       $UserPreferencesRecordsTable(this);
   late final $DailyStudyLogsTable dailyStudyLogs = $DailyStudyLogsTable(this);
+  late final $UserBookmarksTable userBookmarks = $UserBookmarksTable(this);
   late final Index idxWordsLevel = Index(
     'idx_words_level',
     'CREATE INDEX idx_words_level ON words (level)',
@@ -3907,6 +4347,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_daily_study_logs_is_dirty',
     'CREATE INDEX idx_daily_study_logs_is_dirty ON daily_study_logs (is_dirty)',
   );
+  late final Index idxUserBookmarksTypeActive = Index(
+    'idx_user_bookmarks_type_active',
+    'CREATE INDEX idx_user_bookmarks_type_active ON user_bookmarks (item_type, is_bookmarked)',
+  );
+  late final Index idxUserBookmarksIsDirty = Index(
+    'idx_user_bookmarks_is_dirty',
+    'CREATE INDEX idx_user_bookmarks_is_dirty ON user_bookmarks (is_dirty)',
+  );
   late final VocabDao vocabDao = VocabDao(this as AppDatabase);
   late final GrammarDao grammarDao = GrammarDao(this as AppDatabase);
   late final StudyProgressDao studyProgressDao = StudyProgressDao(
@@ -3918,6 +4366,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final UserActivityDao userActivityDao = UserActivityDao(
     this as AppDatabase,
   );
+  late final BookmarkDao bookmarkDao = BookmarkDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3931,6 +4380,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     grammarAttempts,
     userPreferencesRecords,
     dailyStudyLogs,
+    userBookmarks,
     idxWordsLevel,
     idxWordsHeadword,
     idxGrammarCategory,
@@ -3939,6 +4389,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxStudyProgressIsDirty,
     idxGrammarAttemptsIsDirty,
     idxDailyStudyLogsIsDirty,
+    idxUserBookmarksTypeActive,
+    idxUserBookmarksIsDirty,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6824,6 +7276,238 @@ typedef $$DailyStudyLogsTableProcessedTableManager =
       DailyStudyLogRow,
       PrefetchHooks Function()
     >;
+typedef $$UserBookmarksTableCreateCompanionBuilder =
+    UserBookmarksCompanion Function({
+      required String bookmarkId,
+      required String itemType,
+      required String itemId,
+      Value<bool> isBookmarked,
+      required DateTime updatedAt,
+      Value<bool> isDirty,
+      Value<int> rowid,
+    });
+typedef $$UserBookmarksTableUpdateCompanionBuilder =
+    UserBookmarksCompanion Function({
+      Value<String> bookmarkId,
+      Value<String> itemType,
+      Value<String> itemId,
+      Value<bool> isBookmarked,
+      Value<DateTime> updatedAt,
+      Value<bool> isDirty,
+      Value<int> rowid,
+    });
+
+class $$UserBookmarksTableFilterComposer
+    extends Composer<_$AppDatabase, $UserBookmarksTable> {
+  $$UserBookmarksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get bookmarkId => $composableBuilder(
+    column: $table.bookmarkId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemType => $composableBuilder(
+    column: $table.itemType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isBookmarked => $composableBuilder(
+    column: $table.isBookmarked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$UserBookmarksTableOrderingComposer
+    extends Composer<_$AppDatabase, $UserBookmarksTable> {
+  $$UserBookmarksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get bookmarkId => $composableBuilder(
+    column: $table.bookmarkId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemType => $composableBuilder(
+    column: $table.itemType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isBookmarked => $composableBuilder(
+    column: $table.isBookmarked,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDirty => $composableBuilder(
+    column: $table.isDirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$UserBookmarksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UserBookmarksTable> {
+  $$UserBookmarksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get bookmarkId => $composableBuilder(
+    column: $table.bookmarkId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get itemType =>
+      $composableBuilder(column: $table.itemType, builder: (column) => column);
+
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<bool> get isBookmarked => $composableBuilder(
+    column: $table.isBookmarked,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDirty =>
+      $composableBuilder(column: $table.isDirty, builder: (column) => column);
+}
+
+class $$UserBookmarksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UserBookmarksTable,
+          UserBookmarkRow,
+          $$UserBookmarksTableFilterComposer,
+          $$UserBookmarksTableOrderingComposer,
+          $$UserBookmarksTableAnnotationComposer,
+          $$UserBookmarksTableCreateCompanionBuilder,
+          $$UserBookmarksTableUpdateCompanionBuilder,
+          (
+            UserBookmarkRow,
+            BaseReferences<_$AppDatabase, $UserBookmarksTable, UserBookmarkRow>,
+          ),
+          UserBookmarkRow,
+          PrefetchHooks Function()
+        > {
+  $$UserBookmarksTableTableManager(_$AppDatabase db, $UserBookmarksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserBookmarksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserBookmarksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserBookmarksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> bookmarkId = const Value.absent(),
+                Value<String> itemType = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<bool> isBookmarked = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<bool> isDirty = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserBookmarksCompanion(
+                bookmarkId: bookmarkId,
+                itemType: itemType,
+                itemId: itemId,
+                isBookmarked: isBookmarked,
+                updatedAt: updatedAt,
+                isDirty: isDirty,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String bookmarkId,
+                required String itemType,
+                required String itemId,
+                Value<bool> isBookmarked = const Value.absent(),
+                required DateTime updatedAt,
+                Value<bool> isDirty = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserBookmarksCompanion.insert(
+                bookmarkId: bookmarkId,
+                itemType: itemType,
+                itemId: itemId,
+                isBookmarked: isBookmarked,
+                updatedAt: updatedAt,
+                isDirty: isDirty,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserBookmarksTable, UserBookmarkRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $UserBookmarksTable,
+                    UserBookmarkRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$UserBookmarksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UserBookmarksTable,
+      UserBookmarkRow,
+      $$UserBookmarksTableFilterComposer,
+      $$UserBookmarksTableOrderingComposer,
+      $$UserBookmarksTableAnnotationComposer,
+      $$UserBookmarksTableCreateCompanionBuilder,
+      $$UserBookmarksTableUpdateCompanionBuilder,
+      (
+        UserBookmarkRow,
+        BaseReferences<_$AppDatabase, $UserBookmarksTable, UserBookmarkRow>,
+      ),
+      UserBookmarkRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6847,4 +7531,6 @@ class $AppDatabaseManager {
       );
   $$DailyStudyLogsTableTableManager get dailyStudyLogs =>
       $$DailyStudyLogsTableTableManager(_db, _db.dailyStudyLogs);
+  $$UserBookmarksTableTableManager get userBookmarks =>
+      $$UserBookmarksTableTableManager(_db, _db.userBookmarks);
 }

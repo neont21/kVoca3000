@@ -1,5 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:k_voca_3000/data/repositories/bookmark/bookmark_repository.dart';
+import 'package:k_voca_3000/data/repositories/bookmark/bookmark_repository_local.dart';
 import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository.dart';
 import 'package:k_voca_3000/data/repositories/content_sync/content_sync_repository_local.dart';
 import 'package:k_voca_3000/data/repositories/grammar/grammar_repository.dart';
@@ -11,6 +13,7 @@ import 'package:k_voca_3000/data/repositories/user_activity/user_activity_reposi
 import 'package:k_voca_3000/data/repositories/vocab/vocab_repository.dart';
 import 'package:k_voca_3000/data/repositories/vocab/vocab_repository_local.dart';
 import 'package:k_voca_3000/data/services/local/asset_bundle_loader_service.dart';
+import 'package:k_voca_3000/data/services/local/bookmark_local_service.dart';
 import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart';
 import 'package:k_voca_3000/data/services/local/database/app_database.dart';
 import 'package:k_voca_3000/data/services/local/grammar_local_service.dart';
@@ -23,6 +26,7 @@ import 'package:k_voca_3000/data/services/remote/network_status_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_config.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_scheduler_use_case.dart';
 import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
@@ -76,6 +80,14 @@ final Provider<UserActivityLocalService> userActivityLocalServiceProvider =
     Provider<UserActivityLocalService>(
       (ref) => UserActivityLocalService(
         userActivityDao: ref.watch(appDatabaseProvider).userActivityDao,
+      ),
+    );
+
+/// 단어·구문 통합 북마크 로컬 서비스 Provider.
+final Provider<BookmarkLocalService> bookmarkLocalServiceProvider =
+    Provider<BookmarkLocalService>(
+      (ref) => BookmarkLocalService(
+        bookmarkDao: ref.watch(appDatabaseProvider).bookmarkDao,
       ),
     );
 
@@ -171,6 +183,30 @@ final Provider<UserActivityRepository> userActivityRepositoryProvider =
       ),
     );
 
+/// 단어·구문 통합 북마크 Repository Provider.
+final Provider<BookmarkRepository> bookmarkRepositoryProvider =
+    Provider<BookmarkRepository>(
+      (ref) => BookmarkRepositoryLocal(
+        bookmarkLocalService: ref.watch(bookmarkLocalServiceProvider),
+      ),
+    );
+
+/// 활성 단어 북마크 ID 집합을 실시간 전파하는 StreamProvider입니다.
+final StreamProvider<Set<String>> bookmarkedWordIdsStreamProvider =
+    StreamProvider<Set<String>>(
+      (ref) => ref
+          .watch(bookmarkRepositoryProvider)
+          .watchActiveIdsByType(BookmarkItemType.word),
+    );
+
+/// 활성 구문 북마크 ID 집합을 실시간 전파하는 StreamProvider입니다.
+final StreamProvider<Set<String>> bookmarkedSentenceIdsStreamProvider =
+    StreamProvider<Set<String>>(
+      (ref) => ref
+          .watch(bookmarkRepositoryProvider)
+          .watchActiveIdsByType(BookmarkItemType.sentence),
+    );
+
 /// 최근 12주(84일) 일별 학습 기록 변경을 홈 대시보드에 전파하는 반응형 StreamProvider입니다.
 final StreamProvider<Map<String, DailyStudyLog>> recentDailyLogsStreamProvider =
     StreamProvider<Map<String, DailyStudyLog>>((ref) {
@@ -217,6 +253,7 @@ final Provider<SyncUserDataUseCase> syncUserDataUseCaseProvider =
         studyProgressRepository: ref.watch(studyProgressRepositoryProvider),
         grammarRepository: ref.watch(grammarRepositoryProvider),
         userActivityRepository: ref.watch(userActivityRepositoryProvider),
+        bookmarkRepository: ref.watch(bookmarkRepositoryProvider),
         syncService: ref.watch(syncServiceProvider),
       ),
     );

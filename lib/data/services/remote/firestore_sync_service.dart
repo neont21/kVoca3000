@@ -3,6 +3,7 @@ import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/utils/app_exception.dart';
 
@@ -252,6 +253,60 @@ final class FirestoreSyncService implements SyncService {
   }
 
   @override
+  Future<void> pushBookmarks({
+    required String userId,
+    required List<UserBookmark> dirtyBookmarks,
+  }) async {
+    if (dirtyBookmarks.isEmpty) {
+      return;
+    }
+    await _guardFirestore(() async {
+      final collection = _userRoot(userId).collection('bookmarks');
+      for (
+        var offset = 0;
+        offset < dirtyBookmarks.length;
+        offset += _firestoreBatchChunkSize
+      ) {
+        final chunk = dirtyBookmarks
+            .skip(offset)
+            .take(_firestoreBatchChunkSize);
+        final batch = _firestore.batch();
+        for (final bookmark in chunk) {
+          batch.set(collection.doc(bookmark.bookmarkId), <String, Object?>{
+            'bookmarkId': bookmark.bookmarkId,
+            'itemType': bookmark.itemType.name,
+            'itemId': bookmark.itemId,
+            'isBookmarked': bookmark.isBookmarked,
+            'updatedAt': bookmark.updatedAt.toUtc().toIso8601String(),
+          });
+        }
+        await batch.commit();
+      }
+    });
+  }
+
+  @override
+  Future<List<UserBookmark>> pullBookmarks({required String userId}) async {
+    return _guardFirestore(() async {
+      final snapshot = await _userRoot(userId).collection('bookmarks').get();
+      return snapshot.docs
+          .map((doc) {
+            final data = doc.data();
+            return UserBookmark(
+              itemType: BookmarkItemType.values.byName(
+                data['itemType'] as String,
+              ),
+              itemId: data['itemId'] as String,
+              isBookmarked: data['isBookmarked'] as bool,
+              updatedAt: DateTime.parse(data['updatedAt'] as String).toUtc(),
+              isDirty: false,
+            );
+          })
+          .toList(growable: false);
+    });
+  }
+
+  @override
   Future<void> deleteAllUserData({required String userId}) async {
     await _guardFirestore(() async {
       final userRoot = _userRoot(userId);
@@ -259,6 +314,7 @@ final class FirestoreSyncService implements SyncService {
         'studyProgress',
         'grammarAttempts',
         'dailyLogs',
+        'bookmarks',
       ]) {
         await _deleteCollectionInChunks(userRoot.collection(collectionName));
       }

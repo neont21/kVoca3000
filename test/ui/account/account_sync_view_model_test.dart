@@ -10,6 +10,7 @@ import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
+import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
 import 'package:k_voca_3000/ui/account/view_models/account_sync_view_model.dart';
 import 'package:k_voca_3000/utils/app_exception.dart';
@@ -138,6 +139,16 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
       const <DailyStudyLog>[];
+
+  @override
+  Future<void> pushBookmarks({
+    required String userId,
+    required List<UserBookmark> dirtyBookmarks,
+  }) async {}
+
+  @override
+  Future<List<UserBookmark>> pullBookmarks({required String userId}) async =>
+      const <UserBookmark>[];
 
   @override
   Future<void> deleteAllUserData({required String userId}) async {
