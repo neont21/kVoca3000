@@ -82,6 +82,7 @@ final class _KVocaAppState extends ConsumerState<KVocaApp> {
 
     return MaterialApp.router(
       title: '케이보카 3000',
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       routerConfig: router,
