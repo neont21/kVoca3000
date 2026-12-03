@@ -118,11 +118,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(secondHeadword), findsOneWidget);
 
-    // 두 번째 단어에서 오답 선택 -> 오답 피드백 및 '오답 복습 (1)' 칩 반영
+    // 두 번째 단어에서 오답 선택 -> 오답 피드백 표시
     await tester.tap(find.text(wrongMeaningForSecond));
     await tester.pumpAndSettle();
     expect(find.text('오답입니다! 다시 학습 대상에 등록되었습니다.'), findsOneWidget);
-    expect(find.text('오답 복습 (1)'), findsOneWidget);
 
     await tester.tap(find.text('다음 단어'));
     await tester.pumpAndSettle();
@@ -130,8 +129,13 @@ void main() {
     expect(find.text('이번 학습 세션을 마쳤습니다!'), findsOneWidget);
     expect(find.text('자유 복습 계속하기'), findsOneWidget);
 
-    // '오답 복습 (1)' 칩 탭 -> 틀렸던 단어만 단독 로드됨
+    // 학습 필터 바텀시트에서 '오답 복습 (1)' 활성화 -> 틀렸던 단어만 단독 로드됨
+    await tester.tap(find.text('학습 필터'));
+    await tester.pumpAndSettle();
+    expect(find.text('오답 복습 (1)'), findsOneWidget);
     await tester.tap(find.text('오답 복습 (1)'));
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.text('단어 학습 필터'))).pop();
     await tester.pumpAndSettle();
     expect(find.text(secondHeadword), findsOneWidget);
   });
@@ -167,9 +171,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // 확실한 단어 숨기기 칩 활성화 + 4지선다 퀴즈 전환
+    // 학습 필터 바텀시트에서 확실한 단어 숨기기 활성화 후 닫고 4지선다 퀴즈 전환
+    await tester.tap(find.text('학습 필터'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('확실한 단어 숨기기'));
     await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.text('단어 학습 필터'))).pop();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('4지선다 퀴즈'));
     await tester.pumpAndSettle();
 
@@ -178,12 +187,12 @@ void main() {
     final secondHeadword = isActFirst ? 'compose' : 'act';
     final secondMeaning = isActFirst ? '구성하다' : '행동하다';
 
-    // 첫 단어를 정답 + '확실함'으로 평가 -> 제외 카운트 (1) 반영
+    // 첫 단어를 정답 + '확실함'으로 평가 -> 상단 요약 바에 제외 카운트 (1) 반영
     await tester.tap(find.text(firstMeaning));
     await tester.pumpAndSettle();
     await tester.tap(find.text('확실함'));
     await tester.pumpAndSettle();
-    expect(find.text('확실한 단어 숨기기 (1)'), findsOneWidget);
+    expect(find.textContaining('확실함 숨김 (1)'), findsOneWidget);
 
     // 두 번째 단어를 정답 + '보통'으로 평가 -> 세션 완료 후 자유 복습 시 두 번째 단어만 재출제됨
     await tester.tap(find.text(secondMeaning));

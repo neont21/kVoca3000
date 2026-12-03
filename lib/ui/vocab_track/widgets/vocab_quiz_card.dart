@@ -1,5 +1,6 @@
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
@@ -52,9 +53,18 @@ final class VocabQuizCard extends StatelessWidget {
         selectedOptionIndex! < options.length &&
         options[selectedOptionIndex!].isCorrect;
 
+    final windowSize = MediaQuery.sizeOf(context);
+    // 하단 NavigationBar가 세로 공간을 차지하는 좁고 짧은 창(접힌 폴더블 커버 등)에서만
+    // 컴팩트 여백을 적용하고, 좌측 NavigationRail을 쓰는 펼친 폴더블·일반 폰에서는 여유 여백을 유지합니다.
+    final isCompactHeight =
+        windowSize.width < AdaptiveBreakpoints.medium &&
+        windowSize.height < AdaptiveBreakpoints.compactHeight;
+
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(AppDimensions.spacingExtraLarge),
+        padding: isCompactHeight
+            ? AppDimensions.cardPadding
+            : AppDimensions.studyCardPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -80,7 +90,11 @@ final class VocabQuizCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: AppDimensions.spacingLarge),
+            SizedBox(
+              height: isCompactHeight
+                  ? AppDimensions.spacingSmall
+                  : AppDimensions.spacingLarge,
+            ),
             Text(
               card.word.headword,
               style: textTheme.headlineMedium,
@@ -97,13 +111,18 @@ final class VocabQuizCard extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ],
-            const SizedBox(height: AppDimensions.spacingLarge),
+            SizedBox(
+              height: isCompactHeight
+                  ? AppDimensions.spacingMedium
+                  : AppDimensions.spacingLarge,
+            ),
             for (var index = 0; index < options.length; index++) ...<Widget>[
               _QuizOptionButton(
                 index: index,
                 option: options[index],
                 hasAnswered: hasAnswered,
                 isSelected: selectedOptionIndex == index,
+                isCompactHeight: isCompactHeight,
                 onTap: hasAnswered ? null : () => onSelectOption(index),
               ),
               if (index < options.length - 1)
@@ -197,6 +216,7 @@ final class _QuizOptionButton extends StatelessWidget {
     required this.option,
     required this.hasAnswered,
     required this.isSelected,
+    required this.isCompactHeight,
     required this.onTap,
   });
 
@@ -204,6 +224,7 @@ final class _QuizOptionButton extends StatelessWidget {
   final VocabQuizOption option;
   final bool hasAnswered;
   final bool isSelected;
+  final bool isCompactHeight;
   final VoidCallback? onTap;
 
   @override
@@ -247,9 +268,11 @@ final class _QuizOptionButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(
+          padding: EdgeInsets.symmetric(
             horizontal: AppDimensions.spacingMedium,
-            vertical: AppDimensions.spacingMedium,
+            vertical: isCompactHeight
+                ? AppDimensions.spacingSmall
+                : AppDimensions.spacingMedium,
           ),
           child: Row(
             children: <Widget>[
@@ -261,7 +284,11 @@ final class _QuizOptionButton extends StatelessWidget {
               Expanded(
                 child: Text(
                   option.label,
-                  style: textTheme.bodyLarge?.copyWith(color: foregroundColor),
+                  style:
+                      (isCompactHeight
+                              ? textTheme.bodyMedium
+                              : textTheme.bodyLarge)
+                          ?.copyWith(color: foregroundColor),
                 ),
               ),
               if (trailingIcon != null) ...<Widget>[

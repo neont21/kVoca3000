@@ -5,6 +5,7 @@ import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
+import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
@@ -66,9 +67,10 @@ final class _VocabTrackBody extends ConsumerWidget {
     final notifier = ref.read(vocabTrackViewModelProvider.notifier);
     final currentCard = session.currentCard;
 
-    return Padding(
-      padding: AppDimensions.screenPadding,
-      child: Column(
+    return AdaptiveContentContainer(
+      child: Padding(
+        padding: AppDimensions.screenPadding,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           LevelFilterBar(
@@ -82,7 +84,7 @@ final class _VocabTrackBody extends ConsumerWidget {
             excludedWordCount: session.excludedWordCount,
             onToggleHideMastered: notifier.toggleHideMasteredWords,
           ),
-          const SizedBox(height: AppDimensions.spacingMedium),
+          const SizedBox(height: AppDimensions.spacingSmall),
           SegmentedButton<VocabStudyMode>(
             segments: const <ButtonSegment<VocabStudyMode>>[
               ButtonSegment<VocabStudyMode>(
@@ -103,7 +105,7 @@ final class _VocabTrackBody extends ConsumerWidget {
               }
             },
           ),
-          const SizedBox(height: AppDimensions.spacingMedium),
+          const SizedBox(height: AppDimensions.spacingSmall),
           if (currentCard == null)
             Expanded(
               child: EmptyStateView(
@@ -119,7 +121,7 @@ final class _VocabTrackBody extends ConsumerWidget {
                   ? 0
                   : session.currentIndex / session.queue.length,
             ),
-            const SizedBox(height: AppDimensions.spacingLarge),
+            const SizedBox(height: AppDimensions.spacingSmall),
             Expanded(
               child: SingleChildScrollView(
                 child: Builder(
@@ -197,6 +199,7 @@ final class _VocabTrackBody extends ConsumerWidget {
             },
           ],
         ],
+      ),
       ),
     );
   }
