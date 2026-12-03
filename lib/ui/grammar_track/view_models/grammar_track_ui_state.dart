@@ -70,6 +70,29 @@ final class QuizWordToken {
   final int? chunkIndex;
 }
 
+/// 단일 문법 카테고리의 완료·전체·오답 문장 수 요약 모델입니다.
+@immutable
+final class GrammarCategoryProgress {
+  /// [GrammarCategoryProgress] 인스턴스를 생성합니다.
+  const GrammarCategoryProgress({
+    required this.totalCount,
+    required this.masteredCount,
+    required this.wrongCount,
+  });
+
+  /// 해당 카테고리의 끊어 읽기 퀴즈 대상 전체 문장 수.
+  final int totalCount;
+
+  /// 최근 풀이에서 정답으로 완료한 문장 수.
+  final int masteredCount;
+
+  /// 최근 풀이가 오답으로 남아 있는 미해결 문장 수.
+  final int wrongCount;
+
+  /// 카테고리 완료 비율 (`0.0 ~ 1.0`).
+  double get masteryRatio => totalCount == 0 ? 0 : masteredCount / totalCount;
+}
+
 /// Track 2 단어 연계 구문·문법 끊어 읽기 퀴즈 화면의 불변 상태 스냅샷입니다.
 @immutable
 final class GrammarTrackUiState {
@@ -87,6 +110,8 @@ final class GrammarTrackUiState {
     required this.mistakeExplanations,
     required this.masteredCount,
     required this.totalSentenceCount,
+    this.categoryProgress =
+        const <GrammarCategory, GrammarCategoryProgress>{},
   });
 
   /// 현재 선택된 문법 카테고리 필터 (전체 8대 카테고리 기본 선택).
@@ -125,6 +150,9 @@ final class GrammarTrackUiState {
   /// 선택 카테고리 내 끊어 읽기 퀴즈 대상 전체 문장 수.
   final int totalSentenceCount;
 
+  /// 8대 문법 카테고리별 전체·완료·오답 문장 수 요약 (4단계 로드맵 필터 시트용).
+  final Map<GrammarCategory, GrammarCategoryProgress> categoryProgress;
+
   /// 현재 표시 중인 추천 구문 항목. 목록이 비었으면 `null`입니다.
   RecommendedGrammarSentence? get currentItem =>
       currentIndex < recommendations.length
@@ -155,6 +183,7 @@ final class GrammarTrackUiState {
     List<ChunkMistakeExplanation>? mistakeExplanations,
     int? masteredCount,
     int? totalSentenceCount,
+    Map<GrammarCategory, GrammarCategoryProgress>? categoryProgress,
   }) {
     return GrammarTrackUiState(
       selectedCategories: selectedCategories ?? this.selectedCategories,
@@ -169,6 +198,7 @@ final class GrammarTrackUiState {
       mistakeExplanations: mistakeExplanations ?? this.mistakeExplanations,
       masteredCount: masteredCount ?? this.masteredCount,
       totalSentenceCount: totalSentenceCount ?? this.totalSentenceCount,
+      categoryProgress: categoryProgress ?? this.categoryProgress,
     );
   }
 }

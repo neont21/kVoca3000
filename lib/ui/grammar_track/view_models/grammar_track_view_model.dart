@@ -186,6 +186,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
       _ => currentState.wrongSentenceCount,
     };
 
+    final updatedCategoryProgress = await _loadCategoryProgress();
     state = AsyncValue.data(
       currentState.copyWith(
         quizFeedback: isAllCorrect
@@ -196,6 +197,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
             ? currentState.masteredCount + 1
             : currentState.masteredCount,
         wrongSentenceCount: nextWrongCount,
+        categoryProgress: updatedCategoryProgress,
       ),
     );
   }
@@ -379,6 +381,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
     final initialWordTokens = activeQueue.isEmpty
         ? const <QuizWordToken>[]
         : _tokenizeSentenceForQuiz(activeQueue.first.sentence);
+    final categoryProgress = await _loadCategoryProgress();
 
     return GrammarTrackUiState(
       selectedCategories: Set<GrammarCategory>.unmodifiable(categories),
@@ -393,6 +396,63 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
       mistakeExplanations: const <ChunkMistakeExplanation>[],
       masteredCount: masteredCount,
       totalSentenceCount: chunkedItems.length,
+      categoryProgress: categoryProgress,
+    );
+  }
+
+  /// 8대 문법 카테고리 전체의 완료·오답 진도를 집계해 4단계 로드맵 필터 시트에 제공합니다.
+  Future<Map<GrammarCategory, GrammarCategoryProgress>>
+  _loadCategoryProgress() async {
+    final grammarRepository = ref.read(grammarRepositoryProvider);
+    final sentencesResult = await grammarRepository.getSentencesByCategories(
+      const <GrammarCategory>{},
+    );
+    final attemptsResult = await grammarRepository.getAllAttemptsBySentenceId();
+
+    final allSentences = switch (sentencesResult) {
+      Ok(:final value) => value,
+      Error() => const <GrammarSentence>[],
+    };
+    final attemptsById = switch (attemptsResult) {
+      Ok(:final value) => value,
+      Error() => const <String, GrammarAttempt>{},
+    };
+
+    final totalCounts = <GrammarCategory, int>{
+      for (final category in GrammarCategory.values) category: 0,
+    };
+    final masteredCounts = <GrammarCategory, int>{
+      for (final category in GrammarCategory.values) category: 0,
+    };
+    final wrongCounts = <GrammarCategory, int>{
+      for (final category in GrammarCategory.values) category: 0,
+    };
+
+    for (final sentence in allSentences) {
+      if (sentence.chunks.isEmpty) {
+        continue;
+      }
+      final category = sentence.grammarCategory;
+      totalCounts[category] = (totalCounts[category] ?? 0) + 1;
+      final attempt = attemptsById[sentence.id];
+      if (attempt != null) {
+        if (attempt.isCorrect) {
+          masteredCounts[category] = (masteredCounts[category] ?? 0) + 1;
+        } else {
+          wrongCounts[category] = (wrongCounts[category] ?? 0) + 1;
+        }
+      }
+    }
+
+    return Map<GrammarCategory, GrammarCategoryProgress>.unmodifiable(
+      <GrammarCategory, GrammarCategoryProgress>{
+        for (final category in GrammarCategory.values)
+          category: GrammarCategoryProgress(
+            totalCount: totalCounts[category] ?? 0,
+            masteredCount: masteredCounts[category] ?? 0,
+            wrongCount: wrongCounts[category] ?? 0,
+          ),
+      },
     );
   }
 
