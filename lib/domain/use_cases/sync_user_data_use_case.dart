@@ -90,6 +90,70 @@ final class SyncUserDataUseCase {
 
   static const String _allHistoryMinDateKey = '2000-01-01';
 
+  /// 로컬 사용자 데이터 5개 테이블 중 클라우드에 미반영된 변경 사항(`isDirty`)이 존재하는지 확인합니다.
+  ///
+  /// 백그라운드 자동 백업 시 불필요한 Firestore 읽기를 방지하기 위해
+  /// 하나라도 미동기화 레코드가 발견되면 즉시 `true`를 반환합니다.
+  Future<Result<bool>> hasPendingLocalChanges() async {
+    try {
+      final dirtyProgressResult = await _studyProgressRepository
+          .getDirtyProgress();
+      switch (dirtyProgressResult) {
+        case Ok(:final value):
+          if (value.isNotEmpty) {
+            return const Result.ok(true);
+          }
+        case Error(:final error):
+          throw error;
+      }
+
+      final dirtyAttemptsResult = await _grammarRepository.getDirtyAttempts();
+      switch (dirtyAttemptsResult) {
+        case Ok(:final value):
+          if (value.isNotEmpty) {
+            return const Result.ok(true);
+          }
+        case Error(:final error):
+          throw error;
+      }
+
+      final preferencesResult = await _userActivityRepository.getPreferences();
+      switch (preferencesResult) {
+        case Ok(:final value):
+          if (value.isDirty) {
+            return const Result.ok(true);
+          }
+        case Error(:final error):
+          throw error;
+      }
+
+      final dirtyLogsResult = await _userActivityRepository.getDirtyDailyLogs();
+      switch (dirtyLogsResult) {
+        case Ok(:final value):
+          if (value.isNotEmpty) {
+            return const Result.ok(true);
+          }
+        case Error(:final error):
+          throw error;
+      }
+
+      final dirtyBookmarksResult = await _bookmarkRepository
+          .getDirtyBookmarks();
+      switch (dirtyBookmarksResult) {
+        case Ok(:final value):
+          if (value.isNotEmpty) {
+            return const Result.ok(true);
+          }
+        case Error(:final error):
+          throw error;
+      }
+
+      return const Result.ok(false);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
   /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록·북마크)를 양방향 동기화합니다.
   Future<Result<SyncSummary>> execute({required String userId}) async {
     try {

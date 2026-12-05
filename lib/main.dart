@@ -35,10 +35,43 @@ final class KVocaApp extends ConsumerStatefulWidget {
 }
 
 final class _KVocaAppState extends ConsumerState<KVocaApp> {
+  late final AppLifecycleListener _lifecycleListener;
+
   @override
   void initState() {
     super.initState();
+    _lifecycleListener = AppLifecycleListener(
+      onHide: _syncPendingChangesInBackground,
+      onPause: _syncPendingChangesInBackground,
+    );
     unawaited(_syncRemoteBundleInBackground());
+    unawaited(_syncUserDataOnAppStart());
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    super.dispose();
+  }
+
+  Future<void> _syncUserDataOnAppStart() async {
+    final summary = await ref
+        .read(autoSyncCoordinatorProvider)
+        .syncOnAppStart();
+    if (!mounted || summary == null || summary.totalSyncedRecords == 0) {
+      return;
+    }
+    _invalidateLearningTabs();
+  }
+
+  void _syncPendingChangesInBackground() {
+    unawaited(ref.read(autoSyncCoordinatorProvider).syncIfPending());
+  }
+
+  void _invalidateLearningTabs() {
+    ref.invalidate(homeViewModelProvider);
+    ref.invalidate(vocabTrackViewModelProvider);
+    ref.invalidate(grammarTrackViewModelProvider);
   }
 
   Future<void> _syncRemoteBundleInBackground() async {
@@ -74,9 +107,7 @@ final class _KVocaAppState extends ConsumerState<KVocaApp> {
               .showNotice(updateNotice);
         }
         // 원격에서 상위 번들이 적용된 경우에만 학습 탭 ViewModel을 무효화해 즉시 반영합니다.
-        ref.invalidate(homeViewModelProvider);
-        ref.invalidate(vocabTrackViewModelProvider);
-        ref.invalidate(grammarTrackViewModelProvider);
+        _invalidateLearningTabs();
       case Ok(value: null):
         break;
       case Error():

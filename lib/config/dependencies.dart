@@ -29,6 +29,7 @@ import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_config.dart';
+import 'package:k_voca_3000/domain/use_cases/auto_sync_coordinator.dart';
 import 'package:k_voca_3000/domain/use_cases/fsrs_scheduler_use_case.dart';
 import 'package:k_voca_3000/domain/use_cases/recommend_grammar_sentences_use_case.dart';
 import 'package:k_voca_3000/domain/use_cases/sync_user_data_use_case.dart';
@@ -263,3 +264,15 @@ final Provider<SyncUserDataUseCase> syncUserDataUseCaseProvider =
         syncService: ref.watch(syncServiceProvider),
       ),
     );
+
+/// 로그인 사용자의 앱 시작 자동 Pull 및 학습·백그라운드 자동 백업 코디네이터 Provider.
+final Provider<AutoSyncCoordinator> autoSyncCoordinatorProvider =
+    Provider<AutoSyncCoordinator>((ref) {
+      final coordinator = AutoSyncCoordinator(
+        authService: ref.watch(authServiceProvider),
+        networkStatusService: ref.watch(networkStatusServiceProvider),
+        syncUserDataUseCase: ref.watch(syncUserDataUseCaseProvider),
+      );
+      ref.onDispose(coordinator.dispose);
+      return coordinator;
+    });

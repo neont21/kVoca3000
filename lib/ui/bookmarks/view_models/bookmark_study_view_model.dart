@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -277,6 +278,7 @@ final class BookmarkStudyViewModel extends AsyncNotifier<BookmarkStudyUiState> {
         // 학습 진도는 저장 완료되었으므로 일일 로그 실패가 세션을 중단하지 않도록 합니다.
         break;
     }
+    ref.read(autoSyncCoordinatorProvider).scheduleDebouncedBackup();
   }
 
   void _advanceToNextCard(BookmarkStudyUiState current) {
@@ -305,6 +307,9 @@ final class BookmarkStudyViewModel extends AsyncNotifier<BookmarkStudyUiState> {
         completedCount: current.completedCount + 1,
       ),
     );
+    if (nextCard == null) {
+      unawaited(ref.read(autoSyncCoordinatorProvider).syncIfPending());
+    }
   }
 
   Future<GrammarSentence?> _loadExampleSentence(String? sentenceId) async {

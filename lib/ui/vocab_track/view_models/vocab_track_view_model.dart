@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -308,6 +309,7 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
             // 일별 활동 로그 기록 실패는 핵심 진도 저장을 막지 않습니다.
             break;
         }
+        ref.read(autoSyncCoordinatorProvider).scheduleDebouncedBackup();
         return true;
       case Error(:final error, :final stackTrace):
         state = AsyncValue.error(error, stackTrace ?? StackTrace.current);
@@ -372,6 +374,9 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
         clearSelectedOption: true,
       ),
     );
+    if (nextCard == null) {
+      unawaited(ref.read(autoSyncCoordinatorProvider).syncIfPending());
+    }
   }
 
   Future<VocabTrackUiState> _buildSession({

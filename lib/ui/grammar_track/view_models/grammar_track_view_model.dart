@@ -307,6 +307,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
             // 일별 활동 로그 기록 실패는 핵심 구문 풀이 저장을 막지 않습니다.
             break;
         }
+        ref.read(autoSyncCoordinatorProvider).scheduleDebouncedBackup();
         return true;
       case Error(:final error, :final stackTrace):
         state = AsyncValue.error(error, stackTrace ?? StackTrace.current);

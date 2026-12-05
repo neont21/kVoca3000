@@ -75,6 +75,7 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
       clearStatusMessage: true,
       clearErrorMessage: true,
     );
+    ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
     final syncResult = await ref
         .read(syncUserDataUseCaseProvider)
@@ -124,6 +125,7 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
       clearStatusMessage: true,
       clearErrorMessage: true,
     );
+    ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
     final syncUseCase = ref.read(syncUserDataUseCaseProvider);
     final syncResult = await syncUseCase.execute(userId: activeUser.userId);
@@ -174,6 +176,7 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
       clearStatusMessage: true,
       clearErrorMessage: true,
     );
+    ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
     final syncUseCase = ref.read(syncUserDataUseCaseProvider);
     final remoteDeleteResult = await syncUseCase.deleteAllRemoteUserData(
