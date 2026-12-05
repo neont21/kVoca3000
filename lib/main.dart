@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:k_voca_3000/config/app_licenses.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/firebase_options.dart';
 import 'package:k_voca_3000/routing/app_router.dart';
@@ -16,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 /// 케이보카 3000 애플리케이션 진입점입니다.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  AppLicenses.registerDataLicenses();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const ProviderScope(child: KVocaApp()));
 }
