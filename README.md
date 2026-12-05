@@ -1,6 +1,7 @@
 # 케이보카 3000 (K-Voca 3000)
 
 [![CI](https://github.com/neont21/kVoca3000/actions/workflows/ci.yml/badge.svg)](https://github.com/neont21/kVoca3000/actions/workflows/ci.yml)
+[![App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6842353485)
 [![Web App](https://img.shields.io/badge/Web_App-kvoca3000.neonsigntrap.com-2563EB?logo=googlechrome&logoColor=white)](https://kvoca3000.neonsigntrap.com)
 [![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.13+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
@@ -9,7 +10,7 @@
 
 [2022 개정 영어과 교육과정](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&lev=0&boardSeq=93458) \[별표 3\] 기본 어휘 목록(3,000단어)과 [별표 4] 언어 형식을 바탕으로, 영단어 암기와 구문·문법 학습을 함께 진행하는 오프라인 우선 Flutter 앱입니다.
 
-> 별도 설치 없이 [웹 버전](https://kvoca3000.neonsigntrap.com)에서 바로 체험해 볼 수 있습니다.
+> [App Store(iOS · iPadOS)](https://apps.apple.com/app/id6842353485)에서 설치하거나, 별도 설치 없이 [웹 버전](https://kvoca3000.neonsigntrap.com)에서 바로 체험해 볼 수 있습니다.
 
 ## 미리보기
 
