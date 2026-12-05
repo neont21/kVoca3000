@@ -1,0 +1,47 @@
+name: Deploy Web to Firebase Hosting
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # 프로덕션 배포 도중 중단되면 불완전한 상태가 될 수 있으므로 진행 중인 배포는 취소하지 않습니다.
+  group: deploy-web
+  cancel-in-progress: false
+
+jobs:
+  deploy-firebase-hosting:
+    name: Build & Deploy Flutter Web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: '.fvmrc'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run static analysis
+        run: flutter analyze
+
+      - name: Build Flutter Web release
+        run: flutter build web --release
+
+      - name: Deploy to Firebase Hosting (live)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_K_VOCA_3000 }}
+          channelId: live
+          projectId: k-voca-3000
