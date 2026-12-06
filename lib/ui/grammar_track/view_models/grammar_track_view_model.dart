@@ -207,6 +207,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
   /// 오답 복습 모드에서 현재 문장을 정답으로 졸업한 경우 목록에서 즉시 제외하며,
   /// 남은 오답 문장이 없으면 빈 상태('오답 복습할 구문이 없습니다')로 전환합니다.
   void moveToNextSentence() {
+    unawaited(ref.read(ttsServiceProvider).stop());
     final currentState = state.value;
     if (currentState == null || currentState.recommendations.isEmpty) {
       return;

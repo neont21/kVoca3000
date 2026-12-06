@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
@@ -251,6 +253,10 @@ final class _VocabListBody extends ConsumerWidget {
               itemId: item.word.id,
               isBookmarked: nextValue,
             ),
+        onSpeakText: (ref.read(ttsAvailabilityProvider).value ?? false)
+            ? (text) => unawaited(ref.read(ttsServiceProvider).speak(text))
+            : null,
+        onStopSpeech: () => unawaited(ref.read(ttsServiceProvider).stop()),
       ),
     );
   }

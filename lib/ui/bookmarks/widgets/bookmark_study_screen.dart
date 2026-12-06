@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
@@ -110,23 +112,35 @@ final class _BookmarkStudyBody extends ConsumerWidget {
             const SizedBox(height: AppDimensions.spacingLarge),
             Expanded(
               child: SingleChildScrollView(
-                child: switch (studyMode) {
-                  VocabStudyMode.flashcard => VocabFlashcard(
-                    card: currentCard,
-                    isRevealed: session.isRevealed,
-                    onReveal: notifier.revealAnswer,
-                    isBookmarked: isBookmarked,
-                    onToggleBookmark: toggleBookmark,
-                  ),
-                  VocabStudyMode.multipleChoice => VocabQuizCard(
-                    card: currentCard,
-                    options: session.quizOptions,
-                    selectedOptionIndex: session.selectedOptionIndex,
-                    onSelectOption: notifier.selectQuizOption,
-                    isBookmarked: isBookmarked,
-                    onToggleBookmark: toggleBookmark,
-                  ),
-                },
+                child: Builder(
+                  builder: (cardContext) {
+                    final isTtsAvailable =
+                        ref.watch(ttsAvailabilityProvider).value ?? false;
+                    final ValueChanged<String>? onSpeakText = isTtsAvailable
+                        ? (text) =>
+                              unawaited(ref.read(ttsServiceProvider).speak(text))
+                        : null;
+                    return switch (studyMode) {
+                      VocabStudyMode.flashcard => VocabFlashcard(
+                        card: currentCard,
+                        isRevealed: session.isRevealed,
+                        onReveal: notifier.revealAnswer,
+                        isBookmarked: isBookmarked,
+                        onToggleBookmark: toggleBookmark,
+                        onSpeakText: onSpeakText,
+                      ),
+                      VocabStudyMode.multipleChoice => VocabQuizCard(
+                        card: currentCard,
+                        options: session.quizOptions,
+                        selectedOptionIndex: session.selectedOptionIndex,
+                        onSelectOption: notifier.selectQuizOption,
+                        isBookmarked: isBookmarked,
+                        onToggleBookmark: toggleBookmark,
+                        onSpeakText: onSpeakText,
+                      ),
+                    };
+                  },
+                ),
               ),
             ),
             const SizedBox(height: AppDimensions.spacingLarge),

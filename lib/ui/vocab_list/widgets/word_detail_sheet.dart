@@ -4,6 +4,7 @@ import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
+import 'package:k_voca_3000/ui/core/ui/pronunciation_button.dart';
 import 'package:k_voca_3000/ui/vocab_list/view_models/vocab_list_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_list/widgets/mastery_status_badge.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +19,8 @@ final class WordDetailSheet extends StatefulWidget {
     required this.onUpdateMastery,
     this.initialIsBookmarked = false,
     this.onToggleBookmark,
+    this.onSpeakText,
+    this.onStopSpeech,
   });
 
   /// 시트를 열 때 전달된 단어 항목.
@@ -40,6 +43,12 @@ final class WordDetailSheet extends StatefulWidget {
   /// 북마크 토글 시 호출할 비동기 콜백.
   final Future<void> Function(bool nextValue)? onToggleBookmark;
 
+  /// 표제어·예문 발음 재생 콜백 (`null`이면 TTS 미지원으로 간주해 버튼을 숨깁니다).
+  final ValueChanged<String>? onSpeakText;
+
+  /// 시트가 닫힐 때 진행 중인 발음 재생을 중단하는 콜백.
+  final VoidCallback? onStopSpeech;
+
   @override
   State<WordDetailSheet> createState() => _WordDetailSheetState();
 }
@@ -57,6 +66,12 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
     _item = widget.initialItem;
     _isBookmarked = widget.initialIsBookmarked;
     _fetchExample();
+  }
+
+  @override
+  void dispose() {
+    widget.onStopSpeech?.call();
+    super.dispose();
   }
 
   Future<void> _fetchExample() async {
@@ -141,7 +156,19 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
               ],
             ),
             const SizedBox(height: AppDimensions.spacingMedium),
-            Text(word.headword, style: textTheme.displaySmall),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Expanded(
+                  child: Text(word.headword, style: textTheme.displaySmall),
+                ),
+                if (widget.onSpeakText != null)
+                  PronunciationButton(
+                    onPressed: () => widget.onSpeakText!(word.headword),
+                    semanticLabel: '${word.headword} 발음 듣기',
+                  ),
+              ],
+            ),
             if (word.phoneticIpa != null &&
                 word.phoneticIpa!.isNotEmpty) ...<Widget>[
               const SizedBox(height: AppDimensions.spacingExtraSmall),
@@ -207,11 +234,25 @@ final class _WordDetailSheetState extends State<WordDetailSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(
-                      _exampleSentence!.englishText,
-                      style: textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            _exampleSentence!.englishText,
+                            style: textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        if (widget.onSpeakText != null)
+                          PronunciationButton(
+                            onPressed: () => widget.onSpeakText!(
+                              _exampleSentence!.englishText,
+                            ),
+                            semanticLabel: '예문 발음 듣기',
+                          ),
+                      ],
                     ),
                     const SizedBox(height: AppDimensions.spacingExtraSmall),
                     Text(

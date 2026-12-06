@@ -46,6 +46,7 @@ final class _KVocaAppState extends ConsumerState<KVocaApp> {
     );
     unawaited(_syncRemoteBundleInBackground());
     unawaited(_syncUserDataOnAppStart());
+    ref.read(ttsAvailabilityProvider);
   }
 
   @override

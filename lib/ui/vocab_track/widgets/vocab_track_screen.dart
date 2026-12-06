@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
@@ -134,6 +136,12 @@ final class _VocabTrackBody extends ConsumerWidget {
                     final isBookmarked = bookmarkedIds.contains(
                       currentCard.word.id,
                     );
+                    final isTtsAvailable =
+                        ref.watch(ttsAvailabilityProvider).value ?? false;
+                    final ValueChanged<String>? onSpeakText = isTtsAvailable
+                        ? (text) =>
+                              unawaited(ref.read(ttsServiceProvider).speak(text))
+                        : null;
                     Future<void> toggleBookmark() => ref
                         .read(bookmarkRepositoryProvider)
                         .setBookmarked(
@@ -148,6 +156,7 @@ final class _VocabTrackBody extends ConsumerWidget {
                         onReveal: notifier.revealAnswer,
                         isBookmarked: isBookmarked,
                         onToggleBookmark: toggleBookmark,
+                        onSpeakText: onSpeakText,
                       ),
                       VocabStudyMode.multipleChoice => VocabQuizCard(
                         card: currentCard,
@@ -156,6 +165,7 @@ final class _VocabTrackBody extends ConsumerWidget {
                         onSelectOption: notifier.selectQuizOption,
                         isBookmarked: isBookmarked,
                         onToggleBookmark: toggleBookmark,
+                        onSpeakText: onSpeakText,
                       ),
                     };
                   },

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
@@ -191,6 +193,11 @@ final class _GrammarTrackBody extends ConsumerWidget {
                     onToggleWord: notifier.toggleWordAssignment,
                     onReset: notifier.resetQuizAssignments,
                     onSubmit: notifier.submitChunkingQuiz,
+                    onSpeakText:
+                        (ref.watch(ttsAvailabilityProvider).value ?? false)
+                        ? (text) =>
+                              unawaited(ref.read(ttsServiceProvider).speak(text))
+                        : null,
                   ),
                   const SizedBox(height: AppDimensions.spacingMedium),
                   OutlinedButton.icon(

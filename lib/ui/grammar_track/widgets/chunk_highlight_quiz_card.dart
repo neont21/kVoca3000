@@ -2,6 +2,7 @@ import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
 import 'package:k_voca_3000/ui/core/themes/syntax_highlight_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/pronunciation_button.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/chunk_mistake_explainer.dart';
 import 'package:k_voca_3000/ui/grammar_track/view_models/grammar_track_ui_state.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/chunked_sentence_view.dart';
@@ -27,6 +28,7 @@ final class ChunkHighlightQuizCard extends StatelessWidget {
     required this.onToggleWord,
     required this.onReset,
     required this.onSubmit,
+    this.onSpeakText,
   });
 
   /// 현재 출제 중인 구문 문장.
@@ -62,6 +64,9 @@ final class ChunkHighlightQuizCard extends StatelessWidget {
   /// 정답 확인 제출 콜백.
   final VoidCallback onSubmit;
 
+  /// 구문 문장 발음 재생 콜백 (`null`이면 TTS 미지원으로 간주해 버튼을 숨깁니다).
+  final ValueChanged<String>? onSpeakText;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -86,6 +91,11 @@ final class ChunkHighlightQuizCard extends StatelessWidget {
                     style: textTheme.titleSmall,
                   ),
                 ),
+                if (onSpeakText != null)
+                  PronunciationButton(
+                    onPressed: () => onSpeakText!(sentence.englishText),
+                    semanticLabel: '구문 문장 발음 듣기',
+                  ),
                 TextButton(
                   onPressed: assignedBuckets.isEmpty ? null : onReset,
                   child: const Text('초기화'),

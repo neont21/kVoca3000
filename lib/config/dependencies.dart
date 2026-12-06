@@ -1,4 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/data/repositories/bookmark/bookmark_repository.dart';
 import 'package:k_voca_3000/data/repositories/bookmark/bookmark_repository_local.dart';
@@ -16,6 +18,7 @@ import 'package:k_voca_3000/data/services/local/asset_bundle_loader_service.dart
 import 'package:k_voca_3000/data/services/local/bookmark_local_service.dart';
 import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart';
 import 'package:k_voca_3000/data/services/local/database/app_database.dart';
+import 'package:k_voca_3000/data/services/local/tts_service.dart';
 import 'package:k_voca_3000/data/services/local/grammar_local_service.dart';
 import 'package:k_voca_3000/data/services/local/study_progress_local_service.dart';
 import 'package:k_voca_3000/data/services/local/user_activity_local_service.dart';
@@ -37,6 +40,22 @@ import 'package:k_voca_3000/domain/use_cases/sync_user_data_use_case.dart';
 // ---------------------------------------------------------------------------
 // Local & Remote Services
 // ---------------------------------------------------------------------------
+
+/// 온디바이스 영어 발음 재생(TTS) 서비스 Provider.
+final Provider<TtsService> ttsServiceProvider = Provider<TtsService>((ref) {
+  final service = createPlatformTtsService();
+  ref.onDispose(() => unawaited(service.dispose()));
+  return service;
+});
+
+/// 현재 기기·브라우저에서 영어 TTS 재생이 가능한지 비동기로 조회하는 Provider.
+///
+/// 미지원 환경(`false`)에서는 UI가 발음 버튼 자체를 숨깁니다.
+final FutureProvider<bool> ttsAvailabilityProvider = FutureProvider<bool>((
+  ref,
+) {
+  return ref.watch(ttsServiceProvider).checkAvailability();
+});
 
 /// Drift 로컬 데이터베이스 싱글턴 Provider (컨테이너 해제 시 자동 close).
 final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>((ref) {

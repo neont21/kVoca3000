@@ -347,6 +347,7 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     required VocabTrackUiState currentState,
     required bool incrementCompleted,
   }) {
+    unawaited(ref.read(ttsServiceProvider).stop());
     final scheduler = ref.read(fsrsSchedulerUseCaseProvider);
     final now = DateTime.now().toUtc();
     final nextIndex = currentState.currentIndex + 1;

@@ -3,6 +3,7 @@ import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
 import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
+import 'package:k_voca_3000/ui/core/ui/pronunciation_button.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,6 +21,7 @@ final class VocabQuizCard extends StatelessWidget {
     required this.onSelectOption,
     this.isBookmarked = false,
     this.onToggleBookmark,
+    this.onSpeakText,
   });
 
   /// 현재 출제 중인 단어 학습 카드.
@@ -39,6 +41,9 @@ final class VocabQuizCard extends StatelessWidget {
 
   /// 북마크 버튼 탭 시 호출할 콜백 (`null`이면 북마크 버튼을 숨깁니다).
   final VoidCallback? onToggleBookmark;
+
+  /// 표제어·예문 발음 재생 콜백 (`null`이면 TTS 미지원으로 간주해 버튼을 숨깁니다).
+  final ValueChanged<String>? onSpeakText;
 
   @override
   Widget build(BuildContext context) {
@@ -95,10 +100,22 @@ final class VocabQuizCard extends StatelessWidget {
                   ? AppDimensions.spacingSmall
                   : AppDimensions.spacingLarge,
             ),
-            Text(
-              card.word.headword,
-              style: textTheme.headlineMedium,
-              textAlign: TextAlign.center,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppDimensions.spacingExtraSmall,
+              children: <Widget>[
+                Text(
+                  card.word.headword,
+                  style: textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
+                ),
+                if (onSpeakText != null)
+                  PronunciationButton(
+                    onPressed: () => onSpeakText!(card.word.headword),
+                    semanticLabel: '${card.word.headword} 발음 듣기',
+                  ),
+              ],
             ),
             if (card.word.phoneticIpa != null &&
                 card.word.phoneticIpa!.isNotEmpty) ...<Widget>[
@@ -189,11 +206,25 @@ final class VocabQuizCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(
-                        card.exampleSentence!.englishText,
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              card.exampleSentence!.englishText,
+                              style: textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          if (onSpeakText != null)
+                            PronunciationButton(
+                              onPressed: () => onSpeakText!(
+                                card.exampleSentence!.englishText,
+                              ),
+                              semanticLabel: '예문 발음 듣기',
+                            ),
+                        ],
                       ),
                       const SizedBox(height: AppDimensions.spacingExtraSmall),
                       Text(

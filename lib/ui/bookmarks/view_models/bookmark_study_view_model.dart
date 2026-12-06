@@ -282,6 +282,7 @@ final class BookmarkStudyViewModel extends AsyncNotifier<BookmarkStudyUiState> {
   }
 
   void _advanceToNextCard(BookmarkStudyUiState current) {
+    unawaited(ref.read(ttsServiceProvider).stop());
     final nextIndex = current.currentIndex + 1;
     final nextCard = nextIndex < current.queue.length
         ? current.queue[nextIndex]

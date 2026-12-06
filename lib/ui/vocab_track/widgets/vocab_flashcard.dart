@@ -1,6 +1,7 @@
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/ui/bookmark_toggle_button.dart';
 import 'package:k_voca_3000/ui/core/ui/level_badge.dart';
+import 'package:k_voca_3000/ui/core/ui/pronunciation_button.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +18,7 @@ final class VocabFlashcard extends StatelessWidget {
     required this.onReveal,
     this.isBookmarked = false,
     this.onToggleBookmark,
+    this.onSpeakText,
   });
 
   /// 표시할 단어 학습 카드.
@@ -33,6 +35,9 @@ final class VocabFlashcard extends StatelessWidget {
 
   /// 북마크 버튼 탭 시 호출할 콜백 (`null`이면 북마크 버튼을 숨깁니다).
   final VoidCallback? onToggleBookmark;
+
+  /// 표제어·예문 발음 재생 콜백 (`null`이면 TTS 미지원으로 간주해 버튼을 숨깁니다).
+  final ValueChanged<String>? onSpeakText;
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +80,22 @@ final class VocabFlashcard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppDimensions.spacingExtraLarge),
-              Text(
-                word.headword,
-                style: textTheme.displaySmall,
-                textAlign: TextAlign.center,
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: AppDimensions.spacingExtraSmall,
+                children: <Widget>[
+                  Text(
+                    word.headword,
+                    style: textTheme.displaySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  if (onSpeakText != null)
+                    PronunciationButton(
+                      onPressed: () => onSpeakText!(word.headword),
+                      semanticLabel: '${word.headword} 발음 듣기',
+                    ),
+                ],
               ),
               if (word.phoneticIpa != null) ...<Widget>[
                 const SizedBox(height: AppDimensions.spacingSmall),
@@ -145,9 +162,23 @@ final class VocabFlashcard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text(
-                          card.exampleSentence!.englishText,
-                          style: textTheme.titleSmall,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                card.exampleSentence!.englishText,
+                                style: textTheme.titleSmall,
+                              ),
+                            ),
+                            if (onSpeakText != null)
+                              PronunciationButton(
+                                onPressed: () => onSpeakText!(
+                                  card.exampleSentence!.englishText,
+                                ),
+                                semanticLabel: '예문 발음 듣기',
+                              ),
+                          ],
                         ),
                         const SizedBox(height: AppDimensions.spacingExtraSmall),
                         Text(

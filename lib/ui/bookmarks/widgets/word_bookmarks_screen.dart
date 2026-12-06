@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/routing/routes.dart';
 import 'package:k_voca_3000/ui/bookmarks/view_models/word_bookmarks_view_model.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
@@ -174,6 +177,7 @@ final class _WordBookmarksBody extends ConsumerWidget {
                         item: item,
                         onTap: () => _openDetailSheet(
                           context: context,
+                          ref: ref,
                           notifier: notifier,
                           item: item,
                         ),
@@ -263,6 +267,7 @@ final class _WordBookmarksBody extends ConsumerWidget {
 
   void _openDetailSheet({
     required BuildContext context,
+    required WidgetRef ref,
     required WordBookmarksViewModel notifier,
     required VocabListItem item,
   }) {
@@ -285,6 +290,10 @@ final class _WordBookmarksBody extends ConsumerWidget {
           wordId: item.word.id,
           isBookmarked: nextValue,
         ),
+        onSpeakText: (ref.read(ttsAvailabilityProvider).value ?? false)
+            ? (text) => unawaited(ref.read(ttsServiceProvider).speak(text))
+            : null,
+        onStopSpeech: () => unawaited(ref.read(ttsServiceProvider).stop()),
       ),
     );
   }
