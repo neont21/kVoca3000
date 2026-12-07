@@ -1,6 +1,7 @@
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/themes/learning_semantic_theme.dart';
+import 'package:k_voca_3000/ui/core/ui/vocab_study_keyboard_handler.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// FSRS-5 4단계 회상 평점(`다시 / 어려움 / 알맞음 / 쉬움`)과 예상 복습 간격을
@@ -13,6 +14,7 @@ final class FsrsRatingBar extends StatelessWidget {
     required this.onRate,
     this.ratings = ReviewRating.values,
     this.customLabels = const <ReviewRating, String>{},
+    this.shortcutHints = const <ReviewRating, String>{},
     this.showInterval = true,
   });
 
@@ -27,6 +29,9 @@ final class FsrsRatingBar extends StatelessWidget {
 
   /// 특정 평점의 기본 라벨을 대체할 사용자 친화적 라벨 맵 (예: 퀴즈 확신도).
   final Map<ReviewRating, String> customLabels;
+
+  /// 키보드 모드 활성화 시 버튼에 표시할 단축키 힌트 맵 (비어 있으면 숨김).
+  final Map<ReviewRating, String> shortcutHints;
 
   /// 버튼 하단에 예상 다음 복습 간격을 표시할지 여부.
   ///
@@ -53,6 +58,7 @@ final class FsrsRatingBar extends StatelessWidget {
           Expanded(
             child: _RatingButton(
               label: customLabels[rating] ?? rating.displayLabel,
+              shortcutHint: shortcutHints[rating],
               intervalLabel: shouldShowInterval
                   ? formattedIntervals[rating]
                   : null,
@@ -101,6 +107,7 @@ final class FsrsRatingBar extends StatelessWidget {
 final class _RatingButton extends StatelessWidget {
   const _RatingButton({
     required this.label,
+    required this.shortcutHint,
     required this.intervalLabel,
     required this.foregroundColor,
     required this.backgroundColor,
@@ -108,6 +115,7 @@ final class _RatingButton extends StatelessWidget {
   });
 
   final String label;
+  final String? shortcutHint;
   final String? intervalLabel;
   final Color foregroundColor;
   final Color backgroundColor;
@@ -132,10 +140,22 @@ final class _RatingButton extends StatelessWidget {
         children: <Widget>[
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
-              label,
-              maxLines: 1,
-              style: textTheme.labelLarge?.copyWith(color: foregroundColor),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (shortcutHint != null) ...<Widget>[
+                  KeycapHintBadge(
+                    label: shortcutHint!,
+                    foregroundColor: foregroundColor,
+                  ),
+                  const SizedBox(width: AppDimensions.spacingExtraSmall),
+                ],
+                Text(
+                  label,
+                  maxLines: 1,
+                  style: textTheme.labelLarge?.copyWith(color: foregroundColor),
+                ),
+              ],
             ),
           ),
           if (intervalLabel != null) ...<Widget>[

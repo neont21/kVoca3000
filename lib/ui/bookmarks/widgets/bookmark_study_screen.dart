@@ -8,6 +8,7 @@ import 'package:k_voca_3000/ui/bookmarks/view_models/bookmark_study_view_model.d
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
+import 'package:k_voca_3000/ui/core/ui/vocab_study_keyboard_handler.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/ui/vocab_track/widgets/fsrs_rating_bar.dart';
 import 'package:k_voca_3000/ui/vocab_track/widgets/vocab_flashcard.dart';
@@ -94,12 +95,27 @@ final class _BookmarkStudyBody extends ConsumerWidget {
           isBookmarked: !isBookmarked,
         );
 
-    return SafeArea(
-      top: false,
-      child: AdaptiveContentContainer(
-        child: Padding(
-          padding: AppDimensions.screenPadding,
-          child: Column(
+    final showKeyboardHints = ref.watch(keyboardModeProvider);
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return VocabStudyKeyboardHandler(
+      enabled: true,
+      studyMode: studyMode,
+      isRevealed: session.isRevealed,
+      hasAnsweredQuiz: session.hasAnsweredQuiz,
+      isSelectedOptionCorrect: session.isSelectedOptionCorrect,
+      quizOptionCount: session.quizOptions.length,
+      onSelectQuizOption: notifier.selectQuizOption,
+      onRateQuizConfidence: notifier.confirmCorrectQuizConfidence,
+      onNextAfterWrongQuiz: notifier.moveToNextCardAfterQuiz,
+      onRevealFlashcard: notifier.revealAnswer,
+      onRateFlashcard: notifier.submitRating,
+      child: SafeArea(
+        top: false,
+        child: AdaptiveContentContainer(
+          child: Padding(
+            padding: AppDimensions.screenPadding,
+            child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             LinearProgressIndicator(
@@ -149,11 +165,31 @@ final class _BookmarkStudyBody extends ConsumerWidget {
                 session.isRevealed
                     ? FsrsRatingBar(
                         intervalPreviews: session.intervalPreviews,
+                        shortcutHints: showKeyboardHints
+                            ? const <ReviewRating, String>{
+                                ReviewRating.again: 'Q',
+                                ReviewRating.hard: 'W',
+                                ReviewRating.good: 'E',
+                                ReviewRating.easy: 'R',
+                              }
+                            : const <ReviewRating, String>{},
                         onRate: notifier.submitRating,
                       )
                     : FilledButton(
                         onPressed: notifier.revealAnswer,
-                        child: const Text('뜻과 예문 보기'),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            const Text('뜻과 예문 보기'),
+                            if (showKeyboardHints) ...<Widget>[
+                              const SizedBox(width: AppDimensions.spacingSmall),
+                              KeycapHintBadge(
+                                label: 'Space',
+                                foregroundColor: colorScheme.onPrimary,
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
               VocabStudyMode.multipleChoice =>
                 !session.hasAnsweredQuiz
@@ -172,17 +208,37 @@ final class _BookmarkStudyBody extends ConsumerWidget {
                           ReviewRating.good: '보통',
                           ReviewRating.easy: '확실함',
                         },
+                        shortcutHints: showKeyboardHints
+                            ? const <ReviewRating, String>{
+                                ReviewRating.hard: 'Q',
+                                ReviewRating.good: 'W',
+                                ReviewRating.easy: 'E',
+                              }
+                            : const <ReviewRating, String>{},
                         onRate: notifier.confirmCorrectQuizConfidence,
                       )
                     : FilledButton.icon(
                         onPressed: notifier.moveToNextCardAfterQuiz,
                         icon: const Icon(Icons.arrow_forward_rounded),
-                        label: const Text('다음 단어'),
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            const Text('다음 단어'),
+                            if (showKeyboardHints) ...<Widget>[
+                              const SizedBox(width: AppDimensions.spacingSmall),
+                              KeycapHintBadge(
+                                label: 'Enter',
+                                foregroundColor: colorScheme.onPrimary,
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
             },
           ],
         ),
         ),
+      ),
       ),
     );
   }
