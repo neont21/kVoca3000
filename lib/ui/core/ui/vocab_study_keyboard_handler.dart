@@ -184,10 +184,8 @@ final class _VocabStudyKeyboardHandlerState
     }
 
     final handled = switch (widget.studyMode) {
-      VocabStudyMode.multipleChoice => _handleMultipleChoiceKey(
-        event.physicalKey,
-      ),
-      VocabStudyMode.flashcard => _handleFlashcardKey(event.physicalKey),
+      VocabStudyMode.multipleChoice => _handleMultipleChoiceKey(event),
+      VocabStudyMode.flashcard => _handleFlashcardKey(event),
     };
 
     if (handled) {
@@ -196,9 +194,9 @@ final class _VocabStudyKeyboardHandlerState
     return handled;
   }
 
-  bool _handleMultipleChoiceKey(PhysicalKeyboardKey key) {
+  bool _handleMultipleChoiceKey(KeyDownEvent event) {
     if (!widget.hasAnsweredQuiz) {
-      final optionIndex = _quizOptionIndexForKey(key);
+      final optionIndex = _quizOptionIndexForEvent(event);
       if (optionIndex != null && optionIndex < widget.quizOptionCount) {
         widget.onSelectQuizOption(optionIndex);
         return true;
@@ -207,12 +205,7 @@ final class _VocabStudyKeyboardHandlerState
     }
 
     if (widget.isSelectedOptionCorrect) {
-      final rating = switch (key) {
-        PhysicalKeyboardKey.keyQ => ReviewRating.hard,
-        PhysicalKeyboardKey.keyW => ReviewRating.good,
-        PhysicalKeyboardKey.keyE => ReviewRating.easy,
-        _ => null,
-      };
+      final rating = _quizConfidenceRatingForEvent(event);
       if (rating != null) {
         widget.onRateQuizConfidence(rating);
         return true;
@@ -220,33 +213,23 @@ final class _VocabStudyKeyboardHandlerState
       return false;
     }
 
-    if (key == PhysicalKeyboardKey.enter ||
-        key == PhysicalKeyboardKey.numpadEnter ||
-        key == PhysicalKeyboardKey.space) {
+    if (_isConfirmKey(event)) {
       widget.onNextAfterWrongQuiz();
       return true;
     }
     return false;
   }
 
-  bool _handleFlashcardKey(PhysicalKeyboardKey key) {
+  bool _handleFlashcardKey(KeyDownEvent event) {
     if (!widget.isRevealed) {
-      if (key == PhysicalKeyboardKey.space ||
-          key == PhysicalKeyboardKey.enter ||
-          key == PhysicalKeyboardKey.numpadEnter) {
+      if (_isConfirmKey(event)) {
         widget.onRevealFlashcard();
         return true;
       }
       return false;
     }
 
-    final rating = switch (key) {
-      PhysicalKeyboardKey.keyQ => ReviewRating.again,
-      PhysicalKeyboardKey.keyW => ReviewRating.hard,
-      PhysicalKeyboardKey.keyE => ReviewRating.good,
-      PhysicalKeyboardKey.keyR => ReviewRating.easy,
-      _ => null,
-    };
+    final rating = _flashcardRatingForEvent(event);
     if (rating != null) {
       widget.onRateFlashcard(rating);
       return true;
@@ -254,13 +237,60 @@ final class _VocabStudyKeyboardHandlerState
     return false;
   }
 
-  int? _quizOptionIndexForKey(PhysicalKeyboardKey key) {
-    return switch (key) {
+  bool _isConfirmKey(KeyDownEvent event) {
+    final physical = event.physicalKey;
+    final logical = event.logicalKey;
+    return physical == PhysicalKeyboardKey.space ||
+        physical == PhysicalKeyboardKey.enter ||
+        physical == PhysicalKeyboardKey.numpadEnter ||
+        logical == LogicalKeyboardKey.space ||
+        logical == LogicalKeyboardKey.enter ||
+        logical == LogicalKeyboardKey.numpadEnter;
+  }
+
+  int? _quizOptionIndexForEvent(KeyDownEvent event) {
+    return switch (event.physicalKey) {
       PhysicalKeyboardKey.digit1 || PhysicalKeyboardKey.numpad1 => 0,
       PhysicalKeyboardKey.digit2 || PhysicalKeyboardKey.numpad2 => 1,
       PhysicalKeyboardKey.digit3 || PhysicalKeyboardKey.numpad3 => 2,
       PhysicalKeyboardKey.digit4 || PhysicalKeyboardKey.numpad4 => 3,
-      _ => null,
+      _ => switch (event.logicalKey) {
+        LogicalKeyboardKey.digit1 || LogicalKeyboardKey.numpad1 => 0,
+        LogicalKeyboardKey.digit2 || LogicalKeyboardKey.numpad2 => 1,
+        LogicalKeyboardKey.digit3 || LogicalKeyboardKey.numpad3 => 2,
+        LogicalKeyboardKey.digit4 || LogicalKeyboardKey.numpad4 => 3,
+        _ => null,
+      },
+    };
+  }
+
+  ReviewRating? _quizConfidenceRatingForEvent(KeyDownEvent event) {
+    return switch (event.physicalKey) {
+      PhysicalKeyboardKey.keyQ => ReviewRating.hard,
+      PhysicalKeyboardKey.keyW => ReviewRating.good,
+      PhysicalKeyboardKey.keyE => ReviewRating.easy,
+      _ => switch (event.logicalKey) {
+        LogicalKeyboardKey.keyQ => ReviewRating.hard,
+        LogicalKeyboardKey.keyW => ReviewRating.good,
+        LogicalKeyboardKey.keyE => ReviewRating.easy,
+        _ => null,
+      },
+    };
+  }
+
+  ReviewRating? _flashcardRatingForEvent(KeyDownEvent event) {
+    return switch (event.physicalKey) {
+      PhysicalKeyboardKey.keyQ => ReviewRating.again,
+      PhysicalKeyboardKey.keyW => ReviewRating.hard,
+      PhysicalKeyboardKey.keyE => ReviewRating.good,
+      PhysicalKeyboardKey.keyR => ReviewRating.easy,
+      _ => switch (event.logicalKey) {
+        LogicalKeyboardKey.keyQ => ReviewRating.again,
+        LogicalKeyboardKey.keyW => ReviewRating.hard,
+        LogicalKeyboardKey.keyE => ReviewRating.good,
+        LogicalKeyboardKey.keyR => ReviewRating.easy,
+        _ => null,
+      },
     };
   }
 
