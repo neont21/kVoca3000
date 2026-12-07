@@ -147,18 +147,10 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
       return;
     }
 
-    var isAllCorrect = true;
-    for (final token in currentState.quizWordTokens) {
-      final assigned = currentState.assignedBuckets[token.index];
-      if (token.expectedBucket != null && assigned != token.expectedBucket) {
-        isAllCorrect = false;
-        break;
-      }
-      if (token.expectedBucket == null && assigned != null) {
-        isAllCorrect = false;
-        break;
-      }
-    }
+    final isAllCorrect = evaluateChunkingQuiz(
+      wordTokens: currentState.quizWordTokens,
+      assignedBuckets: currentState.assignedBuckets,
+    );
 
     final saved = await _saveAttemptRecord(
       sentenceId: currentItem.sentence.id,
@@ -239,7 +231,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
             remaining,
           ),
           currentIndex: nextIndex,
-          quizWordTokens: _tokenizeSentenceForQuiz(nextSentence),
+          quizWordTokens: tokenizeSentenceForQuiz(nextSentence),
           assignedBuckets: const <int, ChunkHighlightBucket>{},
           quizFeedback: QuizFeedback.pending,
           mistakeExplanations: const <ChunkMistakeExplanation>[],
@@ -255,7 +247,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
     state = AsyncValue.data(
       currentState.copyWith(
         currentIndex: nextIndex,
-        quizWordTokens: _tokenizeSentenceForQuiz(nextSentence),
+        quizWordTokens: tokenizeSentenceForQuiz(nextSentence),
         assignedBuckets: const <int, ChunkHighlightBucket>{},
         quizFeedback: QuizFeedback.pending,
         mistakeExplanations: const <ChunkMistakeExplanation>[],
@@ -382,7 +374,7 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
     );
     final initialWordTokens = activeQueue.isEmpty
         ? const <QuizWordToken>[]
-        : _tokenizeSentenceForQuiz(activeQueue.first.sentence);
+        : tokenizeSentenceForQuiz(activeQueue.first.sentence);
     final categoryProgress = await _loadCategoryProgress();
 
     return GrammarTrackUiState(
@@ -463,60 +455,5 @@ final class GrammarTrackViewModel extends AsyncNotifier<GrammarTrackUiState> {
   /// 다시 풀어 정답을 맞히면(`isMastered == true`) 오답 복습 목록에서 졸업합니다.
   bool _isWrongItem(RecommendedGrammarSentence item) {
     return !item.isUnattempted && !item.isMastered;
-  }
-
-  /// 문장을 공백 기준 개별 단어 토큰으로 분해하고, 각 단어에 매칭되는 정답 구문 역할과 청크 인덱스를 계산합니다.
-  List<QuizWordToken> _tokenizeSentenceForQuiz(GrammarSentence sentence) {
-    final matches = RegExp(r'\S+').allMatches(sentence.englishText);
-    final tokens = <QuizWordToken>[];
-    var wordIndex = 0;
-
-    for (final match in matches) {
-      final rawText = match.group(0)!;
-      final (coreStart, coreEnd) = _trimPunctuationSpan(
-        text: rawText,
-        startOffset: match.start,
-      );
-      ChunkHighlightBucket? expectedBucket;
-      int? matchedChunkIndex;
-      for (var index = 0; index < sentence.chunks.length; index++) {
-        final chunk = sentence.chunks[index];
-        if (chunk.startIndex < coreEnd && chunk.endIndex > coreStart) {
-          expectedBucket = ChunkHighlightBucket.fromChunkRole(chunk.role);
-          matchedChunkIndex = index;
-          break;
-        }
-      }
-      tokens.add(
-        QuizWordToken(
-          index: wordIndex,
-          text: rawText,
-          expectedBucket: expectedBucket,
-          chunkIndex: matchedChunkIndex,
-        ),
-      );
-      wordIndex += 1;
-    }
-
-    return List<QuizWordToken>.unmodifiable(tokens);
-  }
-
-  (int, int) _trimPunctuationSpan({
-    required String text,
-    required int startOffset,
-  }) {
-    const punctuation = '.,!?;:"\'()';
-    var localStart = 0;
-    var localEnd = text.length;
-    while (localStart < localEnd && punctuation.contains(text[localStart])) {
-      localStart += 1;
-    }
-    while (localEnd > localStart && punctuation.contains(text[localEnd - 1])) {
-      localEnd -= 1;
-    }
-    if (localStart >= localEnd) {
-      return (startOffset, startOffset + text.length);
-    }
-    return (startOffset + localStart, startOffset + localEnd);
   }
 }

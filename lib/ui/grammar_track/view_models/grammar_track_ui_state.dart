@@ -202,3 +202,75 @@ final class GrammarTrackUiState {
     );
   }
 }
+
+/// 문장을 공백 기준 개별 단어 토큰으로 분해하고, 각 단어에 매칭되는 정답 구문 역할과 청크 인덱스를 계산합니다.
+List<QuizWordToken> tokenizeSentenceForQuiz(GrammarSentence sentence) {
+  final matches = RegExp(r'\S+').allMatches(sentence.englishText);
+  final tokens = <QuizWordToken>[];
+  var wordIndex = 0;
+
+  for (final match in matches) {
+    final rawText = match.group(0)!;
+    final (coreStart, coreEnd) = _trimPunctuationSpan(
+      text: rawText,
+      startOffset: match.start,
+    );
+    ChunkHighlightBucket? expectedBucket;
+    int? matchedChunkIndex;
+    for (var index = 0; index < sentence.chunks.length; index++) {
+      final chunk = sentence.chunks[index];
+      if (chunk.startIndex < coreEnd && chunk.endIndex > coreStart) {
+        expectedBucket = ChunkHighlightBucket.fromChunkRole(chunk.role);
+        matchedChunkIndex = index;
+        break;
+      }
+    }
+    tokens.add(
+      QuizWordToken(
+        index: wordIndex,
+        text: rawText,
+        expectedBucket: expectedBucket,
+        chunkIndex: matchedChunkIndex,
+      ),
+    );
+    wordIndex += 1;
+  }
+
+  return List<QuizWordToken>.unmodifiable(tokens);
+}
+
+/// 사용자가 단어별로 지정한 구문 역할([assignedBuckets])이 정답 토큰([wordTokens])과 모두 일치하는지 채점합니다.
+bool evaluateChunkingQuiz({
+  required List<QuizWordToken> wordTokens,
+  required Map<int, ChunkHighlightBucket> assignedBuckets,
+}) {
+  for (final token in wordTokens) {
+    final assigned = assignedBuckets[token.index];
+    if (token.expectedBucket != null && assigned != token.expectedBucket) {
+      return false;
+    }
+    if (token.expectedBucket == null && assigned != null) {
+      return false;
+    }
+  }
+  return true;
+}
+
+(int, int) _trimPunctuationSpan({
+  required String text,
+  required int startOffset,
+}) {
+  const punctuation = '.,!?;:"\'()';
+  var localStart = 0;
+  var localEnd = text.length;
+  while (localStart < localEnd && punctuation.contains(text[localStart])) {
+    localStart += 1;
+  }
+  while (localEnd > localStart && punctuation.contains(text[localEnd - 1])) {
+    localEnd -= 1;
+  }
+  if (localStart >= localEnd) {
+    return (startOffset, startOffset + text.length);
+  }
+  return (startOffset + localStart, startOffset + localEnd);
+}

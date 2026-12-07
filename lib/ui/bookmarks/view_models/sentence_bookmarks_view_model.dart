@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
@@ -5,7 +7,7 @@ import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
-/// 북마크 구문장 화면의 불변 UI 상태 스냅샷입니다.
+/// 북마크 구문장 목록 화면의 불변 UI 상태 스냅샷입니다.
 @immutable
 final class SentenceBookmarksUiState {
   /// [SentenceBookmarksUiState] 인스턴스를 생성합니다.
@@ -84,7 +86,7 @@ sentenceBookmarksViewModelProvider =
       SentenceBookmarksViewModel.new,
     );
 
-/// 북마크된 구문 문장을 실시간 관찰하고 검색·필터링·북마크 해제를 처리하는 ViewModel입니다.
+/// 북마크된 구문 목록을 조회·검색·필터링하고 북마크 해제를 처리하는 ViewModel입니다.
 final class SentenceBookmarksViewModel
     extends AsyncNotifier<SentenceBookmarksUiState> {
   @override
@@ -157,10 +159,10 @@ final class SentenceBookmarksViewModel
         );
     switch (saveResult) {
       case Ok():
-        break;
-      case Error():
-        // 스트림 갱신 실패 시에도 UI 예외를 전파하지 않고 현재 상태를 유지합니다.
-        break;
+        ref.read(autoSyncCoordinatorProvider).scheduleDebouncedBackup();
+        ref.invalidateSelf();
+      case Error(:final error):
+        throw error;
     }
   }
 
