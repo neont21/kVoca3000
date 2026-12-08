@@ -1,23 +1,29 @@
 {
+    "id": "/",
     "name": "케이보카 3000",
     "short_name": "케이보카 3000",
-    "start_url": ".",
+    "lang": "ko",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
-    "background_color": "#2B59C3",
+    "background_color": "#F9F9FF",
     "theme_color": "#2B59C3",
-    "description": "2022 교육과정 영단어 및 구문 투 트랙 학습 앱",
-    "orientation": "portrait-primary",
+    "description": "2022 개정 교육과정 기본 어휘 3,000단어 및 구문·문법 투 트랙 학습 앱",
+    "orientation": "any",
+    "categories": ["education"],
     "prefer_related_applications": false,
     "icons": [
         {
             "src": "icons/Icon-192.png",
             "sizes": "192x192",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "icons/Icon-512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any"
         },
         {
             "src": "icons/Icon-maskable-192.png",
