@@ -126,6 +126,9 @@ final class _KVocaAppState extends ConsumerState<KVocaApp> {
     return MaterialApp.router(
       title: '케이보카 3000',
       debugShowCheckedModeBanner: false,
+      locale: const Locale('ko', 'KR'),
+      supportedLocales: const [Locale('ko', 'KR')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       routerConfig: router,

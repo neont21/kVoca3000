@@ -6,6 +6,10 @@
 		<true/>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>ko</string>
+		</array>
 		<key>CFBundleDisplayName</key>
 		<string>케이보카 3000</string>
 		<key>CFBundleExecutable</key>
