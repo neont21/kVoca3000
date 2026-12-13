@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +27,22 @@ final class _FakeSyncService implements SyncService {
   List<DailyStudyLog> remoteLogs = const <DailyStudyLog>[];
   List<UserBookmark> remoteBookmarks = const <UserBookmark>[];
 
+  /// 5개 원격 Pull이 동시에 시작되는지 검증하기 위한 선택적 동기화 배리어입니다.
+  Completer<void>? pullConcurrencyBarrier;
+  int startedPullCount = 0;
+
+  Future<void> _awaitPullBarrierIfEnabled() async {
+    final barrier = pullConcurrencyBarrier;
+    if (barrier == null) {
+      return;
+    }
+    startedPullCount += 1;
+    if (startedPullCount == 5 && !barrier.isCompleted) {
+      barrier.complete();
+    }
+    await barrier.future;
+  }
+
   @override
   Future<void> pushStudyProgress({
     required String userId,
@@ -36,7 +54,10 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<StudyProgress>> pullStudyProgress({
     required String userId,
-  }) async => remoteProgress;
+  }) async {
+    await _awaitPullBarrierIfEnabled();
+    return remoteProgress;
+  }
 
   @override
   Future<void> pushGrammarAttempts({
@@ -49,7 +70,10 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<GrammarAttempt>> pullGrammarAttempts({
     required String userId,
-  }) async => remoteAttempts;
+  }) async {
+    await _awaitPullBarrierIfEnabled();
+    return remoteAttempts;
+  }
 
   @override
   Future<void> pushUserPreferences({
@@ -60,9 +84,10 @@ final class _FakeSyncService implements SyncService {
   }
 
   @override
-  Future<UserPreferences?> pullUserPreferences({
-    required String userId,
-  }) async => remotePreferences;
+  Future<UserPreferences?> pullUserPreferences({required String userId}) async {
+    await _awaitPullBarrierIfEnabled();
+    return remotePreferences;
+  }
 
   @override
   Future<void> pushDailyLogs({
@@ -73,8 +98,10 @@ final class _FakeSyncService implements SyncService {
   }
 
   @override
-  Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
-      remoteLogs;
+  Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async {
+    await _awaitPullBarrierIfEnabled();
+    return remoteLogs;
+  }
 
   @override
   Future<void> pushBookmarks({
@@ -85,8 +112,10 @@ final class _FakeSyncService implements SyncService {
   }
 
   @override
-  Future<List<UserBookmark>> pullBookmarks({required String userId}) async =>
-      remoteBookmarks;
+  Future<List<UserBookmark>> pullBookmarks({required String userId}) async {
+    await _awaitPullBarrierIfEnabled();
+    return remoteBookmarks;
+  }
 
   @override
   Future<void> deleteAllUserData({required String userId}) async {}
@@ -447,6 +476,172 @@ void main() {
         expect(value, const <String>{'s_0001', 's_0002'});
       case Error(:final error):
         fail('구문 북마크 조회 실패: $error');
+    }
+  });
+
+  test('새 기기 대량 초기 동기화 시 5개 원격 Pull이 병렬 실행되고 배치 UPSERT로 일괄 저장된다', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+
+    final baseTime = DateTime.utc(2026, 12, 10, 9, 0);
+    const wordCount = 250;
+    const sentenceCount = 50;
+    const logCount = 60;
+    const bookmarkCount = 100;
+
+    // FK 제약을 만족하도록 정적 단어·구문 번들을 먼저 시드합니다.
+    await ContentSyncLocalService(
+      contentSyncDao: testDatabase.contentSyncDao,
+    ).applyBundle(
+      manifest: BundleManifest(
+        bundleId: 'test-bulk',
+        bundleVersion: 1,
+        publishedAt: baseTime,
+        wordCount: wordCount,
+        sentenceCount: sentenceCount,
+        sha256: 'sha-bulk',
+      ),
+      words: List<Word>.generate(
+        wordCount,
+        (index) => Word(
+          id: 'w_${index.toString().padLeft(4, '0')}',
+          headword: 'word$index',
+          level: WordLevel.elementary,
+        ),
+      ),
+      sentences: List<GrammarSentence>.generate(
+        sentenceCount,
+        (index) => GrammarSentence(
+          id: 's_${index.toString().padLeft(4, '0')}',
+          englishText: 'Sample sentence $index.',
+          koreanTranslation: '예문 $index.',
+          grammarCategory: GrammarCategory.tensesAndModals,
+          curriculumFormId: 1,
+          curriculumFormName: 'Simple Present',
+          recommendedSchoolLevel: SchoolLevel.middle,
+        ),
+      ),
+    );
+
+    final fakeSync = _FakeSyncService()
+      ..pullConcurrencyBarrier = Completer<void>()
+      ..remoteProgress = List<StudyProgress>.generate(
+        wordCount,
+        (index) => StudyProgress(
+          wordId: 'w_${index.toString().padLeft(4, '0')}',
+          stability: 4.5,
+          difficulty: 4.0,
+          elapsedDays: 1,
+          scheduledDays: 4,
+          repetitions: 2,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: baseTime,
+          lastReviewedAt: baseTime,
+          updatedAt: baseTime,
+          isDirty: false,
+        ),
+      )
+      ..remoteAttempts = List<GrammarAttempt>.generate(
+        sentenceCount,
+        (index) => GrammarAttempt(
+          sentenceId: 's_${index.toString().padLeft(4, '0')}',
+          isCorrect: index.isEven,
+          wrongCount: index.isEven ? 0 : 1,
+          lastAttemptedAt: baseTime,
+          updatedAt: baseTime,
+          isDirty: false,
+        ),
+      )
+      ..remoteLogs = List<DailyStudyLog>.generate(
+        logCount,
+        (index) => DailyStudyLog(
+          dateKey: DailyStudyLog.formatDateKey(
+            baseTime.subtract(Duration(days: index)),
+          ),
+          vocabCount: 20,
+          grammarCount: 5,
+          updatedAt: baseTime,
+          isDirty: false,
+        ),
+      )
+      ..remoteBookmarks = List<UserBookmark>.generate(
+        bookmarkCount,
+        (index) => UserBookmark(
+          itemType: index.isEven
+              ? BookmarkItemType.word
+              : BookmarkItemType.sentence,
+          itemId: 'item_$index',
+          isBookmarked: true,
+          updatedAt: baseTime,
+          isDirty: false,
+        ),
+      );
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    // 5개 Pull이 병렬로 시작되지 않으면 pullConcurrencyBarrier에서 타임아웃됩니다.
+    final result = await container
+        .read(syncUserDataUseCaseProvider)
+        .execute(userId: 'new-device-user')
+        .timeout(const Duration(seconds: 5));
+
+    switch (result) {
+      case Ok(:final value):
+        expect(fakeSync.startedPullCount, 5);
+        expect(value.pulledProgressCount, wordCount);
+        expect(value.pulledAttemptCount, sentenceCount);
+        expect(value.pulledLogCount, logCount);
+        expect(value.pulledBookmarkCount, bookmarkCount);
+      case Error(:final error):
+        fail('대량 초기 동기화 실패: $error');
+    }
+
+    final progressMapResult = await container
+        .read(studyProgressRepositoryProvider)
+        .getAllProgressMap();
+    switch (progressMapResult) {
+      case Ok(:final value):
+        expect(value.length, wordCount);
+        expect(value.values.every((record) => !record.isDirty), isTrue);
+      case Error(:final error):
+        fail('단어 진도 조회 실패: $error');
+    }
+
+    final attemptsMapResult = await container
+        .read(grammarRepositoryProvider)
+        .getAllAttemptsBySentenceId();
+    switch (attemptsMapResult) {
+      case Ok(:final value):
+        expect(value.length, sentenceCount);
+      case Error(:final error):
+        fail('구문 풀이 조회 실패: $error');
+    }
+
+    final logsMapResult = await container
+        .read(userActivityRepositoryProvider)
+        .getDailyLogsSince('2000-01-01');
+    switch (logsMapResult) {
+      case Ok(:final value):
+        expect(value.length, logCount);
+      case Error(:final error):
+        fail('일별 로그 조회 실패: $error');
+    }
+
+    final bookmarksMapResult = await container
+        .read(bookmarkRepositoryProvider)
+        .getAllBookmarksMap();
+    switch (bookmarksMapResult) {
+      case Ok(:final value):
+        expect(value.length, bookmarkCount);
+      case Error(:final error):
+        fail('북마크 조회 실패: $error');
     }
   });
 }

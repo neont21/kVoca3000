@@ -155,26 +155,97 @@ final class SyncUserDataUseCase {
   }
 
   /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록·북마크)를 양방향 동기화합니다.
+  ///
+  /// 1. **원격 병렬 Pull**: 5개 Firestore 컬렉션을 `Future.wait`로 동시 조회해 네트워크 왕복 지연을 최소화합니다.
+  /// 2. **로컬 배치 병합**: 테이블별 Pull 반영분을 단일 Drift `batch` 트랜잭션으로 일괄 UPSERT합니다.
+  /// 3. **원격 병렬 Push**: 업로드 대상이 있는 컬렉션만 `Future.wait`로 동시 업로드한 뒤 `isDirty`를 해제합니다.
   Future<Result<SyncSummary>> execute({required String userId}) async {
     try {
-      final (pushedProgress, pulledProgress) = await _syncStudyProgress(userId);
-      final (pushedAttempts, pulledAttempts) = await _syncGrammarAttempts(
-        userId,
+      // 1단계: 5개 원격 컬렉션 동시 Pull
+      late final List<StudyProgress> remoteProgress;
+      late final List<GrammarAttempt> remoteAttempts;
+      late final UserPreferences? remotePreferences;
+      late final List<DailyStudyLog> remoteLogs;
+      late final List<UserBookmark> remoteBookmarks;
+
+      await Future.wait<void>(<Future<void>>[
+        _syncService
+            .pullStudyProgress(userId: userId)
+            .then((records) => remoteProgress = records),
+        _syncService
+            .pullGrammarAttempts(userId: userId)
+            .then((attempts) => remoteAttempts = attempts),
+        _syncService
+            .pullUserPreferences(userId: userId)
+            .then((preferences) => remotePreferences = preferences),
+        _syncService
+            .pullDailyLogs(userId: userId)
+            .then((logs) => remoteLogs = logs),
+        _syncService
+            .pullBookmarks(userId: userId)
+            .then((bookmarks) => remoteBookmarks = bookmarks),
+      ]);
+
+      // 2단계: 로컬 배치 병합 및 Push 대상 산출 (SQLite 쓰기 경합 방지를 위해 순차 배치 실행)
+      final progressPlan = await _mergeStudyProgressLocally(remoteProgress);
+      final attemptsPlan = await _mergeGrammarAttemptsLocally(remoteAttempts);
+      final preferencesToPush = await _mergeUserPreferencesLocally(
+        remotePreferences,
       );
-      await _syncUserPreferences(userId);
-      final (pushedLogs, pulledLogs) = await _syncDailyLogs(userId);
-      final (pushedBookmarks, pulledBookmarks) = await _syncBookmarks(userId);
+      final logsPlan = await _mergeDailyLogsLocally(remoteLogs);
+      final bookmarksPlan = await _mergeBookmarksLocally(remoteBookmarks);
+
+      // 3단계: 원격 동시 Push
+      final pushTasks = <Future<void>>[
+        if (progressPlan.recordsToPush.isNotEmpty)
+          _syncService.pushStudyProgress(
+            userId: userId,
+            dirtyRecords: progressPlan.recordsToPush,
+          ),
+        if (attemptsPlan.recordsToPush.isNotEmpty)
+          _syncService.pushGrammarAttempts(
+            userId: userId,
+            dirtyAttempts: attemptsPlan.recordsToPush,
+          ),
+        if (preferencesToPush != null)
+          _syncService.pushUserPreferences(
+            userId: userId,
+            preferences: preferencesToPush,
+          ),
+        if (logsPlan.recordsToPush.isNotEmpty)
+          _syncService.pushDailyLogs(
+            userId: userId,
+            dirtyLogs: logsPlan.recordsToPush,
+          ),
+        if (bookmarksPlan.recordsToPush.isNotEmpty)
+          _syncService.pushBookmarks(
+            userId: userId,
+            dirtyBookmarks: bookmarksPlan.recordsToPush,
+          ),
+      ];
+      if (pushTasks.isNotEmpty) {
+        await Future.wait<void>(pushTasks);
+      }
+
+      // 4단계: 업로드 완료된 레코드의 isDirty 플래그 일괄 해제
+      await _clearSyncedDirtyFlags(
+        dirtyWordIds: progressPlan.dirtyIdsToClear,
+        dirtySentenceIds: attemptsPlan.dirtyIdsToClear,
+        pushedPreferences: preferencesToPush,
+        dirtyLogDateKeys: logsPlan.dirtyIdsToClear,
+        dirtyBookmarkIds: bookmarksPlan.dirtyIdsToClear,
+      );
 
       return Result.ok(
         SyncSummary(
-          pushedProgressCount: pushedProgress,
-          pulledProgressCount: pulledProgress,
-          pushedAttemptCount: pushedAttempts,
-          pulledAttemptCount: pulledAttempts,
-          pushedLogCount: pushedLogs,
-          pulledLogCount: pulledLogs,
-          pushedBookmarkCount: pushedBookmarks,
-          pulledBookmarkCount: pulledBookmarks,
+          pushedProgressCount: progressPlan.recordsToPush.length,
+          pulledProgressCount: progressPlan.pulledCount,
+          pushedAttemptCount: attemptsPlan.recordsToPush.length,
+          pulledAttemptCount: attemptsPlan.pulledCount,
+          pushedLogCount: logsPlan.recordsToPush.length,
+          pulledLogCount: logsPlan.pulledCount,
+          pushedBookmarkCount: bookmarksPlan.recordsToPush.length,
+          pulledBookmarkCount: bookmarksPlan.pulledCount,
           syncedAt: DateTime.now().toUtc(),
         ),
       );
@@ -235,8 +306,9 @@ final class SyncUserDataUseCase {
     }
   }
 
-  Future<(int, int)> _syncStudyProgress(String userId) async {
-    final remoteList = await _syncService.pullStudyProgress(userId: userId);
+  Future<_TableSyncPlan<StudyProgress>> _mergeStudyProgressLocally(
+    List<StudyProgress> remoteList,
+  ) async {
     final remoteMap = <String, StudyProgress>{
       for (final record in remoteList) record.wordId: record,
     };
@@ -247,19 +319,22 @@ final class SyncUserDataUseCase {
       Error(:final error) => throw error,
     };
 
-    var pulledCount = 0;
-    for (final remote in remoteList) {
-      final local = localMap[remote.wordId];
-      if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
-        final saveResult = await _studyProgressRepository.saveProgress(
+    final recordsToPull = <StudyProgress>[
+      for (final remote in remoteList)
+        if (localMap[remote.wordId] == null ||
+            remote.updatedAt.isAfter(localMap[remote.wordId]!.updatedAt))
           remote.copyWith(isDirty: false),
-        );
-        switch (saveResult) {
-          case Ok():
-            pulledCount += 1;
-          case Error(:final error):
-            throw error;
-        }
+    ];
+
+    if (recordsToPull.isNotEmpty) {
+      final saveResult = await _studyProgressRepository.saveProgressBatch(
+        recordsToPull,
+      );
+      switch (saveResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
       }
     }
 
@@ -277,29 +352,18 @@ final class SyncUserDataUseCase {
         })
         .toList(growable: false);
 
-    if (recordsToPush.isNotEmpty) {
-      await _syncService.pushStudyProgress(
-        userId: userId,
-        dirtyRecords: recordsToPush,
-      );
-    }
-    if (dirtyList.isNotEmpty) {
-      final markResult = await _studyProgressRepository.markAsSynced(
-        dirtyList.map((record) => record.wordId),
-      );
-      switch (markResult) {
-        case Ok():
-          break;
-        case Error(:final error):
-          throw error;
-      }
-    }
-
-    return (recordsToPush.length, pulledCount);
+    return _TableSyncPlan<StudyProgress>(
+      pulledCount: recordsToPull.length,
+      recordsToPush: recordsToPush,
+      dirtyIdsToClear: dirtyList
+          .map((record) => record.wordId)
+          .toList(growable: false),
+    );
   }
 
-  Future<(int, int)> _syncGrammarAttempts(String userId) async {
-    final remoteList = await _syncService.pullGrammarAttempts(userId: userId);
+  Future<_TableSyncPlan<GrammarAttempt>> _mergeGrammarAttemptsLocally(
+    List<GrammarAttempt> remoteList,
+  ) async {
     final remoteMap = <String, GrammarAttempt>{
       for (final attempt in remoteList) attempt.sentenceId: attempt,
     };
@@ -310,19 +374,22 @@ final class SyncUserDataUseCase {
       Error(:final error) => throw error,
     };
 
-    var pulledCount = 0;
-    for (final remote in remoteList) {
-      final local = localMap[remote.sentenceId];
-      if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
-        final saveResult = await _grammarRepository.saveAttempt(
+    final attemptsToPull = <GrammarAttempt>[
+      for (final remote in remoteList)
+        if (localMap[remote.sentenceId] == null ||
+            remote.updatedAt.isAfter(localMap[remote.sentenceId]!.updatedAt))
           remote.copyWith(isDirty: false),
-        );
-        switch (saveResult) {
-          case Ok():
-            pulledCount += 1;
-          case Error(:final error):
-            throw error;
-        }
+    ];
+
+    if (attemptsToPull.isNotEmpty) {
+      final saveResult = await _grammarRepository.saveAttemptsBatch(
+        attemptsToPull,
+      );
+      switch (saveResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
       }
     }
 
@@ -339,53 +406,27 @@ final class SyncUserDataUseCase {
         })
         .toList(growable: false);
 
-    if (attemptsToPush.isNotEmpty) {
-      await _syncService.pushGrammarAttempts(
-        userId: userId,
-        dirtyAttempts: attemptsToPush,
-      );
-    }
-    if (dirtyList.isNotEmpty) {
-      final markResult = await _grammarRepository.markAttemptsAsSynced(
-        dirtyList.map((attempt) => attempt.sentenceId),
-      );
-      switch (markResult) {
-        case Ok():
-          break;
-        case Error(:final error):
-          throw error;
-      }
-    }
-
-    return (attemptsToPush.length, pulledCount);
+    return _TableSyncPlan<GrammarAttempt>(
+      pulledCount: attemptsToPull.length,
+      recordsToPush: attemptsToPush,
+      dirtyIdsToClear: dirtyList
+          .map((attempt) => attempt.sentenceId)
+          .toList(growable: false),
+    );
   }
 
-  Future<void> _syncUserPreferences(String userId) async {
+  Future<UserPreferences?> _mergeUserPreferencesLocally(
+    UserPreferences? remote,
+  ) async {
     final localResult = await _userActivityRepository.getPreferences();
     final local = switch (localResult) {
       Ok(:final value) => value,
       Error(:final error) => throw error,
     };
 
-    final remote = await _syncService.pullUserPreferences(userId: userId);
     if (remote == null ||
         (local.isDirty && local.updatedAt.isAfter(remote.updatedAt))) {
-      await _syncService.pushUserPreferences(
-        userId: userId,
-        preferences: local,
-      );
-      if (local.isDirty) {
-        final saveResult = await _userActivityRepository.savePreferences(
-          local.copyWith(isDirty: false),
-        );
-        switch (saveResult) {
-          case Ok():
-            break;
-          case Error(:final error):
-            throw error;
-        }
-      }
-      return;
+      return local;
     }
 
     if (remote.updatedAt.isAfter(local.updatedAt) || !local.isDirty) {
@@ -399,10 +440,12 @@ final class SyncUserDataUseCase {
           throw error;
       }
     }
+    return null;
   }
 
-  Future<(int, int)> _syncDailyLogs(String userId) async {
-    final remoteLogs = await _syncService.pullDailyLogs(userId: userId);
+  Future<_TableSyncPlan<DailyStudyLog>> _mergeDailyLogsLocally(
+    List<DailyStudyLog> remoteLogs,
+  ) async {
     final localMapResult = await _userActivityRepository.getDailyLogsSince(
       _allHistoryMinDateKey,
     );
@@ -411,19 +454,11 @@ final class SyncUserDataUseCase {
       Error(:final error) => throw error,
     };
 
-    var pulledCount = 0;
+    final logsToUpsert = <DailyStudyLog>[];
     for (final remote in remoteLogs) {
       final local = localMap[remote.dateKey];
       if (local == null) {
-        final saveResult = await _userActivityRepository.saveDailyLog(
-          remote.copyWith(isDirty: false),
-        );
-        switch (saveResult) {
-          case Ok():
-            pulledCount += 1;
-          case Error(:final error):
-            throw error;
-        }
+        logsToUpsert.add(remote.copyWith(isDirty: false));
         continue;
       }
 
@@ -437,7 +472,7 @@ final class SyncUserDataUseCase {
         final latestUpdated = remote.updatedAt.isAfter(local.updatedAt)
             ? remote.updatedAt
             : local.updatedAt;
-        final saveResult = await _userActivityRepository.saveDailyLog(
+        logsToUpsert.add(
           DailyStudyLog(
             dateKey: remote.dateKey,
             vocabCount: mergedVocab,
@@ -446,12 +481,18 @@ final class SyncUserDataUseCase {
             isDirty: needsPushBack,
           ),
         );
-        switch (saveResult) {
-          case Ok():
-            pulledCount += 1;
-          case Error(:final error):
-            throw error;
-        }
+      }
+    }
+
+    if (logsToUpsert.isNotEmpty) {
+      final saveResult = await _userActivityRepository.saveDailyLogsBatch(
+        logsToUpsert,
+      );
+      switch (saveResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
       }
     }
 
@@ -461,24 +502,18 @@ final class SyncUserDataUseCase {
       Error(:final error) => throw error,
     };
 
-    if (dirtyLogs.isNotEmpty) {
-      await _syncService.pushDailyLogs(userId: userId, dirtyLogs: dirtyLogs);
-      final markResult = await _userActivityRepository.markDailyLogsAsSynced(
-        dirtyLogs.map((log) => log.dateKey),
-      );
-      switch (markResult) {
-        case Ok():
-          break;
-        case Error(:final error):
-          throw error;
-      }
-    }
-
-    return (dirtyLogs.length, pulledCount);
+    return _TableSyncPlan<DailyStudyLog>(
+      pulledCount: logsToUpsert.length,
+      recordsToPush: dirtyLogs,
+      dirtyIdsToClear: dirtyLogs
+          .map((log) => log.dateKey)
+          .toList(growable: false),
+    );
   }
 
-  Future<(int, int)> _syncBookmarks(String userId) async {
-    final remoteList = await _syncService.pullBookmarks(userId: userId);
+  Future<_TableSyncPlan<UserBookmark>> _mergeBookmarksLocally(
+    List<UserBookmark> remoteList,
+  ) async {
     final remoteMap = <String, UserBookmark>{
       for (final bookmark in remoteList) bookmark.bookmarkId: bookmark,
     };
@@ -489,19 +524,22 @@ final class SyncUserDataUseCase {
       Error(:final error) => throw error,
     };
 
-    var pulledCount = 0;
-    for (final remote in remoteList) {
-      final local = localMap[remote.bookmarkId];
-      if (local == null || remote.updatedAt.isAfter(local.updatedAt)) {
-        final saveResult = await _bookmarkRepository.saveBookmark(
+    final bookmarksToPull = <UserBookmark>[
+      for (final remote in remoteList)
+        if (localMap[remote.bookmarkId] == null ||
+            remote.updatedAt.isAfter(localMap[remote.bookmarkId]!.updatedAt))
           remote.copyWith(isDirty: false),
-        );
-        switch (saveResult) {
-          case Ok():
-            pulledCount += 1;
-          case Error(:final error):
-            throw error;
-        }
+    ];
+
+    if (bookmarksToPull.isNotEmpty) {
+      final saveResult = await _bookmarkRepository.saveBookmarksBatch(
+        bookmarksToPull,
+      );
+      switch (saveResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
       }
     }
 
@@ -518,15 +556,25 @@ final class SyncUserDataUseCase {
         })
         .toList(growable: false);
 
-    if (bookmarksToPush.isNotEmpty) {
-      await _syncService.pushBookmarks(
-        userId: userId,
-        dirtyBookmarks: bookmarksToPush,
-      );
-    }
-    if (dirtyList.isNotEmpty) {
-      final markResult = await _bookmarkRepository.markBookmarksAsSynced(
-        dirtyList.map((bookmark) => bookmark.bookmarkId),
+    return _TableSyncPlan<UserBookmark>(
+      pulledCount: bookmarksToPull.length,
+      recordsToPush: bookmarksToPush,
+      dirtyIdsToClear: dirtyList
+          .map((bookmark) => bookmark.bookmarkId)
+          .toList(growable: false),
+    );
+  }
+
+  Future<void> _clearSyncedDirtyFlags({
+    required List<String> dirtyWordIds,
+    required List<String> dirtySentenceIds,
+    required UserPreferences? pushedPreferences,
+    required List<String> dirtyLogDateKeys,
+    required List<String> dirtyBookmarkIds,
+  }) async {
+    if (dirtyWordIds.isNotEmpty) {
+      final markResult = await _studyProgressRepository.markAsSynced(
+        dirtyWordIds,
       );
       switch (markResult) {
         case Ok():
@@ -536,6 +584,66 @@ final class SyncUserDataUseCase {
       }
     }
 
-    return (bookmarksToPush.length, pulledCount);
+    if (dirtySentenceIds.isNotEmpty) {
+      final markResult = await _grammarRepository.markAttemptsAsSynced(
+        dirtySentenceIds,
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    if (pushedPreferences != null && pushedPreferences.isDirty) {
+      final saveResult = await _userActivityRepository.savePreferences(
+        pushedPreferences.copyWith(isDirty: false),
+      );
+      switch (saveResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    if (dirtyLogDateKeys.isNotEmpty) {
+      final markResult = await _userActivityRepository.markDailyLogsAsSynced(
+        dirtyLogDateKeys,
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    if (dirtyBookmarkIds.isNotEmpty) {
+      final markResult = await _bookmarkRepository.markBookmarksAsSynced(
+        dirtyBookmarkIds,
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
   }
+}
+
+/// 테이블별 로컬 병합 결과와 후속 원격 Push 및 `isDirty` 정리 대상을 묶는 내부 값 객체입니다.
+@immutable
+final class _TableSyncPlan<T> {
+  const _TableSyncPlan({
+    required this.pulledCount,
+    required this.recordsToPush,
+    required this.dirtyIdsToClear,
+  });
+
+  final int pulledCount;
+  final List<T> recordsToPush;
+  final List<String> dirtyIdsToClear;
 }
