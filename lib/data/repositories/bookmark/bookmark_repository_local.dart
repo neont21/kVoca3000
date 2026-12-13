@@ -48,6 +48,16 @@ final class BookmarkRepositoryLocal implements BookmarkRepository {
   }
 
   @override
+  Future<Result<void>> saveBookmarksBatch(List<UserBookmark> bookmarks) async {
+    try {
+      await _bookmarkLocalService.saveBookmarksBatch(bookmarks);
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
   Future<Result<void>> setBookmarked({
     required BookmarkItemType itemType,
     required String itemId,

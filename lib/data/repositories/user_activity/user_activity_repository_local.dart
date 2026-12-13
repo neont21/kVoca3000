@@ -101,6 +101,16 @@ final class UserActivityRepositoryLocal implements UserActivityRepository {
   }
 
   @override
+  Future<Result<void>> saveDailyLogsBatch(List<DailyStudyLog> logs) async {
+    try {
+      await _localService.saveDailyLogsBatch(logs);
+      return const Result.ok(null);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
   Future<Result<void>> clearAllActivity() async {
     try {
       await _localService.clearAllActivity();

@@ -42,17 +42,32 @@ final class BookmarkLocalService {
   /// 북마크 상태 [bookmark]를 로컬 DB에 저장(`UPSERT`)합니다.
   Future<void> saveBookmark(UserBookmark bookmark) {
     return _guardDatabase('saveBookmark', () async {
-      await _bookmarkDao.upsertBookmark(
-        db.UserBookmarksCompanion(
-          bookmarkId: Value(bookmark.bookmarkId),
-          itemType: Value(bookmark.itemType.name),
-          itemId: Value(bookmark.itemId),
-          isBookmarked: Value(bookmark.isBookmarked),
-          updatedAt: Value(bookmark.updatedAt.toUtc()),
-          isDirty: Value(bookmark.isDirty),
-        ),
-      );
+      await _bookmarkDao.upsertBookmark(_mapDomainToCompanion(bookmark));
     });
+  }
+
+  /// 여러 북마크 상태 [bookmarks]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<void> saveBookmarksBatch(List<UserBookmark> bookmarks) {
+    return _guardDatabase('saveBookmarksBatch', () async {
+      if (bookmarks.isEmpty) {
+        return;
+      }
+      final companions = bookmarks
+          .map(_mapDomainToCompanion)
+          .toList(growable: false);
+      await _bookmarkDao.upsertBookmarksBatch(companions);
+    });
+  }
+
+  db.UserBookmarksCompanion _mapDomainToCompanion(UserBookmark bookmark) {
+    return db.UserBookmarksCompanion(
+      bookmarkId: Value(bookmark.bookmarkId),
+      itemType: Value(bookmark.itemType.name),
+      itemId: Value(bookmark.itemId),
+      isBookmarked: Value(bookmark.isBookmarked),
+      updatedAt: Value(bookmark.updatedAt.toUtc()),
+      isDirty: Value(bookmark.isDirty),
+    );
   }
 
   /// 클라우드 미동기화(`isDirty == true`) 북마크 목록을 조회합니다.

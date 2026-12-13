@@ -23,6 +23,9 @@ abstract interface class GrammarRepository {
   /// Track 2 구문 풀이 결과 [attempt]를 저장(`UPSERT`)합니다.
   Future<Result<void>> saveAttempt(GrammarAttempt attempt);
 
+  /// 여러 Track 2 구문 풀이 결과 [attempts]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<Result<void>> saveAttemptsBatch(List<GrammarAttempt> attempts);
+
   /// 저장된 모든 Track 2 풀이 기록을 문장 ID 기준 맵으로 조회합니다.
   Future<Result<Map<String, GrammarAttempt>>> getAllAttemptsBySentenceId();
 

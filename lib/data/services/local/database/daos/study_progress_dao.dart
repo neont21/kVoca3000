@@ -45,6 +45,20 @@ class StudyProgressDao extends DatabaseAccessor<AppDatabase>
     await into(studyProgressRecords).insertOnConflictUpdate(companion);
   }
 
+  /// 여러 단어 학습 진도 [companions]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  ///
+  /// 클라우드 초기 동기화처럼 대량 레코드를 반영할 때 행 단위 `fsync` 병목을 방지합니다.
+  Future<void> upsertProgressBatch(
+    List<StudyProgressRecordsCompanion> companions,
+  ) async {
+    if (companions.isEmpty) {
+      return;
+    }
+    await batch((batchExecutor) {
+      batchExecutor.insertAllOnConflictUpdate(studyProgressRecords, companions);
+    });
+  }
+
   /// 클라우드 미동기화(`isDirty == true`) 행 목록을 조회합니다.
   Future<List<StudyProgressRecord>> selectDirtyRecords() {
     return (select(

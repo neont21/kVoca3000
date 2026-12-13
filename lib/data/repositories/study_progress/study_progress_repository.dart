@@ -21,6 +21,9 @@ abstract interface class StudyProgressRepository {
   /// 단어 학습 진도 [progress]를 로컬 DB에 저장(`UPSERT`)합니다.
   Future<Result<void>> saveProgress(StudyProgress progress);
 
+  /// 여러 단어 학습 진도 [progressList]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<Result<void>> saveProgressBatch(List<StudyProgress> progressList);
+
   /// 클라우드 미동기화(`isDirty == true`) 레코드 목록을 조회합니다.
   Future<Result<List<StudyProgress>>> getDirtyProgress();
 

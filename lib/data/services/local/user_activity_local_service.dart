@@ -115,16 +115,31 @@ final class UserActivityLocalService {
   /// 클라우드에서 내려받은 일별 학습 기록([log])을 로컬 DB에 UPSERT합니다.
   Future<void> saveDailyLog(DailyStudyLog log) {
     return _guardDatabase('saveDailyLog', () async {
-      await _userActivityDao.upsertDailyLog(
-        db.DailyStudyLogsCompanion(
-          dateKey: Value(log.dateKey),
-          vocabCount: Value(log.vocabCount),
-          grammarCount: Value(log.grammarCount),
-          updatedAt: Value(log.updatedAt.toUtc()),
-          isDirty: Value(log.isDirty),
-        ),
-      );
+      await _userActivityDao.upsertDailyLog(_mapDailyLogToCompanion(log));
     });
+  }
+
+  /// 여러 일별 학습 기록([logs])을 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<void> saveDailyLogsBatch(List<DailyStudyLog> logs) {
+    return _guardDatabase('saveDailyLogsBatch', () async {
+      if (logs.isEmpty) {
+        return;
+      }
+      final companions = logs
+          .map(_mapDailyLogToCompanion)
+          .toList(growable: false);
+      await _userActivityDao.upsertDailyLogsBatch(companions);
+    });
+  }
+
+  db.DailyStudyLogsCompanion _mapDailyLogToCompanion(DailyStudyLog log) {
+    return db.DailyStudyLogsCompanion(
+      dateKey: Value(log.dateKey),
+      vocabCount: Value(log.vocabCount),
+      grammarCount: Value(log.grammarCount),
+      updatedAt: Value(log.updatedAt.toUtc()),
+      isDirty: Value(log.isDirty),
+    );
   }
 
   /// 로컬 DB의 사용자 학습 옵션과 일별 학습 기록을 모두 초기화합니다.

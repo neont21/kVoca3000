@@ -57,24 +57,41 @@ final class StudyProgressLocalService {
   /// 단어 학습 진도 [progress]를 저장(`UPSERT`)합니다.
   Future<void> saveProgress(StudyProgress progress) {
     return _guardDatabase('saveProgress', () async {
-      await _studyProgressDao.upsertProgress(
-        db.StudyProgressRecordsCompanion(
-          wordId: Value(progress.wordId),
-          stability: Value(progress.stability),
-          difficulty: Value(progress.difficulty),
-          elapsedDays: Value(progress.elapsedDays),
-          scheduledDays: Value(progress.scheduledDays),
-          repetitions: Value(progress.repetitions),
-          lapses: Value(progress.lapses),
-          state: Value(progress.state.name),
-          dueAt: Value(progress.dueAt.toUtc()),
-          lastReviewedAt: Value(progress.lastReviewedAt?.toUtc()),
-          updatedAt: Value(progress.updatedAt.toUtc()),
-          isDirty: Value(progress.isDirty),
-          isExcluded: Value(progress.isExcluded),
-        ),
-      );
+      await _studyProgressDao.upsertProgress(_mapDomainToCompanion(progress));
     });
+  }
+
+  /// 여러 단어 학습 진도 [progressList]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<void> saveProgressBatch(List<StudyProgress> progressList) {
+    return _guardDatabase('saveProgressBatch', () async {
+      if (progressList.isEmpty) {
+        return;
+      }
+      final companions = progressList
+          .map(_mapDomainToCompanion)
+          .toList(growable: false);
+      await _studyProgressDao.upsertProgressBatch(companions);
+    });
+  }
+
+  db.StudyProgressRecordsCompanion _mapDomainToCompanion(
+    StudyProgress progress,
+  ) {
+    return db.StudyProgressRecordsCompanion(
+      wordId: Value(progress.wordId),
+      stability: Value(progress.stability),
+      difficulty: Value(progress.difficulty),
+      elapsedDays: Value(progress.elapsedDays),
+      scheduledDays: Value(progress.scheduledDays),
+      repetitions: Value(progress.repetitions),
+      lapses: Value(progress.lapses),
+      state: Value(progress.state.name),
+      dueAt: Value(progress.dueAt.toUtc()),
+      lastReviewedAt: Value(progress.lastReviewedAt?.toUtc()),
+      updatedAt: Value(progress.updatedAt.toUtc()),
+      isDirty: Value(progress.isDirty),
+      isExcluded: Value(progress.isExcluded),
+    );
   }
 
   /// 클라우드 미동기화(`isDirty == true`) 레코드 목록을 조회합니다.

@@ -64,6 +64,18 @@ final class StudyProgressRepositoryLocal implements StudyProgressRepository {
   }
 
   @override
+  Future<Result<void>> saveProgressBatch(
+    List<StudyProgress> progressList,
+  ) async {
+    try {
+      await _studyProgressLocalService.saveProgressBatch(progressList);
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
   Future<Result<List<StudyProgress>>> getDirtyProgress() async {
     try {
       final dirtyList = await _studyProgressLocalService.fetchDirtyRecords();

@@ -62,6 +62,16 @@ final class GrammarRepositoryLocal implements GrammarRepository {
   }
 
   @override
+  Future<Result<void>> saveAttemptsBatch(List<GrammarAttempt> attempts) async {
+    try {
+      await _grammarLocalService.saveAttemptsBatch(attempts);
+      return const Result.ok(null);
+    } on Exception catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
   Future<Result<Map<String, GrammarAttempt>>> getAllAttemptsBySentenceId() async {
     try {
       final attempts =

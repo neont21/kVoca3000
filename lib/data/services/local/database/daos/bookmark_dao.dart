@@ -50,6 +50,20 @@ class BookmarkDao extends DatabaseAccessor<AppDatabase>
     return into(userBookmarks).insertOnConflictUpdate(entry);
   }
 
+  /// 여러 북마크 행 [entries]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  ///
+  /// 클라우드 동기화 시 Tombstone 포함 전체 북마크 변경분을 한 번에 반영합니다.
+  Future<void> upsertBookmarksBatch(
+    List<UserBookmarksCompanion> entries,
+  ) async {
+    if (entries.isEmpty) {
+      return;
+    }
+    await batch((batchExecutor) {
+      batchExecutor.insertAllOnConflictUpdate(userBookmarks, entries);
+    });
+  }
+
   /// 클라우드 미동기화(`isDirty == true`) 북마크 행 목록을 조회합니다.
   Future<List<UserBookmarkRow>> selectDirtyBookmarks() {
     return (select(

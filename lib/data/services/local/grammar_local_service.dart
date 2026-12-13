@@ -71,17 +71,32 @@ final class GrammarLocalService {
   /// Track 2 구문 풀이 기록 [attempt]를 저장(`UPSERT`)합니다.
   Future<void> saveAttempt(GrammarAttempt attempt) {
     return _guardDatabase('saveAttempt', () async {
-      await _grammarDao.upsertAttempt(
-        db.GrammarAttemptsCompanion(
-          sentenceId: Value(attempt.sentenceId),
-          isCorrect: Value(attempt.isCorrect),
-          wrongCount: Value(attempt.wrongCount),
-          lastAttemptedAt: Value(attempt.lastAttemptedAt.toUtc()),
-          updatedAt: Value(attempt.updatedAt.toUtc()),
-          isDirty: Value(attempt.isDirty),
-        ),
-      );
+      await _grammarDao.upsertAttempt(_mapAttemptToCompanion(attempt));
     });
+  }
+
+  /// 여러 Track 2 구문 풀이 기록 [attempts]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<void> saveAttemptsBatch(List<GrammarAttempt> attempts) {
+    return _guardDatabase('saveAttemptsBatch', () async {
+      if (attempts.isEmpty) {
+        return;
+      }
+      final companions = attempts
+          .map(_mapAttemptToCompanion)
+          .toList(growable: false);
+      await _grammarDao.upsertAttemptsBatch(companions);
+    });
+  }
+
+  db.GrammarAttemptsCompanion _mapAttemptToCompanion(GrammarAttempt attempt) {
+    return db.GrammarAttemptsCompanion(
+      sentenceId: Value(attempt.sentenceId),
+      isCorrect: Value(attempt.isCorrect),
+      wrongCount: Value(attempt.wrongCount),
+      lastAttemptedAt: Value(attempt.lastAttemptedAt.toUtc()),
+      updatedAt: Value(attempt.updatedAt.toUtc()),
+      isDirty: Value(attempt.isDirty),
+    );
   }
 
   /// 저장된 모든 Track 2 풀이 기록을 `sentenceId -> GrammarAttempt` 맵으로 조회합니다.

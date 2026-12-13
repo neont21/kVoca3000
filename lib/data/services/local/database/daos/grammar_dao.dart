@@ -75,6 +75,20 @@ class GrammarDao extends DatabaseAccessor<AppDatabase> with _$GrammarDaoMixin {
     await into(grammarAttempts).insertOnConflictUpdate(companion);
   }
 
+  /// 여러 Track 2 풀이 기록 [companions]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  ///
+  /// 클라우드 동기화 시 다수 풀이 기록을 한 번에 반영해 I/O 오버헤드를 최소화합니다.
+  Future<void> upsertAttemptsBatch(
+    List<GrammarAttemptsCompanion> companions,
+  ) async {
+    if (companions.isEmpty) {
+      return;
+    }
+    await batch((batchExecutor) {
+      batchExecutor.insertAllOnConflictUpdate(grammarAttempts, companions);
+    });
+  }
+
   /// 저장된 모든 Track 2 풀이 기록을 조회합니다.
   Future<List<GrammarAttempt>> selectAllAttempts() {
     return select(grammarAttempts).get();

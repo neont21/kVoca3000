@@ -15,6 +15,9 @@ abstract interface class BookmarkRepository {
   /// 북마크 상태 [bookmark]를 로컬 DB에 저장(`UPSERT`)합니다.
   Future<Result<void>> saveBookmark(UserBookmark bookmark);
 
+  /// 여러 북마크 상태 [bookmarks]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  Future<Result<void>> saveBookmarksBatch(List<UserBookmark> bookmarks);
+
   /// 특정 항목([itemType], [itemId])의 북마크 상태를 토글/지정 저장합니다.
   Future<Result<void>> setBookmarked({
     required BookmarkItemType itemType,

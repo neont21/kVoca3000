@@ -89,6 +89,20 @@ class UserActivityDao extends DatabaseAccessor<AppDatabase>
     return into(dailyStudyLogs).insertOnConflictUpdate(entry);
   }
 
+  /// 여러 일별 학습 기록 [entries]를 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
+  ///
+  /// 클라우드 동기화 병합 시 날짜별 기록을 한 번에 커밋하여 쓰기 지연을 줄입니다.
+  Future<void> upsertDailyLogsBatch(
+    List<DailyStudyLogsCompanion> entries,
+  ) async {
+    if (entries.isEmpty) {
+      return;
+    }
+    await batch((batchExecutor) {
+      batchExecutor.insertAllOnConflictUpdate(dailyStudyLogs, entries);
+    });
+  }
+
   /// 클라우드 미동기화(`isDirty == true`) 일별 학습 기록 목록을 조회합니다.
   Future<List<DailyStudyLogRow>> selectDirtyDailyLogs() {
     return (select(
