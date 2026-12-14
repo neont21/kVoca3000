@@ -40,9 +40,15 @@ final class ContentSyncRepositoryLocal implements ContentSyncRepository {
         manifest.bundleId,
       );
 
-      if (installed != null &&
-          installed.versionCode >= manifest.bundleVersion &&
-          installed.sha256Hash == manifest.sha256) {
+      // 원격 번들 등으로 이미 더 높은 버전이 설치되어 있으면 해시와 무관하게 다운그레이드를 방지합니다.
+      // 동일 버전인 경우에만 SHA-256 해시 불일치 시 내장 에셋으로 재시딩합니다.
+      final isAlreadyNewerVersion =
+          installed != null && installed.versionCode > manifest.bundleVersion;
+      final isSameVersionAndHash =
+          installed != null &&
+          installed.versionCode == manifest.bundleVersion &&
+          installed.sha256Hash == manifest.sha256;
+      if (isAlreadyNewerVersion || isSameVersionAndHash) {
         return const Result.ok(false);
       }
 
