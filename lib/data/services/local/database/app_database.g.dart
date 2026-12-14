@@ -4294,6 +4294,231 @@ class UserBookmarksCompanion extends UpdateCompanion<UserBookmarkRow> {
   }
 }
 
+class $SyncCheckpointsTable extends SyncCheckpoints
+    with TableInfo<$SyncCheckpointsTable, SyncCheckpointRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncCheckpointsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [userId, lastSyncedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_checkpoints';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncCheckpointRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lastSyncedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId};
+  @override
+  SyncCheckpointRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncCheckpointRow(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncCheckpointsTable createAlias(String alias) {
+    return $SyncCheckpointsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncCheckpointRow extends DataClass
+    implements Insertable<SyncCheckpointRow> {
+  /// Firebase Authentication 사용자 식별자 (`uid`).
+  final String userId;
+
+  /// 마지막으로 성공 완료된 동기화 시작 기준 시각 (UTC).
+  final DateTime lastSyncedAt;
+  const SyncCheckpointRow({required this.userId, required this.lastSyncedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    return map;
+  }
+
+  SyncCheckpointsCompanion toCompanion(bool nullToAbsent) {
+    return SyncCheckpointsCompanion(
+      userId: Value(userId),
+      lastSyncedAt: Value(lastSyncedAt),
+    );
+  }
+
+  factory SyncCheckpointRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncCheckpointRow(
+      userId: serializer.fromJson<String>(json['userId']),
+      lastSyncedAt: serializer.fromJson<DateTime>(json['lastSyncedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'lastSyncedAt': serializer.toJson<DateTime>(lastSyncedAt),
+    };
+  }
+
+  SyncCheckpointRow copyWith({String? userId, DateTime? lastSyncedAt}) =>
+      SyncCheckpointRow(
+        userId: userId ?? this.userId,
+        lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      );
+  SyncCheckpointRow copyWithCompanion(SyncCheckpointsCompanion data) {
+    return SyncCheckpointRow(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncCheckpointRow(')
+          ..write('userId: $userId, ')
+          ..write('lastSyncedAt: $lastSyncedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(userId, lastSyncedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncCheckpointRow &&
+          other.userId == this.userId &&
+          other.lastSyncedAt == this.lastSyncedAt);
+}
+
+class SyncCheckpointsCompanion extends UpdateCompanion<SyncCheckpointRow> {
+  final Value<String> userId;
+  final Value<DateTime> lastSyncedAt;
+  final Value<int> rowid;
+  const SyncCheckpointsCompanion({
+    this.userId = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncCheckpointsCompanion.insert({
+    required String userId,
+    required DateTime lastSyncedAt,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       lastSyncedAt = Value(lastSyncedAt);
+  static Insertable<SyncCheckpointRow> custom({
+    Expression<String>? userId,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncCheckpointsCompanion copyWith({
+    Value<String>? userId,
+    Value<DateTime>? lastSyncedAt,
+    Value<int>? rowid,
+  }) {
+    return SyncCheckpointsCompanion(
+      userId: userId ?? this.userId,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncCheckpointsCompanion(')
+          ..write('userId: $userId, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4315,6 +4540,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $UserPreferencesRecordsTable(this);
   late final $DailyStudyLogsTable dailyStudyLogs = $DailyStudyLogsTable(this);
   late final $UserBookmarksTable userBookmarks = $UserBookmarksTable(this);
+  late final $SyncCheckpointsTable syncCheckpoints = $SyncCheckpointsTable(
+    this,
+  );
   late final Index idxWordsLevel = Index(
     'idx_words_level',
     'CREATE INDEX idx_words_level ON words (level)',
@@ -4381,6 +4609,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     userPreferencesRecords,
     dailyStudyLogs,
     userBookmarks,
+    syncCheckpoints,
     idxWordsLevel,
     idxWordsHeadword,
     idxGrammarCategory,
@@ -7508,6 +7737,166 @@ typedef $$UserBookmarksTableProcessedTableManager =
       UserBookmarkRow,
       PrefetchHooks Function()
     >;
+typedef $$SyncCheckpointsTableCreateCompanionBuilder =
+    SyncCheckpointsCompanion Function({
+      required String userId,
+      required DateTime lastSyncedAt,
+      Value<int> rowid,
+    });
+typedef $$SyncCheckpointsTableUpdateCompanionBuilder =
+    SyncCheckpointsCompanion Function({
+      Value<String> userId,
+      Value<DateTime> lastSyncedAt,
+      Value<int> rowid,
+    });
+
+class $$SyncCheckpointsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncCheckpointsTable> {
+  $$SyncCheckpointsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncCheckpointsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncCheckpointsTable> {
+  $$SyncCheckpointsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncCheckpointsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncCheckpointsTable> {
+  $$SyncCheckpointsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$SyncCheckpointsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncCheckpointsTable,
+          SyncCheckpointRow,
+          $$SyncCheckpointsTableFilterComposer,
+          $$SyncCheckpointsTableOrderingComposer,
+          $$SyncCheckpointsTableAnnotationComposer,
+          $$SyncCheckpointsTableCreateCompanionBuilder,
+          $$SyncCheckpointsTableUpdateCompanionBuilder,
+          (
+            SyncCheckpointRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SyncCheckpointsTable,
+              SyncCheckpointRow
+            >,
+          ),
+          SyncCheckpointRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncCheckpointsTableTableManager(
+    _$AppDatabase db,
+    $SyncCheckpointsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncCheckpointsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncCheckpointsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncCheckpointsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<DateTime> lastSyncedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncCheckpointsCompanion(
+                userId: userId,
+                lastSyncedAt: lastSyncedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required DateTime lastSyncedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncCheckpointsCompanion.insert(
+                userId: userId,
+                lastSyncedAt: lastSyncedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncCheckpointsTable, SyncCheckpointRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncCheckpointsTable,
+                    SyncCheckpointRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncCheckpointsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncCheckpointsTable,
+      SyncCheckpointRow,
+      $$SyncCheckpointsTableFilterComposer,
+      $$SyncCheckpointsTableOrderingComposer,
+      $$SyncCheckpointsTableAnnotationComposer,
+      $$SyncCheckpointsTableCreateCompanionBuilder,
+      $$SyncCheckpointsTableUpdateCompanionBuilder,
+      (
+        SyncCheckpointRow,
+        BaseReferences<_$AppDatabase, $SyncCheckpointsTable, SyncCheckpointRow>,
+      ),
+      SyncCheckpointRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7533,4 +7922,6 @@ class $AppDatabaseManager {
       $$DailyStudyLogsTableTableManager(_db, _db.dailyStudyLogs);
   $$UserBookmarksTableTableManager get userBookmarks =>
       $$UserBookmarksTableTableManager(_db, _db.userBookmarks);
+  $$SyncCheckpointsTableTableManager get syncCheckpoints =>
+      $$SyncCheckpointsTableTableManager(_db, _db.syncCheckpoints);
 }

@@ -111,6 +111,29 @@ final class UserActivityRepositoryLocal implements UserActivityRepository {
   }
 
   @override
+  Future<Result<DateTime?>> getLastSyncedAt(String userId) async {
+    try {
+      final lastSyncedAt = await _localService.fetchLastSyncedAt(userId);
+      return Result.ok(lastSyncedAt);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
+  Future<Result<void>> saveLastSyncedAt({
+    required String userId,
+    required DateTime syncedAt,
+  }) async {
+    try {
+      await _localService.saveLastSyncedAt(userId: userId, syncedAt: syncedAt);
+      return const Result.ok(null);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
   Future<Result<void>> clearAllActivity() async {
     try {
       await _localService.clearAllActivity();

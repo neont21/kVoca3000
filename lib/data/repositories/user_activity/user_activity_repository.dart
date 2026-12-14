@@ -37,6 +37,17 @@ abstract interface class UserActivityRepository {
   /// 여러 일별 학습 기록([logs])을 단일 트랜잭션 배치로 일괄 저장(`UPSERT`)합니다.
   Future<Result<void>> saveDailyLogsBatch(List<DailyStudyLog> logs);
 
-  /// 로컬 DB의 사용자 학습 옵션 및 일별 학습 기록을 모두 초기화합니다.
+  /// 특정 사용자([userId])의 마지막 클라우드 동기화 완료 시각(UTC)을 조회합니다.
+  ///
+  /// 최초 동기화 전이거나 로그아웃 직후에는 `null`을 반환합니다.
+  Future<Result<DateTime?>> getLastSyncedAt(String userId);
+
+  /// 특정 사용자([userId])의 마지막 클라우드 동기화 완료 시각([syncedAt])을 영구 저장합니다.
+  Future<Result<void>> saveLastSyncedAt({
+    required String userId,
+    required DateTime syncedAt,
+  });
+
+  /// 로컬 DB의 사용자 학습 옵션, 일별 학습 기록 및 동기화 워터마크를 모두 초기화합니다.
   Future<Result<void>> clearAllActivity();
 }

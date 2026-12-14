@@ -12,6 +12,7 @@ import 'package:k_voca_3000/data/services/local/database/tables/grammar_attempts
 import 'package:k_voca_3000/data/services/local/database/tables/grammar_sentences_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/sentence_word_links_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/study_progress_records_table.dart';
+import 'package:k_voca_3000/data/services/local/database/tables/sync_checkpoints_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/user_bookmarks_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/user_preferences_records_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/words_table.dart';
@@ -33,6 +34,7 @@ part 'app_database.g.dart';
     UserPreferencesRecords,
     DailyStudyLogs,
     UserBookmarks,
+    SyncCheckpoints,
   ],
   daos: <Type>[
     VocabDao,
@@ -52,7 +54,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -69,6 +71,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 4) {
         await migrator.createTable(userBookmarks);
+      }
+      if (from < 5) {
+        await migrator.createTable(syncCheckpoints);
       }
     },
     beforeOpen: (details) async {

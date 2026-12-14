@@ -7,6 +7,7 @@ mixin _$UserActivityDaoMixin on DatabaseAccessor<AppDatabase> {
   $UserPreferencesRecordsTable get userPreferencesRecords =>
       attachedDatabase.userPreferencesRecords;
   $DailyStudyLogsTable get dailyStudyLogs => attachedDatabase.dailyStudyLogs;
+  $SyncCheckpointsTable get syncCheckpoints => attachedDatabase.syncCheckpoints;
   UserActivityDaoManager get managers => UserActivityDaoManager(this);
 }
 
@@ -22,5 +23,10 @@ class UserActivityDaoManager {
       $$DailyStudyLogsTableTableManager(
         _db.attachedDatabase,
         _db.dailyStudyLogs,
+      );
+  $$SyncCheckpointsTableTableManager get syncCheckpoints =>
+      $$SyncCheckpointsTableTableManager(
+        _db.attachedDatabase,
+        _db.syncCheckpoints,
       );
 }

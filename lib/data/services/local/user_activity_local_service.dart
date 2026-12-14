@@ -142,7 +142,30 @@ final class UserActivityLocalService {
     );
   }
 
-  /// 로컬 DB의 사용자 학습 옵션과 일별 학습 기록을 모두 초기화합니다.
+  /// 특정 사용자([userId])의 마지막 클라우드 동기화 완료 시각(UTC)을 조회합니다.
+  ///
+  /// 최초 로그인 등 동기화 이력이 없으면 `null`을 반환합니다.
+  Future<DateTime?> fetchLastSyncedAt(String userId) {
+    return _guardDatabase('fetchLastSyncedAt', () async {
+      final row = await _userActivityDao.selectSyncCheckpoint(userId);
+      return row?.lastSyncedAt.toUtc();
+    });
+  }
+
+  /// 특정 사용자([userId])의 마지막 클라우드 동기화 완료 시각([syncedAt])을 저장합니다.
+  Future<void> saveLastSyncedAt({
+    required String userId,
+    required DateTime syncedAt,
+  }) {
+    return _guardDatabase('saveLastSyncedAt', () async {
+      await _userActivityDao.upsertSyncCheckpoint(
+        userId: userId,
+        syncedAt: syncedAt,
+      );
+    });
+  }
+
+  /// 로컬 DB의 사용자 학습 옵션, 일별 학습 기록 및 동기화 워터마크를 모두 초기화합니다.
   Future<void> clearAllActivity() {
     return _guardDatabase('clearAllActivity', () async {
       await _userActivityDao.deleteAllActivity();

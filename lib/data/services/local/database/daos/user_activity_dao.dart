@@ -1,14 +1,15 @@
 import 'package:drift/drift.dart';
 import 'package:k_voca_3000/data/services/local/database/app_database.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/daily_study_logs_table.dart';
+import 'package:k_voca_3000/data/services/local/database/tables/sync_checkpoints_table.dart';
 import 'package:k_voca_3000/data/services/local/database/tables/user_preferences_records_table.dart';
 
 part 'user_activity_dao.g.dart';
 
-/// 사용자 학습 옵션([UserPreferencesRecords]) 및 일별 학습 기록([DailyStudyLogs])을
-/// 관리하는 Drift DAO입니다.
+/// 사용자 학습 옵션([UserPreferencesRecords]), 일별 학습 기록([DailyStudyLogs]) 및
+/// 증분 동기화 워터마크([SyncCheckpoints])를 관리하는 Drift DAO입니다.
 @DriftAccessor(
-  tables: <Type>[UserPreferencesRecords, DailyStudyLogs],
+  tables: <Type>[UserPreferencesRecords, DailyStudyLogs, SyncCheckpoints],
 )
 class UserActivityDao extends DatabaseAccessor<AppDatabase>
     with _$UserActivityDaoMixin {
@@ -117,11 +118,32 @@ class UserActivityDao extends DatabaseAccessor<AppDatabase>
         .write(const DailyStudyLogsCompanion(isDirty: Value(false)));
   }
 
-  /// 로컬에 저장된 사용자 학습 옵션과 일별 학습 기록을 트랜잭션으로 모두 삭제합니다.
+  /// 특정 사용자([userId])의 마지막 동기화 완료 시각(워터마크)을 조회합니다.
+  Future<SyncCheckpointRow?> selectSyncCheckpoint(String userId) {
+    return (select(
+      syncCheckpoints,
+    )..where((table) => table.userId.equals(userId))).getSingleOrNull();
+  }
+
+  /// 특정 사용자([userId])의 마지막 동기화 완료 시각([syncedAt])을 저장(`UPSERT`)합니다.
+  Future<void> upsertSyncCheckpoint({
+    required String userId,
+    required DateTime syncedAt,
+  }) {
+    return into(syncCheckpoints).insertOnConflictUpdate(
+      SyncCheckpointsCompanion(
+        userId: Value(userId),
+        lastSyncedAt: Value(syncedAt.toUtc()),
+      ),
+    );
+  }
+
+  /// 로컬에 저장된 사용자 학습 옵션, 일별 학습 기록 및 동기화 워터마크를 트랜잭션으로 모두 삭제합니다.
   Future<void> deleteAllActivity() {
     return transaction(() async {
       await delete(userPreferencesRecords).go();
       await delete(dailyStudyLogs).go();
+      await delete(syncCheckpoints).go();
     });
   }
 }
