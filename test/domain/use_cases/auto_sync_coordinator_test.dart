@@ -106,6 +106,15 @@ void main() {
     when(() => userActivityRepository.getDirtyDailyLogs()).thenAnswer(
       (_) async => const Result.ok(<DailyStudyLog>[]),
     );
+    when(() => userActivityRepository.getLastSyncedAt(any())).thenAnswer(
+      (_) async => const Result.ok(null),
+    );
+    when(
+      () => userActivityRepository.saveLastSyncedAt(
+        userId: any(named: 'userId'),
+        syncedAt: any(named: 'syncedAt'),
+      ),
+    ).thenAnswer((_) async => const Result.ok(null));
     when(() => bookmarkRepository.getAllBookmarksMap()).thenAnswer(
       (_) async => const Result.ok(<String, UserBookmark>{}),
     );
@@ -115,7 +124,10 @@ void main() {
 
     // 기본 원격 응답
     when(
-      () => syncService.pullStudyProgress(userId: any(named: 'userId')),
+      () => syncService.pullStudyProgress(
+        userId: any(named: 'userId'),
+        updatedAfter: any(named: 'updatedAfter'),
+      ),
     ).thenAnswer((_) async => const <StudyProgress>[]);
     when(
       () => syncService.pushStudyProgress(
@@ -124,7 +136,10 @@ void main() {
       ),
     ).thenAnswer((_) async {});
     when(
-      () => syncService.pullGrammarAttempts(userId: any(named: 'userId')),
+      () => syncService.pullGrammarAttempts(
+        userId: any(named: 'userId'),
+        updatedAfter: any(named: 'updatedAfter'),
+      ),
     ).thenAnswer((_) async => const <GrammarAttempt>[]);
     when(
       () => syncService.pullUserPreferences(userId: any(named: 'userId')),
@@ -136,10 +151,16 @@ void main() {
       ),
     ).thenAnswer((_) async {});
     when(
-      () => syncService.pullDailyLogs(userId: any(named: 'userId')),
+      () => syncService.pullDailyLogs(
+        userId: any(named: 'userId'),
+        updatedAfter: any(named: 'updatedAfter'),
+      ),
     ).thenAnswer((_) async => const <DailyStudyLog>[]);
     when(
-      () => syncService.pullBookmarks(userId: any(named: 'userId')),
+      () => syncService.pullBookmarks(
+        userId: any(named: 'userId'),
+        updatedAfter: any(named: 'updatedAfter'),
+      ),
     ).thenAnswer((_) async => const <UserBookmark>[]);
   });
 

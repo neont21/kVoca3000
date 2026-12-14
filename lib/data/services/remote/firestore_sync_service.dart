@@ -25,6 +25,20 @@ final class FirestoreSyncService implements SyncService {
     return _firestore.collection('users').doc(userId);
   }
 
+  /// [updatedAfter]가 주어지면 `updatedAt >= ISO-8601 UTC` 조건을 적용한 증분 쿼리를 반환합니다.
+  Query<Map<String, dynamic>> _buildDeltaQuery(
+    CollectionReference<Map<String, dynamic>> collection,
+    DateTime? updatedAfter,
+  ) {
+    if (updatedAfter == null) {
+      return collection;
+    }
+    return collection.where(
+      'updatedAt',
+      isGreaterThanOrEqualTo: updatedAfter.toUtc().toIso8601String(),
+    );
+  }
+
   @override
   Future<void> pushStudyProgress({
     required String userId,
@@ -66,9 +80,13 @@ final class FirestoreSyncService implements SyncService {
   @override
   Future<List<StudyProgress>> pullStudyProgress({
     required String userId,
+    DateTime? updatedAfter,
   }) async {
     return _guardFirestore(() async {
-      final snapshot = await _userRoot(userId).collection('studyProgress').get();
+      final snapshot = await _buildDeltaQuery(
+        _userRoot(userId).collection('studyProgress'),
+        updatedAfter,
+      ).get();
       return snapshot.docs
           .map((doc) {
             final data = doc.data();
@@ -129,11 +147,13 @@ final class FirestoreSyncService implements SyncService {
   @override
   Future<List<GrammarAttempt>> pullGrammarAttempts({
     required String userId,
+    DateTime? updatedAfter,
   }) async {
     return _guardFirestore(() async {
-      final snapshot = await _userRoot(
-        userId,
-      ).collection('grammarAttempts').get();
+      final snapshot = await _buildDeltaQuery(
+        _userRoot(userId).collection('grammarAttempts'),
+        updatedAfter,
+      ).get();
       return snapshot.docs
           .map((doc) {
             final data = doc.data();
@@ -234,9 +254,15 @@ final class FirestoreSyncService implements SyncService {
   }
 
   @override
-  Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async {
+  Future<List<DailyStudyLog>> pullDailyLogs({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async {
     return _guardFirestore(() async {
-      final snapshot = await _userRoot(userId).collection('dailyLogs').get();
+      final snapshot = await _buildDeltaQuery(
+        _userRoot(userId).collection('dailyLogs'),
+        updatedAfter,
+      ).get();
       return snapshot.docs
           .map((doc) {
             final data = doc.data();
@@ -286,9 +312,15 @@ final class FirestoreSyncService implements SyncService {
   }
 
   @override
-  Future<List<UserBookmark>> pullBookmarks({required String userId}) async {
+  Future<List<UserBookmark>> pullBookmarks({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async {
     return _guardFirestore(() async {
-      final snapshot = await _userRoot(userId).collection('bookmarks').get();
+      final snapshot = await _buildDeltaQuery(
+        _userRoot(userId).collection('bookmarks'),
+        updatedAfter,
+      ).get();
       return snapshot.docs
           .map((doc) {
             final data = doc.data();

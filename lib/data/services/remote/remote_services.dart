@@ -82,8 +82,13 @@ abstract interface class SyncService {
     required List<StudyProgress> dirtyRecords,
   });
 
-  /// 원격에 저장된 사용자의 전체 단어 학습 진도를 내려받습니다.
-  Future<List<StudyProgress>> pullStudyProgress({required String userId});
+  /// 원격에 저장된 사용자의 단어 학습 진도를 내려받습니다.
+  ///
+  /// [updatedAfter]가 지정되면 해당 UTC 시각 이상으로 수정된 문서만 증분 조회합니다.
+  Future<List<StudyProgress>> pullStudyProgress({
+    required String userId,
+    DateTime? updatedAfter,
+  });
 
   /// 로컬에서 변경된(`isDirty == true`) Track 2 구문 풀이 기록을 원격에 업로드합니다.
   Future<void> pushGrammarAttempts({
@@ -91,8 +96,13 @@ abstract interface class SyncService {
     required List<GrammarAttempt> dirtyAttempts,
   });
 
-  /// 원격에 저장된 사용자의 전체 Track 2 구문 풀이 기록을 내려받습니다.
-  Future<List<GrammarAttempt>> pullGrammarAttempts({required String userId});
+  /// 원격에 저장된 사용자의 Track 2 구문 풀이 기록을 내려받습니다.
+  ///
+  /// [updatedAfter]가 지정되면 해당 UTC 시각 이상으로 수정된 문서만 증분 조회합니다.
+  Future<List<GrammarAttempt>> pullGrammarAttempts({
+    required String userId,
+    DateTime? updatedAfter,
+  });
 
   /// 사용자 학습 옵션을 원격에 업로드합니다.
   Future<void> pushUserPreferences({
@@ -110,7 +120,12 @@ abstract interface class SyncService {
   });
 
   /// 원격에 저장된 사용자의 일별 학습 기록 목록을 내려받습니다.
-  Future<List<DailyStudyLog>> pullDailyLogs({required String userId});
+  ///
+  /// [updatedAfter]가 지정되면 해당 UTC 시각 이상으로 수정된 문서만 증분 조회합니다.
+  Future<List<DailyStudyLog>> pullDailyLogs({
+    required String userId,
+    DateTime? updatedAfter,
+  });
 
   /// 로컬에서 변경된(`isDirty == true`) 단어·구문 북마크를 원격에 업로드합니다.
   Future<void> pushBookmarks({
@@ -118,8 +133,13 @@ abstract interface class SyncService {
     required List<UserBookmark> dirtyBookmarks,
   });
 
-  /// 원격에 저장된 사용자의 전체 단어·구문 북마크(Tombstone 포함)를 내려받습니다.
-  Future<List<UserBookmark>> pullBookmarks({required String userId});
+  /// 원격에 저장된 사용자의 단어·구문 북마크(Tombstone 포함)를 내려받습니다.
+  ///
+  /// [updatedAfter]가 지정되면 해당 UTC 시각 이상으로 수정된 문서만 증분 조회합니다.
+  Future<List<UserBookmark>> pullBookmarks({
+    required String userId,
+    DateTime? updatedAfter,
+  });
 
   /// 계정 탈퇴 시 원격에 저장된 사용자의 모든 하위 컬렉션 문서를 영구 삭제합니다.
   Future<void> deleteAllUserData({required String userId});
@@ -176,6 +196,7 @@ final class NoOpSyncService implements SyncService {
   @override
   Future<List<StudyProgress>> pullStudyProgress({
     required String userId,
+    DateTime? updatedAfter,
   }) async => const <StudyProgress>[];
 
   @override
@@ -187,6 +208,7 @@ final class NoOpSyncService implements SyncService {
   @override
   Future<List<GrammarAttempt>> pullGrammarAttempts({
     required String userId,
+    DateTime? updatedAfter,
   }) async => const <GrammarAttempt>[];
 
   @override
@@ -207,8 +229,10 @@ final class NoOpSyncService implements SyncService {
   }) async {}
 
   @override
-  Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
-      const <DailyStudyLog>[];
+  Future<List<DailyStudyLog>> pullDailyLogs({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async => const <DailyStudyLog>[];
 
   @override
   Future<void> pushBookmarks({
@@ -217,8 +241,10 @@ final class NoOpSyncService implements SyncService {
   }) async {}
 
   @override
-  Future<List<UserBookmark>> pullBookmarks({required String userId}) async =>
-      const <UserBookmark>[];
+  Future<List<UserBookmark>> pullBookmarks({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async => const <UserBookmark>[];
 
   @override
   Future<void> deleteAllUserData({required String userId}) async {}

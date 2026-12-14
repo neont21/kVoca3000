@@ -74,12 +74,15 @@ final class SyncSummary {
 ///   여러 기기에서 같은 날 학습한 기록이 유실되지 않도록 항목별 최댓값(`max`)으로 병합합니다.
 final class SyncUserDataUseCase {
   /// 로컬 Repository 4종과 원격 [SyncService]를 주입받아 생성합니다.
+  ///
+  /// [clock]은 단위 테스트에서 동기화 기준 시각과 5분 안전 버퍼를 결정적으로 검증하기 위한 선택 주입입니다.
   const SyncUserDataUseCase({
     required this._studyProgressRepository,
     required this._grammarRepository,
     required this._userActivityRepository,
     required this._bookmarkRepository,
     required this._syncService,
+    this._clock,
   });
 
   final StudyProgressRepository _studyProgressRepository;
@@ -87,8 +90,14 @@ final class SyncUserDataUseCase {
   final UserActivityRepository _userActivityRepository;
   final BookmarkRepository _bookmarkRepository;
   final SyncService _syncService;
+  final DateTime Function()? _clock;
 
   static const String _allHistoryMinDateKey = '2000-01-01';
+
+  /// 다중 기기 간 시계 오차(Clock Skew)로 인한 증분 Pull 누락을 방지하기 위한 안전 버퍼입니다.
+  static const Duration deltaSyncOverlapWindow = Duration(minutes: 5);
+
+  DateTime _nowUtc() => (_clock?.call() ?? DateTime.now()).toUtc();
 
   /// 로컬 사용자 데이터 5개 테이블 중 클라우드에 미반영된 변경 사항(`isDirty`)이 존재하는지 확인합니다.
   ///
@@ -156,44 +165,108 @@ final class SyncUserDataUseCase {
 
   /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록·북마크)를 양방향 동기화합니다.
   ///
-  /// 1. **원격 병렬 Pull**: 5개 Firestore 컬렉션을 `Future.wait`로 동시 조회해 네트워크 왕복 지연을 최소화합니다.
+  /// 1. **워터마크 조회 및 병렬 Pull/로컬 읽기**: 마지막 동기화 시각(`lastSyncedAt`)이 존재하면
+  ///    5분 안전 버퍼([deltaSyncOverlapWindow])를 적용해 변경분만 증분 Pull하며,
+  ///    네트워크 대기 시간 동안 로컬 5개 테이블 조회를 병렬로 중첩 실행합니다.
   /// 2. **로컬 배치 병합**: 테이블별 Pull 반영분을 단일 Drift `batch` 트랜잭션으로 일괄 UPSERT합니다.
-  /// 3. **원격 병렬 Push**: 업로드 대상이 있는 컬렉션만 `Future.wait`로 동시 업로드한 뒤 `isDirty`를 해제합니다.
+  /// 3. **원격 병렬 Push**: 업로드 대상이 있는 컬렉션만 `Future.wait`로 동시 업로드합니다.
+  /// 4. **상태 확정**: `isDirty` 플래그를 일괄 해제하고 동기화 시작 시각([syncStartedAt])을
+  ///    새 워터마크로 저장합니다.
   Future<Result<SyncSummary>> execute({required String userId}) async {
     try {
-      // 1단계: 5개 원격 컬렉션 동시 Pull
+      final syncStartedAt = _nowUtc();
+      final lastSyncedResult = await _userActivityRepository.getLastSyncedAt(
+        userId,
+      );
+      final lastSyncedAt = switch (lastSyncedResult) {
+        Ok(:final value) => value,
+        Error(:final error) => throw error,
+      };
+      final pullUpdatedAfter = lastSyncedAt?.subtract(deltaSyncOverlapWindow);
+
+      // 1단계: 5개 원격 컬렉션 동시 Pull + 5개 로컬 테이블 조회 중첩 실행
       late final List<StudyProgress> remoteProgress;
       late final List<GrammarAttempt> remoteAttempts;
       late final UserPreferences? remotePreferences;
       late final List<DailyStudyLog> remoteLogs;
       late final List<UserBookmark> remoteBookmarks;
+      late final Map<String, StudyProgress> localProgressMap;
+      late final Map<String, GrammarAttempt> localAttemptsMap;
+      late final UserPreferences localPreferences;
+      late final Map<String, DailyStudyLog> localLogsMap;
+      late final Map<String, UserBookmark> localBookmarksMap;
 
       await Future.wait<void>(<Future<void>>[
         _syncService
-            .pullStudyProgress(userId: userId)
+            .pullStudyProgress(userId: userId, updatedAfter: pullUpdatedAfter)
             .then((records) => remoteProgress = records),
         _syncService
-            .pullGrammarAttempts(userId: userId)
+            .pullGrammarAttempts(userId: userId, updatedAfter: pullUpdatedAfter)
             .then((attempts) => remoteAttempts = attempts),
         _syncService
             .pullUserPreferences(userId: userId)
             .then((preferences) => remotePreferences = preferences),
         _syncService
-            .pullDailyLogs(userId: userId)
+            .pullDailyLogs(userId: userId, updatedAfter: pullUpdatedAfter)
             .then((logs) => remoteLogs = logs),
         _syncService
-            .pullBookmarks(userId: userId)
+            .pullBookmarks(userId: userId, updatedAfter: pullUpdatedAfter)
             .then((bookmarks) => remoteBookmarks = bookmarks),
+        _studyProgressRepository.getAllProgressMap().then((result) {
+          localProgressMap = switch (result) {
+            Ok(:final value) => value,
+            Error(:final error) => throw error,
+          };
+        }),
+        _grammarRepository.getAllAttemptsBySentenceId().then((result) {
+          localAttemptsMap = switch (result) {
+            Ok(:final value) => value,
+            Error(:final error) => throw error,
+          };
+        }),
+        _userActivityRepository.getPreferences().then((result) {
+          localPreferences = switch (result) {
+            Ok(:final value) => value,
+            Error(:final error) => throw error,
+          };
+        }),
+        _userActivityRepository
+            .getDailyLogsSince(_allHistoryMinDateKey)
+            .then((result) {
+              localLogsMap = switch (result) {
+                Ok(:final value) => value,
+                Error(:final error) => throw error,
+              };
+            }),
+        _bookmarkRepository.getAllBookmarksMap().then((result) {
+          localBookmarksMap = switch (result) {
+            Ok(:final value) => value,
+            Error(:final error) => throw error,
+          };
+        }),
       ]);
 
       // 2단계: 로컬 배치 병합 및 Push 대상 산출 (SQLite 쓰기 경합 방지를 위해 순차 배치 실행)
-      final progressPlan = await _mergeStudyProgressLocally(remoteProgress);
-      final attemptsPlan = await _mergeGrammarAttemptsLocally(remoteAttempts);
-      final preferencesToPush = await _mergeUserPreferencesLocally(
-        remotePreferences,
+      final progressPlan = await _mergeStudyProgressLocally(
+        remoteList: remoteProgress,
+        localMap: localProgressMap,
       );
-      final logsPlan = await _mergeDailyLogsLocally(remoteLogs);
-      final bookmarksPlan = await _mergeBookmarksLocally(remoteBookmarks);
+      final attemptsPlan = await _mergeGrammarAttemptsLocally(
+        remoteList: remoteAttempts,
+        localMap: localAttemptsMap,
+      );
+      final preferencesToPush = await _mergeUserPreferencesLocally(
+        remote: remotePreferences,
+        local: localPreferences,
+      );
+      final logsPlan = await _mergeDailyLogsLocally(
+        remoteLogs: remoteLogs,
+        localMap: localLogsMap,
+      );
+      final bookmarksPlan = await _mergeBookmarksLocally(
+        remoteList: remoteBookmarks,
+        localMap: localBookmarksMap,
+      );
 
       // 3단계: 원격 동시 Push
       final pushTasks = <Future<void>>[
@@ -227,7 +300,7 @@ final class SyncUserDataUseCase {
         await Future.wait<void>(pushTasks);
       }
 
-      // 4단계: 업로드 완료된 레코드의 isDirty 플래그 일괄 해제
+      // 4단계: 업로드 완료된 레코드의 isDirty 플래그 일괄 해제 및 증분 워터마크 갱신
       await _clearSyncedDirtyFlags(
         dirtyWordIds: progressPlan.dirtyIdsToClear,
         dirtySentenceIds: attemptsPlan.dirtyIdsToClear,
@@ -235,6 +308,17 @@ final class SyncUserDataUseCase {
         dirtyLogDateKeys: logsPlan.dirtyIdsToClear,
         dirtyBookmarkIds: bookmarksPlan.dirtyIdsToClear,
       );
+
+      final checkpointResult = await _userActivityRepository.saveLastSyncedAt(
+        userId: userId,
+        syncedAt: syncStartedAt,
+      );
+      switch (checkpointResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
 
       return Result.ok(
         SyncSummary(
@@ -246,7 +330,7 @@ final class SyncUserDataUseCase {
           pulledLogCount: logsPlan.pulledCount,
           pushedBookmarkCount: bookmarksPlan.recordsToPush.length,
           pulledBookmarkCount: bookmarksPlan.pulledCount,
-          syncedAt: DateTime.now().toUtc(),
+          syncedAt: _nowUtc(),
         ),
       );
     } on Exception catch (error, stackTrace) {
@@ -306,17 +390,12 @@ final class SyncUserDataUseCase {
     }
   }
 
-  Future<_TableSyncPlan<StudyProgress>> _mergeStudyProgressLocally(
-    List<StudyProgress> remoteList,
-  ) async {
+  Future<_TableSyncPlan<StudyProgress>> _mergeStudyProgressLocally({
+    required List<StudyProgress> remoteList,
+    required Map<String, StudyProgress> localMap,
+  }) async {
     final remoteMap = <String, StudyProgress>{
       for (final record in remoteList) record.wordId: record,
-    };
-
-    final localMapResult = await _studyProgressRepository.getAllProgressMap();
-    final localMap = switch (localMapResult) {
-      Ok(:final value) => value,
-      Error(:final error) => throw error,
     };
 
     final recordsToPull = <StudyProgress>[
@@ -361,17 +440,12 @@ final class SyncUserDataUseCase {
     );
   }
 
-  Future<_TableSyncPlan<GrammarAttempt>> _mergeGrammarAttemptsLocally(
-    List<GrammarAttempt> remoteList,
-  ) async {
+  Future<_TableSyncPlan<GrammarAttempt>> _mergeGrammarAttemptsLocally({
+    required List<GrammarAttempt> remoteList,
+    required Map<String, GrammarAttempt> localMap,
+  }) async {
     final remoteMap = <String, GrammarAttempt>{
       for (final attempt in remoteList) attempt.sentenceId: attempt,
-    };
-
-    final localMapResult = await _grammarRepository.getAllAttemptsBySentenceId();
-    final localMap = switch (localMapResult) {
-      Ok(:final value) => value,
-      Error(:final error) => throw error,
     };
 
     final attemptsToPull = <GrammarAttempt>[
@@ -415,15 +489,10 @@ final class SyncUserDataUseCase {
     );
   }
 
-  Future<UserPreferences?> _mergeUserPreferencesLocally(
-    UserPreferences? remote,
-  ) async {
-    final localResult = await _userActivityRepository.getPreferences();
-    final local = switch (localResult) {
-      Ok(:final value) => value,
-      Error(:final error) => throw error,
-    };
-
+  Future<UserPreferences?> _mergeUserPreferencesLocally({
+    required UserPreferences? remote,
+    required UserPreferences local,
+  }) async {
     if (remote == null ||
         (local.isDirty && local.updatedAt.isAfter(remote.updatedAt))) {
       return local;
@@ -443,17 +512,10 @@ final class SyncUserDataUseCase {
     return null;
   }
 
-  Future<_TableSyncPlan<DailyStudyLog>> _mergeDailyLogsLocally(
-    List<DailyStudyLog> remoteLogs,
-  ) async {
-    final localMapResult = await _userActivityRepository.getDailyLogsSince(
-      _allHistoryMinDateKey,
-    );
-    final localMap = switch (localMapResult) {
-      Ok(:final value) => value,
-      Error(:final error) => throw error,
-    };
-
+  Future<_TableSyncPlan<DailyStudyLog>> _mergeDailyLogsLocally({
+    required List<DailyStudyLog> remoteLogs,
+    required Map<String, DailyStudyLog> localMap,
+  }) async {
     final logsToUpsert = <DailyStudyLog>[];
     for (final remote in remoteLogs) {
       final local = localMap[remote.dateKey];
@@ -511,17 +573,12 @@ final class SyncUserDataUseCase {
     );
   }
 
-  Future<_TableSyncPlan<UserBookmark>> _mergeBookmarksLocally(
-    List<UserBookmark> remoteList,
-  ) async {
+  Future<_TableSyncPlan<UserBookmark>> _mergeBookmarksLocally({
+    required List<UserBookmark> remoteList,
+    required Map<String, UserBookmark> localMap,
+  }) async {
     final remoteMap = <String, UserBookmark>{
       for (final bookmark in remoteList) bookmark.bookmarkId: bookmark,
-    };
-
-    final localMapResult = await _bookmarkRepository.getAllBookmarksMap();
-    final localMap = switch (localMapResult) {
-      Ok(:final value) => value,
-      Error(:final error) => throw error,
     };
 
     final bookmarksToPull = <UserBookmark>[

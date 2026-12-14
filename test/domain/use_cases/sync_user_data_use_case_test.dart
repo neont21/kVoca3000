@@ -12,6 +12,7 @@ import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/models/user_bookmark.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
+import 'package:k_voca_3000/domain/use_cases/sync_user_data_use_case.dart';
 import 'package:k_voca_3000/utils/result.dart';
 
 final class _FakeSyncService implements SyncService {
@@ -31,7 +32,20 @@ final class _FakeSyncService implements SyncService {
   Completer<void>? pullConcurrencyBarrier;
   int startedPullCount = 0;
 
+  /// 증분 Pull 시 전달된 `updatedAfter` 워터마크 기록입니다.
+  final List<DateTime?> requestedProgressUpdatedAfter = <DateTime?>[];
+  final List<DateTime?> requestedAttemptsUpdatedAfter = <DateTime?>[];
+  final List<DateTime?> requestedLogsUpdatedAfter = <DateTime?>[];
+  final List<DateTime?> requestedBookmarksUpdatedAfter = <DateTime?>[];
+
+  /// 테스트에서 원격 Pull 실패 시나리오를 시뮬레이션할 때 사용합니다.
+  Exception? pullFailureToThrow;
+
   Future<void> _awaitPullBarrierIfEnabled() async {
+    final failure = pullFailureToThrow;
+    if (failure != null) {
+      throw failure;
+    }
     final barrier = pullConcurrencyBarrier;
     if (barrier == null) {
       return;
@@ -54,9 +68,16 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<StudyProgress>> pullStudyProgress({
     required String userId,
+    DateTime? updatedAfter,
   }) async {
+    requestedProgressUpdatedAfter.add(updatedAfter);
     await _awaitPullBarrierIfEnabled();
-    return remoteProgress;
+    if (updatedAfter == null) {
+      return remoteProgress;
+    }
+    return remoteProgress
+        .where((record) => !record.updatedAt.isBefore(updatedAfter))
+        .toList(growable: false);
   }
 
   @override
@@ -70,9 +91,16 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<GrammarAttempt>> pullGrammarAttempts({
     required String userId,
+    DateTime? updatedAfter,
   }) async {
+    requestedAttemptsUpdatedAfter.add(updatedAfter);
     await _awaitPullBarrierIfEnabled();
-    return remoteAttempts;
+    if (updatedAfter == null) {
+      return remoteAttempts;
+    }
+    return remoteAttempts
+        .where((attempt) => !attempt.updatedAt.isBefore(updatedAfter))
+        .toList(growable: false);
   }
 
   @override
@@ -98,9 +126,18 @@ final class _FakeSyncService implements SyncService {
   }
 
   @override
-  Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async {
+  Future<List<DailyStudyLog>> pullDailyLogs({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async {
+    requestedLogsUpdatedAfter.add(updatedAfter);
     await _awaitPullBarrierIfEnabled();
-    return remoteLogs;
+    if (updatedAfter == null) {
+      return remoteLogs;
+    }
+    return remoteLogs
+        .where((log) => !log.updatedAt.isBefore(updatedAfter))
+        .toList(growable: false);
   }
 
   @override
@@ -112,9 +149,18 @@ final class _FakeSyncService implements SyncService {
   }
 
   @override
-  Future<List<UserBookmark>> pullBookmarks({required String userId}) async {
+  Future<List<UserBookmark>> pullBookmarks({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async {
+    requestedBookmarksUpdatedAfter.add(updatedAfter);
     await _awaitPullBarrierIfEnabled();
-    return remoteBookmarks;
+    if (updatedAfter == null) {
+      return remoteBookmarks;
+    }
+    return remoteBookmarks
+        .where((bookmark) => !bookmark.updatedAt.isBefore(updatedAfter))
+        .toList(growable: false);
   }
 
   @override
@@ -644,4 +690,170 @@ void main() {
         fail('북마크 조회 실패: $error');
     }
   });
+
+  test(
+    '최초 동기화는 전체 Pull, 2회차는 5분 안전 버퍼 증분 Pull을 수행하며 로그아웃·실패 시 워터마크를 안전하게 관리한다',
+    () async {
+      final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(testDatabase.close);
+
+      final firstSyncTime = DateTime.utc(2026, 12, 13, 12, 0, 0);
+      final secondSyncTime = DateTime.utc(2026, 12, 13, 13, 0, 0);
+      var currentTime = firstSyncTime;
+
+      await ContentSyncLocalService(
+        contentSyncDao: testDatabase.contentSyncDao,
+      ).applyBundle(
+        manifest: BundleManifest(
+          bundleId: 'test-delta',
+          bundleVersion: 1,
+          publishedAt: firstSyncTime,
+          wordCount: 3,
+          sentenceCount: 0,
+          sha256: 'sha-delta',
+        ),
+        words: const <Word>[
+          Word(id: 'w_old', headword: 'ancient', level: WordLevel.elementary),
+          Word(id: 'w_skew', headword: 'clock', level: WordLevel.elementary),
+          Word(id: 'w_new', headword: 'fresh', level: WordLevel.elementary),
+        ],
+        sentences: const <GrammarSentence>[],
+      );
+
+      final fakeSync = _FakeSyncService()
+        ..remoteProgress = <StudyProgress>[
+          StudyProgress(
+            wordId: 'w_old',
+            stability: 10.0,
+            difficulty: 3.0,
+            elapsedDays: 3,
+            scheduledDays: 10,
+            repetitions: 3,
+            lapses: 0,
+            state: FsrsState.review,
+            dueAt: firstSyncTime,
+            updatedAt: firstSyncTime.subtract(const Duration(hours: 2)),
+            isDirty: false,
+          ),
+        ];
+
+      final container = ProviderContainer(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(testDatabase),
+          syncServiceProvider.overrideWithValue(fakeSync),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final useCase = SyncUserDataUseCase(
+        studyProgressRepository: container.read(studyProgressRepositoryProvider),
+        grammarRepository: container.read(grammarRepositoryProvider),
+        userActivityRepository: container.read(userActivityRepositoryProvider),
+        bookmarkRepository: container.read(bookmarkRepositoryProvider),
+        syncService: fakeSync,
+        clock: () => currentTime,
+      );
+
+      // 1) 최초 동기화: lastSyncedAt이 없으므로 updatedAfter == null (전체 Pull)
+      final firstResult = await useCase.execute(userId: 'delta-user');
+      switch (firstResult) {
+        case Ok(:final value):
+          expect(value.pulledProgressCount, 1);
+        case Error(:final error):
+          fail('최초 동기화 실패: $error');
+      }
+      expect(fakeSync.requestedProgressUpdatedAfter.single, isNull);
+      expect(fakeSync.requestedAttemptsUpdatedAfter.single, isNull);
+      expect(fakeSync.requestedLogsUpdatedAfter.single, isNull);
+      expect(fakeSync.requestedBookmarksUpdatedAfter.single, isNull);
+
+      // 2) 원격에 시계 오차 범위 내 문서(11:57)와 신규 문서(12:30) 추가 후 2회차 동기화
+      currentTime = secondSyncTime;
+      fakeSync.remoteProgress = <StudyProgress>[
+        ...fakeSync.remoteProgress,
+        StudyProgress(
+          wordId: 'w_skew',
+          stability: 5.0,
+          difficulty: 4.0,
+          elapsedDays: 1,
+          scheduledDays: 5,
+          repetitions: 1,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: secondSyncTime,
+          // 12:00보다 3분 빠르지만 5분 안전 버퍼(11:55) 안에 포함됨
+          updatedAt: firstSyncTime.subtract(const Duration(minutes: 3)),
+          isDirty: false,
+        ),
+        StudyProgress(
+          wordId: 'w_new',
+          stability: 6.0,
+          difficulty: 4.0,
+          elapsedDays: 1,
+          scheduledDays: 6,
+          repetitions: 2,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: secondSyncTime,
+          updatedAt: firstSyncTime.add(const Duration(minutes: 30)),
+          isDirty: false,
+        ),
+      ];
+
+      final secondResult = await useCase.execute(userId: 'delta-user');
+      switch (secondResult) {
+        case Ok(:final value):
+          // w_old(10:00)는 필터링되어 제외되고, w_skew(11:57)와 w_new(12:30)만 수신됨
+          expect(value.pulledProgressCount, 2);
+        case Error(:final error):
+          fail('2회차 증분 동기화 실패: $error');
+      }
+      final expectedBufferedCutoff = firstSyncTime.subtract(
+        SyncUserDataUseCase.deltaSyncOverlapWindow,
+      );
+      expect(
+        fakeSync.requestedProgressUpdatedAfter.last,
+        expectedBufferedCutoff,
+      );
+      expect(
+        fakeSync.requestedAttemptsUpdatedAfter.last,
+        expectedBufferedCutoff,
+      );
+      expect(fakeSync.requestedLogsUpdatedAfter.last, expectedBufferedCutoff);
+      expect(
+        fakeSync.requestedBookmarksUpdatedAfter.last,
+        expectedBufferedCutoff,
+      );
+
+      // 3) 실패한 동기화는 워터마크를 앞당기지 않음
+      currentTime = secondSyncTime.add(const Duration(hours: 1));
+      fakeSync.pullFailureToThrow = Exception('network timeout');
+      final failedResult = await useCase.execute(userId: 'delta-user');
+      expect(failedResult, isA<Error<SyncSummary>>());
+      fakeSync.pullFailureToThrow = null;
+
+      final storedCheckpointResult = await container
+          .read(userActivityRepositoryProvider)
+          .getLastSyncedAt('delta-user');
+      switch (storedCheckpointResult) {
+        case Ok(:final value):
+          expect(value, secondSyncTime);
+        case Error(:final error):
+          fail('워터마크 조회 실패: $error');
+      }
+
+      // 4) 로그아웃(clearLocalUserData) 후 재로그인 시 워터마크가 초기화되어 전체 Pull 수행
+      final clearResult = await useCase.clearLocalUserData();
+      expect(clearResult, isA<Ok<void>>());
+
+      final thirdResult = await useCase.execute(userId: 'delta-user');
+      switch (thirdResult) {
+        case Ok(:final value):
+          expect(value.pulledProgressCount, 3);
+        case Error(:final error):
+          fail('로그아웃 후 재동기화 실패: $error');
+      }
+      expect(fakeSync.requestedProgressUpdatedAfter.last, isNull);
+    },
+  );
 }

@@ -100,6 +100,7 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<StudyProgress>> pullStudyProgress({
     required String userId,
+    DateTime? updatedAfter,
   }) async {
     pullProgressCallCount += 1;
     if (nextSyncError != null) {
@@ -117,6 +118,7 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<List<GrammarAttempt>> pullGrammarAttempts({
     required String userId,
+    DateTime? updatedAfter,
   }) async => const <GrammarAttempt>[];
 
   @override
@@ -137,8 +139,10 @@ final class _FakeSyncService implements SyncService {
   }) async {}
 
   @override
-  Future<List<DailyStudyLog>> pullDailyLogs({required String userId}) async =>
-      const <DailyStudyLog>[];
+  Future<List<DailyStudyLog>> pullDailyLogs({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async => const <DailyStudyLog>[];
 
   @override
   Future<void> pushBookmarks({
@@ -147,8 +151,10 @@ final class _FakeSyncService implements SyncService {
   }) async {}
 
   @override
-  Future<List<UserBookmark>> pullBookmarks({required String userId}) async =>
-      const <UserBookmark>[];
+  Future<List<UserBookmark>> pullBookmarks({
+    required String userId,
+    DateTime? updatedAfter,
+  }) async => const <UserBookmark>[];
 
   @override
   Future<void> deleteAllUserData({required String userId}) async {
