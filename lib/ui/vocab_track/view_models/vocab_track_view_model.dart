@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
@@ -7,11 +6,10 @@ import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
 import 'package:k_voca_3000/domain/models/user_activity.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
+import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_quiz_option_builder.dart';
+import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_session_planner.dart';
 import 'package:k_voca_3000/ui/vocab_track/view_models/vocab_track_ui_state.dart';
 import 'package:k_voca_3000/utils/result.dart';
-
-/// Track 1 객관식 퀴즈의 기본 보기 개수 (4지선다).
-const int _multipleChoiceOptionCount = 4;
 
 /// Track 1 단어 학습 상태를 제공하는 수동 [AsyncNotifierProvider]입니다.
 final AsyncNotifierProvider<VocabTrackViewModel, VocabTrackUiState>
@@ -25,6 +23,7 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
   Set<WordLevel> _selectedLevels = WordLevel.values.toSet();
   bool _onlyWrongWords = false;
   bool _hideMasteredWords = false;
+  bool _isSubmitting = false;
   VocabStudyMode _studyMode = VocabStudyMode.flashcard;
   List<Word> _levelWordPool = const <Word>[];
 
@@ -110,7 +109,11 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     final currentCard = currentState.currentCard;
     final options =
         mode == VocabStudyMode.multipleChoice && currentCard != null
-        ? _buildQuizOptionsForCard(currentCard, seedOffset: currentState.currentIndex)
+        ? VocabQuizOptionBuilder.buildOptions(
+            card: currentCard,
+            wordPool: _levelWordPool,
+            seedOffset: currentState.currentIndex,
+          )
         : const <VocabQuizOption>[];
 
     state = AsyncValue.data(
@@ -134,38 +137,48 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
 
   /// 현재 플래시카드에 FSRS-5 평점 [rating]을 적용해 저장하고 다음 카드로 진행합니다.
   Future<void> submitRating(ReviewRating rating) async {
+    if (_isSubmitting) {
+      return;
+    }
     final currentState = state.value;
     final currentCard = currentState?.currentCard;
     if (currentState == null || currentCard == null) {
       return;
     }
 
-    final saved = await _saveCardRating(card: currentCard, rating: rating);
-    if (!saved) {
-      return;
-    }
+    _isSubmitting = true;
+    try {
+      final saved = await _saveCardRating(card: currentCard, rating: rating);
+      if (!saved) {
+        return;
+      }
 
-    final wasWrong = _isWrongProgress(currentCard.progress);
-    final isNowWrong = rating == ReviewRating.again;
-    final nextWrongCount = switch ((wasWrong, isNowWrong)) {
-      (false, true) => currentState.wrongWordCount + 1,
-      (true, false) =>
-        currentState.wrongWordCount > 0 ? currentState.wrongWordCount - 1 : 0,
-      _ => currentState.wrongWordCount,
-    };
-    final newlyExcluded =
-        _hideMasteredWords &&
-        rating == ReviewRating.easy &&
-        !currentCard.progress.isExcluded;
-    _advanceToNextCard(
-      currentState: currentState.copyWith(
-        wrongWordCount: nextWrongCount,
-        excludedWordCount: newlyExcluded
-            ? currentState.excludedWordCount + 1
-            : currentState.excludedWordCount,
-      ),
-      incrementCompleted: true,
-    );
+      final wasWrong = VocabQuizOptionBuilder.isWrongProgress(
+        currentCard.progress,
+      );
+      final isNowWrong = rating == ReviewRating.again;
+      final nextWrongCount = switch ((wasWrong, isNowWrong)) {
+        (false, true) => currentState.wrongWordCount + 1,
+        (true, false) =>
+          currentState.wrongWordCount > 0 ? currentState.wrongWordCount - 1 : 0,
+        _ => currentState.wrongWordCount,
+      };
+      final newlyExcluded =
+          _hideMasteredWords &&
+          rating == ReviewRating.easy &&
+          !currentCard.progress.isExcluded;
+      _advanceToNextCard(
+        currentState: currentState.copyWith(
+          wrongWordCount: nextWrongCount,
+          excludedWordCount: newlyExcluded
+              ? currentState.excludedWordCount + 1
+              : currentState.excludedWordCount,
+        ),
+        incrementCompleted: true,
+      );
+    } finally {
+      _isSubmitting = false;
+    }
   }
 
   /// 4지선다 퀴즈에서 사용자가 보기 [optionIndex]를 선택했을 때 채점합니다.
@@ -174,6 +187,9 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
   /// - 정답이면 정답 피드백과 예문을 먼저 공개한 뒤, 사용자가 확신도(`긴가민가/알맞음/확실함`)를
   ///   선택하는 [confirmCorrectQuizConfidence] 시점에 FSRS-5에 반영합니다.
   Future<void> selectQuizOption(int optionIndex) async {
+    if (_isSubmitting) {
+      return;
+    }
     final currentState = state.value;
     final currentCard = currentState?.currentCard;
     if (currentState == null ||
@@ -193,29 +209,39 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       return;
     }
 
-    final saved = await _saveCardRating(
-      card: currentCard,
-      rating: ReviewRating.again,
-    );
-    if (!saved) {
-      return;
-    }
+    _isSubmitting = true;
+    try {
+      final saved = await _saveCardRating(
+        card: currentCard,
+        rating: ReviewRating.again,
+      );
+      if (!saved) {
+        return;
+      }
 
-    final becameWrong = !_isWrongProgress(currentCard.progress);
-    state = AsyncValue.data(
-      currentState.copyWith(
-        selectedOptionIndex: optionIndex,
-        completedCount: currentState.completedCount + 1,
-        wrongWordCount: becameWrong
-            ? currentState.wrongWordCount + 1
-            : currentState.wrongWordCount,
-      ),
-    );
+      final becameWrong = !VocabQuizOptionBuilder.isWrongProgress(
+        currentCard.progress,
+      );
+      state = AsyncValue.data(
+        currentState.copyWith(
+          selectedOptionIndex: optionIndex,
+          completedCount: currentState.completedCount + 1,
+          wrongWordCount: becameWrong
+              ? currentState.wrongWordCount + 1
+              : currentState.wrongWordCount,
+        ),
+      );
+    } finally {
+      _isSubmitting = false;
+    }
   }
 
   /// 4지선다 퀴즈 정답 후 사용자가 선택한 확신도([ReviewRating.hard]/[ReviewRating.good]/[ReviewRating.easy])를
   /// FSRS-5에 저장하고 다음 단어로 즉시 이동합니다.
   Future<void> confirmCorrectQuizConfidence(ReviewRating rating) async {
+    if (_isSubmitting) {
+      return;
+    }
     final currentState = state.value;
     final currentCard = currentState?.currentCard;
     if (currentState == null ||
@@ -225,29 +251,36 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       return;
     }
 
-    final saved = await _saveCardRating(card: currentCard, rating: rating);
-    if (!saved) {
-      return;
+    _isSubmitting = true;
+    try {
+      final saved = await _saveCardRating(card: currentCard, rating: rating);
+      if (!saved) {
+        return;
+      }
+
+      final wasWrong = VocabQuizOptionBuilder.isWrongProgress(
+        currentCard.progress,
+      );
+      final nextWrongCount = wasWrong && currentState.wrongWordCount > 0
+          ? currentState.wrongWordCount - 1
+          : currentState.wrongWordCount;
+      final newlyExcluded =
+          _hideMasteredWords &&
+          rating == ReviewRating.easy &&
+          !currentCard.progress.isExcluded;
+
+      _advanceToNextCard(
+        currentState: currentState.copyWith(
+          wrongWordCount: nextWrongCount,
+          excludedWordCount: newlyExcluded
+              ? currentState.excludedWordCount + 1
+              : currentState.excludedWordCount,
+        ),
+        incrementCompleted: true,
+      );
+    } finally {
+      _isSubmitting = false;
     }
-
-    final wasWrong = _isWrongProgress(currentCard.progress);
-    final nextWrongCount = wasWrong && currentState.wrongWordCount > 0
-        ? currentState.wrongWordCount - 1
-        : currentState.wrongWordCount;
-    final newlyExcluded =
-        _hideMasteredWords &&
-        rating == ReviewRating.easy &&
-        !currentCard.progress.isExcluded;
-
-    _advanceToNextCard(
-      currentState: currentState.copyWith(
-        wrongWordCount: nextWrongCount,
-        excludedWordCount: newlyExcluded
-            ? currentState.excludedWordCount + 1
-            : currentState.excludedWordCount,
-      ),
-      incrementCompleted: true,
-    );
   }
 
   /// 4지선다 퀴즈 오답 결과를 확인한 뒤 다음 단어로 이동합니다.
@@ -360,7 +393,11 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
     final nextOptions =
         currentState.studyMode == VocabStudyMode.multipleChoice &&
             nextCard != null
-        ? _buildQuizOptionsForCard(nextCard, seedOffset: nextIndex)
+        ? VocabQuizOptionBuilder.buildOptions(
+            card: nextCard,
+            wordPool: _levelWordPool,
+            seedOffset: nextIndex,
+          )
         : const <VocabQuizOption>[];
 
     state = AsyncValue.data(
@@ -410,107 +447,26 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
         throw error;
     }
 
-    final dueCards = <VocabStudyCard>[];
-    final unstudiedWords = <Word>[];
-    final upcomingStudiedEntries = <(Word, StudyProgress)>[];
-    final wrongEntries = <(Word, StudyProgress)>[];
-    var totalUnstudiedCount = 0;
-    var excludedWordCount = 0;
-
-    for (final word in words) {
-      final existingProgress = progressMap[word.id];
-      if (existingProgress != null && existingProgress.isExcluded) {
-        excludedWordCount += 1;
-        if (_hideMasteredWords) {
-          continue;
-        }
-      }
-      if (existingProgress != null && _isWrongProgress(existingProgress)) {
-        wrongEntries.add((word, existingProgress));
-      }
-      if (_onlyWrongWords) {
-        continue;
-      }
-      if (existingProgress == null) {
-        totalUnstudiedCount += 1;
-        unstudiedWords.add(word);
-      } else if (!existingProgress.dueAt.isAfter(now)) {
-        final example = await _loadExampleSentence(word.exampleSentenceId);
-        dueCards.add(
-          VocabStudyCard(
-            word: word,
-            progress: existingProgress,
-            exampleSentence: example,
-          ),
-        );
-      } else {
-        upcomingStudiedEntries.add((word, existingProgress));
-      }
-    }
-
-    // 선택된 수준 범위의 신규 미학습 단어를 통째로 무작위 셔플해 출제합니다.
-    final newCards = <VocabStudyCard>[];
-    if (!_onlyWrongWords) {
-      unstudiedWords.shuffle(math.Random());
-      for (final word in unstudiedWords.take(config.dailyNewWordLimit)) {
-        final example = await _loadExampleSentence(word.exampleSentenceId);
-        newCards.add(
-          VocabStudyCard(
-            word: word,
-            progress: StudyProgress.initial(wordId: word.id, now: now),
-            exampleSentence: example,
-          ),
-        );
-      }
-    }
+    final plan = VocabSessionPlanner.buildPlan(
+      words: words,
+      progressMap: progressMap,
+      config: config,
+      utcNow: now,
+      onlyWrongWords: _onlyWrongWords,
+      hideMasteredWords: _hideMasteredWords,
+      allowFreeReview: allowFreeReview,
+    );
 
     final combinedQueue = <VocabStudyCard>[];
-    if (_onlyWrongWords) {
-      wrongEntries.sort((first, second) {
-        final lapseDiff = second.$2.lapses.compareTo(first.$2.lapses);
-        if (lapseDiff != 0) {
-          return lapseDiff;
-        }
-        return first.$2.dueAt.compareTo(second.$2.dueAt);
-      });
-      for (final entry in wrongEntries.take(config.dailyReviewLimit)) {
-        final example = await _loadExampleSentence(entry.$1.exampleSentenceId);
-        combinedQueue.add(
-          VocabStudyCard(
-            word: entry.$1,
-            progress: entry.$2,
-            exampleSentence: example,
-          ),
-        );
-      }
-    } else {
-      dueCards.sort(
-        (first, second) => first.progress.dueAt.compareTo(second.progress.dueAt),
+    for (final (word, progress) in plan.entries) {
+      final example = await _loadExampleSentence(word.exampleSentenceId);
+      combinedQueue.add(
+        VocabStudyCard(
+          word: word,
+          progress: progress,
+          exampleSentence: example,
+        ),
       );
-      combinedQueue.addAll(dueCards.take(config.dailyReviewLimit));
-      combinedQueue.addAll(newCards);
-
-      // 복습 도래·미학습 단어가 모두 비었고 사용자가 추가 학습을 요청한 경우,
-      // 가장 복습 예정일이 가까운 단어들을 자유 복습 배치로 제공합니다.
-      if (combinedQueue.isEmpty &&
-          allowFreeReview &&
-          upcomingStudiedEntries.isNotEmpty) {
-        upcomingStudiedEntries.sort(
-          (first, second) => first.$2.dueAt.compareTo(second.$2.dueAt),
-        );
-        for (final entry in upcomingStudiedEntries.take(
-          config.dailyNewWordLimit,
-        )) {
-          final example = await _loadExampleSentence(entry.$1.exampleSentenceId);
-          combinedQueue.add(
-            VocabStudyCard(
-              word: entry.$1,
-              progress: entry.$2,
-              exampleSentence: example,
-            ),
-          );
-        }
-      }
     }
 
     final queue = List<VocabStudyCard>.unmodifiable(combinedQueue);
@@ -522,17 +478,19 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
           );
     final firstOptions =
         _studyMode == VocabStudyMode.multipleChoice && queue.isNotEmpty
-        ? _buildQuizOptionsForCard(queue.first, seedOffset: 0)
+        ? VocabQuizOptionBuilder.buildOptions(
+            card: queue.first,
+            wordPool: _levelWordPool,
+            seedOffset: 0,
+          )
         : const <VocabQuizOption>[];
-
-    final remainingUnstudied = math.max(0, totalUnstudiedCount - newCards.length);
 
     return VocabTrackUiState(
       selectedLevels: Set<WordLevel>.unmodifiable(levels),
       onlyWrongWords: _onlyWrongWords,
-      wrongWordCount: wrongEntries.length,
+      wrongWordCount: plan.wrongWordCount,
       hideMasteredWords: _hideMasteredWords,
-      excludedWordCount: excludedWordCount,
+      excludedWordCount: plan.excludedWordCount,
       studyMode: _studyMode,
       queue: queue,
       currentIndex: 0,
@@ -541,67 +499,9 @@ final class VocabTrackViewModel extends AsyncNotifier<VocabTrackUiState> {
       completedCount: 0,
       quizOptions: firstOptions,
       selectedOptionIndex: null,
-      remainingUnstudiedCount: remainingUnstudied,
+      remainingUnstudiedCount: plan.remainingUnstudiedCount,
       totalWordsInLevels: words.length,
     );
-  }
-
-  /// 가장 최근 평가가 오답(`Again`)이어서 재학습 대기 중인 미해결 오답인지 판별합니다.
-  ///
-  /// 다시 풀어 정답(`review` 상태 복귀)으로 통과하면 오답 복습 목록에서 졸업합니다.
-  bool _isWrongProgress(StudyProgress progress) {
-    return progress.state == FsrsState.relearning ||
-        (progress.state == FsrsState.learning && progress.lapses > 0);
-  }
-
-  List<VocabQuizOption> _buildQuizOptionsForCard(
-    VocabStudyCard card, {
-    required int seedOffset,
-  }) {
-    final correctLabel = _formatPrimaryMeaning(card.word);
-    final options = <VocabQuizOption>[
-      VocabQuizOption(
-        wordId: card.word.id,
-        label: correctLabel,
-        isCorrect: true,
-      ),
-    ];
-    final usedLabels = <String>{correctLabel};
-
-    final candidates = _levelWordPool
-        .where((candidate) => candidate.id != card.word.id && candidate.senses.isNotEmpty)
-        .toList();
-    final random = math.Random(card.word.id.hashCode ^ (seedOffset * 31));
-    candidates.shuffle(random);
-
-    for (final distractor in candidates) {
-      if (options.length >= _multipleChoiceOptionCount) {
-        break;
-      }
-      final distractorLabel = _formatPrimaryMeaning(distractor);
-      if (usedLabels.add(distractorLabel)) {
-        options.add(
-          VocabQuizOption(
-            wordId: distractor.id,
-            label: distractorLabel,
-            isCorrect: false,
-          ),
-        );
-      }
-    }
-
-    options.shuffle(random);
-    return List<VocabQuizOption>.unmodifiable(options);
-  }
-
-  String _formatPrimaryMeaning(Word word) {
-    if (word.senses.isEmpty) {
-      return word.headword;
-    }
-    return word.senses
-        .take(2)
-        .map((sense) => sense.koreanMeaning)
-        .join(' · ');
   }
 
   Future<GrammarSentence?> _loadExampleSentence(String? sentenceId) async {
