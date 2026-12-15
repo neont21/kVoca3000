@@ -20,6 +20,12 @@ final class FsrsSchedulerUseCase {
   static const double _maxDifficulty = 10.0;
   static const double _minStability = 0.1;
 
+  /// FSRS-5 기억 안정성(`stability`) 상한값 (약 100년).
+  ///
+  /// 당일 반복 `Easy` 평가 시 지수 발산으로 `firestore.rules` 상한(`<= 1,000,000`)을
+  /// 초과해 클라우드 동기화가 영구 실패하는 현상을 방지합니다.
+  static const double maxStability = 36500.0;
+
   /// 별도 설정이 전달되지 않았을 때 사용하는 기본 FSRS-5 설정.
   final FsrsConfig defaultConfig;
 
@@ -94,7 +100,7 @@ final class FsrsSchedulerUseCase {
   }) {
     final weights = config.weights;
     final grade = rating.gradeValue;
-    final initialStability = math.max(_minStability, weights[grade - 1]);
+    final initialStability = _clampStability(weights[grade - 1]);
     final initialDifficulty = _clampDifficulty(
       weights[4] - math.exp(weights[5] * (grade - 1)) + 1.0,
     );
@@ -145,7 +151,7 @@ final class FsrsSchedulerUseCase {
   }) {
     final weights = config.weights;
     final grade = rating.gradeValue;
-    final currentStability = math.max(_minStability, current.stability);
+    final currentStability = _clampStability(current.stability);
     final currentDifficulty = _clampDifficulty(current.difficulty);
 
     // FSRS-5 난이도 갱신 + 선형 감쇠 + Easy 초기 난이도(D0(4))로의 평균 회귀
@@ -163,8 +169,7 @@ final class FsrsSchedulerUseCase {
     final double nextStability;
     if (elapsedDays == 0) {
       // 단기(Same-day) 복습 안정성 갱신
-      nextStability = math.max(
-        _minStability,
+      nextStability = _clampStability(
         currentStability * math.exp(weights[17] * (grade - 3 + weights[18])),
       );
     } else {
@@ -178,8 +183,7 @@ final class FsrsSchedulerUseCase {
             math.pow(nextDifficulty, -weights[12]).toDouble() *
             (math.pow(currentStability + 1.0, weights[13]).toDouble() - 1.0) *
             math.exp(weights[14] * (1.0 - retrievability));
-        nextStability = math.max(
-          _minStability,
+        nextStability = _clampStability(
           math.min(forgetStability, currentStability),
         );
       } else {
@@ -193,10 +197,7 @@ final class FsrsSchedulerUseCase {
                 (math.exp(weights[10] * (1.0 - retrievability)) - 1.0) *
                 hardPenalty *
                 easyBonus;
-        nextStability = math.max(
-          _minStability,
-          currentStability * stabilityGrowth,
-        );
+        nextStability = _clampStability(currentStability * stabilityGrowth);
       }
     }
 
@@ -289,5 +290,12 @@ final class FsrsSchedulerUseCase {
 
   double _clampDifficulty(double rawDifficulty) {
     return rawDifficulty.clamp(_minDifficulty, _maxDifficulty).toDouble();
+  }
+
+  double _clampStability(double rawStability) {
+    if (!rawStability.isFinite) {
+      return maxStability;
+    }
+    return rawStability.clamp(_minStability, maxStability).toDouble();
   }
 }

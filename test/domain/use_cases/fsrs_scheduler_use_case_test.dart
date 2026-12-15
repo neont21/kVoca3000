@@ -113,5 +113,22 @@ void main() {
       expect(previews[ReviewRating.again], const Duration(minutes: 10));
       expect(previews[ReviewRating.hard], const Duration(hours: 12));
     });
+
+    test('당일 Easy를 35회 연속 평가해도 stability가 maxStability 상한 이내로 유지된다', () {
+      var progress = StudyProgress.initial(wordId: 'w_cap', now: baseTime);
+
+      for (var index = 0; index < 35; index += 1) {
+        progress = scheduler.reviewCard(
+          current: progress,
+          rating: ReviewRating.easy,
+          reviewedAt: baseTime.add(Duration(seconds: index)),
+        );
+      }
+
+      expect(progress.stability.isFinite, isTrue);
+      expect(progress.stability, lessThanOrEqualTo(FsrsSchedulerUseCase.maxStability));
+      expect(progress.stability, lessThanOrEqualTo(1000000.0));
+      expect(progress.scheduledDays, lessThanOrEqualTo(365));
+    });
   });
 }
