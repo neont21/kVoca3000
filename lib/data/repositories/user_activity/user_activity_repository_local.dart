@@ -33,6 +33,20 @@ final class UserActivityRepositoryLocal implements UserActivityRepository {
   }
 
   @override
+  Future<Result<void>> markPreferencesAsSynced({
+    required DateTime ifUpdatedAtOrBefore,
+  }) async {
+    try {
+      await _localService.markPreferencesAsSynced(
+        ifUpdatedAtOrBefore: ifUpdatedAtOrBefore,
+      );
+      return const Result.ok(null);
+    } on AppException catch (error, stackTrace) {
+      return Result.error(error, stackTrace);
+    }
+  }
+
+  @override
   Future<Result<Map<String, DailyStudyLog>>> getDailyLogsSince(
     String minDateKey,
   ) async {
@@ -81,9 +95,11 @@ final class UserActivityRepositoryLocal implements UserActivityRepository {
   }
 
   @override
-  Future<Result<void>> markDailyLogsAsSynced(Iterable<String> dateKeys) async {
+  Future<Result<void>> markDailyLogsAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByDateKey,
+  ) async {
     try {
-      await _localService.markDailyLogsAsSynced(dateKeys);
+      await _localService.markDailyLogsAsSynced(syncedUpdatedAtByDateKey);
       return const Result.ok(null);
     } on AppException catch (error, stackTrace) {
       return Result.error(error, stackTrace);

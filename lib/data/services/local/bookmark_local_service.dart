@@ -78,14 +78,15 @@ final class BookmarkLocalService {
     });
   }
 
-  /// 동기화 완료된 [bookmarkIds]의 `isDirty` 플래그를 해제합니다.
-  Future<void> markBookmarksAsSynced(Iterable<String> bookmarkIds) {
+  /// 동기화 완료된 북마크의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<void> markBookmarksAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByBookmarkId,
+  ) {
     return _guardDatabase('markBookmarksAsSynced', () async {
-      final idList = bookmarkIds.toSet().toList(growable: false);
-      if (idList.isEmpty) {
+      if (syncedUpdatedAtByBookmarkId.isEmpty) {
         return;
       }
-      await _bookmarkDao.clearDirtyFlags(idList);
+      await _bookmarkDao.clearDirtyFlags(syncedUpdatedAtByBookmarkId);
     });
   }
 

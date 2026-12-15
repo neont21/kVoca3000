@@ -31,10 +31,20 @@ class UserActivityDao extends DatabaseAccessor<AppDatabase>
     return into(userPreferencesRecords).insertOnConflictUpdate(entry);
   }
 
-  /// 동기화 완료된 사용자 학습 옵션의 `isDirty`를 `false`로 갱신합니다.
-  Future<void> clearPreferencesDirtyFlag() {
-    return (update(userPreferencesRecords)
-          ..where((table) => table.id.equals(defaultPreferencesId)))
+  /// 동기화 완료된 사용자 학습 옵션의 `isDirty`를 낙관적 동시성 조건으로 해제합니다.
+  ///
+  /// Push 도중 사용자가 옵션을 다시 변경한 경우(`updatedAt > ifUpdatedAtOrBefore`)에는
+  /// `isDirty = true`를 유지해 최신 변경분이 덮어씌워지지 않도록 보호합니다.
+  Future<void> clearPreferencesDirtyFlag({
+    required DateTime ifUpdatedAtOrBefore,
+  }) {
+    return (update(userPreferencesRecords)..where(
+          (table) =>
+              table.id.equals(defaultPreferencesId) &
+              table.updatedAt.isSmallerOrEqualValue(
+                ifUpdatedAtOrBefore.toUtc(),
+              ),
+        ))
         .write(const UserPreferencesRecordsCompanion(isDirty: Value(false)));
   }
 
@@ -111,11 +121,23 @@ class UserActivityDao extends DatabaseAccessor<AppDatabase>
     )..where((table) => table.isDirty.equals(true))).get();
   }
 
-  /// 동기화 완료된 [dateKeys]의 `isDirty` 플래그를 `false`로 일괄 갱신합니다.
-  Future<void> clearDailyLogsDirtyFlags(List<String> dateKeys) {
-    return (update(dailyStudyLogs)
-          ..where((table) => table.dateKey.isIn(dateKeys)))
-        .write(const DailyStudyLogsCompanion(isDirty: Value(false)));
+  /// 동기화 완료된 일별 학습 기록의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<void> clearDailyLogsDirtyFlags(
+    Map<String, DateTime> syncedUpdatedAtByDateKey,
+  ) async {
+    if (syncedUpdatedAtByDateKey.isEmpty) {
+      return;
+    }
+    await transaction(() async {
+      for (final entry in syncedUpdatedAtByDateKey.entries) {
+        await (update(dailyStudyLogs)..where(
+              (table) =>
+                  table.dateKey.equals(entry.key) &
+                  table.updatedAt.isSmallerOrEqualValue(entry.value.toUtc()),
+            ))
+            .write(const DailyStudyLogsCompanion(isDirty: Value(false)));
+      }
+    });
   }
 
   /// 특정 사용자([userId])의 마지막 동기화 완료 시각(워터마크)을 조회합니다.

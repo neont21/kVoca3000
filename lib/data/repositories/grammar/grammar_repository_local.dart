@@ -93,9 +93,13 @@ final class GrammarRepositoryLocal implements GrammarRepository {
   }
 
   @override
-  Future<Result<void>> markAttemptsAsSynced(Iterable<String> sentenceIds) async {
+  Future<Result<void>> markAttemptsAsSynced(
+    Map<String, DateTime> syncedUpdatedAtBySentenceId,
+  ) async {
     try {
-      await _grammarLocalService.markAttemptsAsSynced(sentenceIds);
+      await _grammarLocalService.markAttemptsAsSynced(
+        syncedUpdatedAtBySentenceId,
+      );
       return const Result.ok(null);
     } on Exception catch (error, stackTrace) {
       return Result.error(error, stackTrace);

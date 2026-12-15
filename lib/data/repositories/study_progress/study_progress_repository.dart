@@ -27,8 +27,10 @@ abstract interface class StudyProgressRepository {
   /// 클라우드 미동기화(`isDirty == true`) 레코드 목록을 조회합니다.
   Future<Result<List<StudyProgress>>> getDirtyProgress();
 
-  /// 동기화 완료된 [wordIds]의 `isDirty` 플래그를 `false`로 일괄 갱신합니다.
-  Future<Result<void>> markAsSynced(Iterable<String> wordIds);
+  /// 동기화 완료된 단어 진도의 `isDirty` 플래그를 낙관적 동시성 조건(`updatedAt <= 기준 시각`)으로 해제합니다.
+  Future<Result<void>> markAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByWordId,
+  );
 
   /// 로컬 DB의 모든 단어 학습 진도를 초기화합니다(로그아웃·계정 탈퇴용).
   Future<Result<void>> clearAllProgress();

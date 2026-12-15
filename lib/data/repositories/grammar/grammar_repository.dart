@@ -32,8 +32,10 @@ abstract interface class GrammarRepository {
   /// 클라우드 미동기화(`isDirty == true`) Track 2 풀이 기록을 조회합니다.
   Future<Result<List<GrammarAttempt>>> getDirtyAttempts();
 
-  /// 동기화 완료된 Track 2 풀이 기록([sentenceIds])의 `isDirty` 플래그를 해제합니다.
-  Future<Result<void>> markAttemptsAsSynced(Iterable<String> sentenceIds);
+  /// 동기화 완료된 Track 2 풀이 기록의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<Result<void>> markAttemptsAsSynced(
+    Map<String, DateTime> syncedUpdatedAtBySentenceId,
+  );
 
   /// 로컬 DB의 모든 Track 2 구문 풀이 기록을 초기화합니다(정적 문장은 유지).
   Future<Result<void>> clearAllAttempts();

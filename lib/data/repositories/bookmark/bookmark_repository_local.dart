@@ -87,10 +87,12 @@ final class BookmarkRepositoryLocal implements BookmarkRepository {
 
   @override
   Future<Result<void>> markBookmarksAsSynced(
-    Iterable<String> bookmarkIds,
+    Map<String, DateTime> syncedUpdatedAtByBookmarkId,
   ) async {
     try {
-      await _bookmarkLocalService.markBookmarksAsSynced(bookmarkIds);
+      await _bookmarkLocalService.markBookmarksAsSynced(
+        syncedUpdatedAtByBookmarkId,
+      );
       return const Result.ok(null);
     } on Exception catch (error, stackTrace) {
       return Result.error(error, stackTrace);

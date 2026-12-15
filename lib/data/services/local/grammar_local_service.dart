@@ -137,14 +137,15 @@ final class GrammarLocalService {
     });
   }
 
-  /// 동기화 완료된 Track 2 풀이 기록([sentenceIds])의 `isDirty` 플래그를 해제합니다.
-  Future<void> markAttemptsAsSynced(Iterable<String> sentenceIds) {
+  /// 동기화 완료된 Track 2 풀이 기록의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<void> markAttemptsAsSynced(
+    Map<String, DateTime> syncedUpdatedAtBySentenceId,
+  ) {
     return _guardDatabase('markAttemptsAsSynced', () async {
-      final idList = sentenceIds.toSet().toList(growable: false);
-      if (idList.isEmpty) {
+      if (syncedUpdatedAtBySentenceId.isEmpty) {
         return;
       }
-      await _grammarDao.clearAttemptsDirtyFlags(idList);
+      await _grammarDao.clearAttemptsDirtyFlags(syncedUpdatedAtBySentenceId);
     });
   }
 

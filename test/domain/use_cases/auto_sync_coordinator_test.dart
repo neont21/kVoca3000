@@ -100,6 +100,11 @@ void main() {
     when(() => userActivityRepository.getPreferences()).thenAnswer(
       (_) async => Result.ok(UserPreferences.defaults(now: now)),
     );
+    when(
+      () => userActivityRepository.markPreferencesAsSynced(
+        ifUpdatedAtOrBefore: any(named: 'ifUpdatedAtOrBefore'),
+      ),
+    ).thenAnswer((_) async => const Result.ok(null));
     when(() => userActivityRepository.getDailyLogsSince(any())).thenAnswer(
       (_) async => const Result.ok(<String, DailyStudyLog>{}),
     );

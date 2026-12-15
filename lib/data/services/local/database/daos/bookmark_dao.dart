@@ -71,14 +71,26 @@ class BookmarkDao extends DatabaseAccessor<AppDatabase>
     )..where((table) => table.isDirty.equals(true))).get();
   }
 
-  /// 동기화 완료된 [bookmarkIds]의 `isDirty` 플래그를 `false`로 일괄 해제합니다.
-  Future<void> clearDirtyFlags(List<String> bookmarkIds) async {
-    if (bookmarkIds.isEmpty) {
+  /// 동기화 완료된 북마크의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  ///
+  /// 원격 Push 도중 로컬에서 북마크가 다시 토글된 경우(`updatedAt > pushedUpdatedAt`)에는
+  /// `isDirty = true`를 유지해 다음 동기화에서 누락되지 않도록 보호합니다.
+  Future<void> clearDirtyFlags(
+    Map<String, DateTime> syncedUpdatedAtByBookmarkId,
+  ) async {
+    if (syncedUpdatedAtByBookmarkId.isEmpty) {
       return;
     }
-    await (update(userBookmarks)
-          ..where((table) => table.bookmarkId.isIn(bookmarkIds)))
-        .write(const UserBookmarksCompanion(isDirty: Value(false)));
+    await transaction(() async {
+      for (final entry in syncedUpdatedAtByBookmarkId.entries) {
+        await (update(userBookmarks)..where(
+              (table) =>
+                  table.bookmarkId.equals(entry.key) &
+                  table.updatedAt.isSmallerOrEqualValue(entry.value.toUtc()),
+            ))
+            .write(const UserBookmarksCompanion(isDirty: Value(false)));
+      }
+    });
   }
 
   /// 로그아웃·계정 탈퇴 시 로컬에 저장된 모든 북마크 행을 삭제합니다.

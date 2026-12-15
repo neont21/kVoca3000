@@ -101,14 +101,26 @@ class GrammarDao extends DatabaseAccessor<AppDatabase> with _$GrammarDaoMixin {
     )..where((attempt) => attempt.isDirty.equals(true))).get();
   }
 
-  /// 동기화 완료된 [sentenceIds]의 `isDirty` 플래그를 `false`로 일괄 해제합니다.
-  Future<void> clearAttemptsDirtyFlags(List<String> sentenceIds) async {
-    if (sentenceIds.isEmpty) {
+  /// 동기화 완료된 구문 풀이 기록의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  ///
+  /// 원격 Push 도중 로컬에서 다시 수정된 레코드(`updatedAt > pushedUpdatedAt`)는
+  /// `isDirty = true`를 유지해 다음 동기화에서 누락되지 않도록 보호합니다.
+  Future<void> clearAttemptsDirtyFlags(
+    Map<String, DateTime> syncedUpdatedAtBySentenceId,
+  ) async {
+    if (syncedUpdatedAtBySentenceId.isEmpty) {
       return;
     }
-    await (update(grammarAttempts)
-          ..where((attempt) => attempt.sentenceId.isIn(sentenceIds)))
-        .write(const GrammarAttemptsCompanion(isDirty: Value(false)));
+    await transaction(() async {
+      for (final entry in syncedUpdatedAtBySentenceId.entries) {
+        await (update(grammarAttempts)..where(
+              (attempt) =>
+                  attempt.sentenceId.equals(entry.key) &
+                  attempt.updatedAt.isSmallerOrEqualValue(entry.value.toUtc()),
+            ))
+            .write(const GrammarAttemptsCompanion(isDirty: Value(false)));
+      }
+    });
   }
 
   /// 로컬에 저장된 모든 Track 2 구문 풀이 기록을 삭제합니다(정적 문장 데이터는 유지).

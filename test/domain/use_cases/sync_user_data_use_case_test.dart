@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/data/services/local/content_sync_local_service.dart';
 import 'package:k_voca_3000/data/services/local/database/app_database.dart' as db;
+import 'package:k_voca_3000/data/services/remote/firestore_sync_service.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
 import 'package:k_voca_3000/domain/models/grammar_sentence.dart';
 import 'package:k_voca_3000/domain/models/study_progress.dart';
@@ -41,6 +42,12 @@ final class _FakeSyncService implements SyncService {
   /// 테스트에서 원격 Pull 실패 시나리오를 시뮬레이션할 때 사용합니다.
   Exception? pullFailureToThrow;
 
+  /// Push 진행 중 로컬 동시 쓰기를 주입하기 위한 선택적 콜백입니다.
+  Future<void> Function(List<StudyProgress> dirtyRecords)? onPushStudyProgress;
+
+  /// 동시 `execute()` 호출이 실제로 직렬화되는지 관찰하기 위한 선택적 콜백입니다.
+  Future<void> Function()? onPullStudyProgress;
+
   Future<void> _awaitPullBarrierIfEnabled() async {
     final failure = pullFailureToThrow;
     if (failure != null) {
@@ -62,6 +69,9 @@ final class _FakeSyncService implements SyncService {
     required String userId,
     required List<StudyProgress> dirtyRecords,
   }) async {
+    if (onPushStudyProgress != null) {
+      await onPushStudyProgress!(dirtyRecords);
+    }
     pushedProgress.addAll(dirtyRecords);
   }
 
@@ -71,6 +81,9 @@ final class _FakeSyncService implements SyncService {
     DateTime? updatedAfter,
   }) async {
     requestedProgressUpdatedAfter.add(updatedAfter);
+    if (onPullStudyProgress != null) {
+      await onPullStudyProgress!();
+    }
     await _awaitPullBarrierIfEnabled();
     if (updatedAfter == null) {
       return remoteProgress;
@@ -856,4 +869,170 @@ void main() {
       expect(fakeSync.requestedProgressUpdatedAfter.last, isNull);
     },
   );
+
+  test('원격 Push 도중 로컬에서 다시 수정된 레코드는 isDirty가 유지되어 다음 동기화에 업로드된다', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+
+    final firstReviewAt = DateTime.utc(2026, 12, 15, 1, 0, 0);
+    final concurrentReviewAt = DateTime.utc(2026, 12, 15, 1, 0, 5);
+
+    await ContentSyncLocalService(
+      contentSyncDao: testDatabase.contentSyncDao,
+    ).applyBundle(
+      manifest: BundleManifest(
+        bundleId: 'test-race',
+        bundleVersion: 1,
+        publishedAt: firstReviewAt,
+        wordCount: 1,
+        sentenceCount: 0,
+        sha256: 'sha-race',
+      ),
+      words: const <Word>[
+        Word(id: 'w_race', headword: 'race', level: WordLevel.elementary),
+      ],
+      sentences: const <GrammarSentence>[],
+    );
+
+    final fakeSync = _FakeSyncService();
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final progressRepo = container.read(studyProgressRepositoryProvider);
+    await progressRepo.saveProgress(
+      StudyProgress(
+        wordId: 'w_race',
+        stability: 2.0,
+        difficulty: 5.0,
+        elapsedDays: 0,
+        scheduledDays: 2,
+        repetitions: 1,
+        lapses: 0,
+        state: FsrsState.learning,
+        dueAt: firstReviewAt,
+        lastReviewedAt: firstReviewAt,
+        updatedAt: firstReviewAt,
+        isDirty: true,
+      ),
+    );
+
+    // 1차 동기화 Push 네트워크 I/O 도중 사용자가 같은 단어를 한 번 더 복습한 상황 시뮬레이션
+    fakeSync.onPushStudyProgress = (dirtyRecords) async {
+      await progressRepo.saveProgress(
+        StudyProgress(
+          wordId: 'w_race',
+          stability: 6.0,
+          difficulty: 4.5,
+          elapsedDays: 0,
+          scheduledDays: 6,
+          repetitions: 2,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: concurrentReviewAt,
+          lastReviewedAt: concurrentReviewAt,
+          updatedAt: concurrentReviewAt,
+          isDirty: true,
+        ),
+      );
+    };
+
+    final useCase = container.read(syncUserDataUseCaseProvider);
+    final firstResult = await useCase.execute(userId: 'race-user');
+    expect(firstResult, isA<Ok<SyncSummary>>());
+
+    // Push 도중 갱신된 레코드(updatedAt > firstReviewAt)는 isDirty=true가 유지되어야 함
+    final afterFirstSync = await progressRepo.getProgressByWordId('w_race');
+    switch (afterFirstSync) {
+      case Ok(:final value):
+        expect(value?.repetitions, 2);
+        expect(value?.isDirty, isTrue);
+      case Error(:final error):
+        fail('조회 실패: $error');
+    }
+
+    // 2차 동기화에서 누락 없이 repetitions=2 버전이 업로드되고 isDirty=false로 정리됨
+    fakeSync.onPushStudyProgress = null;
+    final secondResult = await useCase.execute(userId: 'race-user');
+    switch (secondResult) {
+      case Ok(:final value):
+        expect(value.pushedProgressCount, 1);
+      case Error(:final error):
+        fail('2차 동기화 실패: $error');
+    }
+    expect(fakeSync.pushedProgress.last.repetitions, 2);
+  });
+
+  test('동시에 호출된 수동·자동 SyncUserDataUseCase.execute()는 중첩되지 않고 순차 직렬화된다', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+
+    var activeExecutions = 0;
+    var maxConcurrentExecutions = 0;
+    final firstPullStarted = Completer<void>();
+    final releaseFirstPull = Completer<void>();
+    var pullCount = 0;
+
+    final fakeSync = _FakeSyncService()
+      ..onPullStudyProgress = () async {
+        pullCount += 1;
+        activeExecutions += 1;
+        if (activeExecutions > maxConcurrentExecutions) {
+          maxConcurrentExecutions = activeExecutions;
+        }
+        if (pullCount == 1) {
+          firstPullStarted.complete();
+          await releaseFirstPull.future;
+        }
+        activeExecutions -= 1;
+      };
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final useCase = container.read(syncUserDataUseCaseProvider);
+    final firstFuture = useCase.execute(userId: 'serial-user');
+    await firstPullStarted.future;
+
+    // 첫 번째 동기화가 진행 중인 상태에서 두 번째 동기화를 즉시 호출
+    final secondFuture = useCase.execute(userId: 'serial-user');
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(pullCount, 1);
+
+    releaseFirstPull.complete();
+    final results = await Future.wait<Result<SyncSummary>>(<Future<Result<SyncSummary>>>[
+      firstFuture,
+      secondFuture,
+    ]);
+
+    expect(results[0], isA<Ok<SyncSummary>>());
+    expect(results[1], isA<Ok<SyncSummary>>());
+    expect(pullCount, 2);
+    expect(maxConcurrentExecutions, 1);
+  });
+
+  test('FirestoreSyncService.formatIso8601Utc는 플랫폼 무관 27자 고정폭 UTC 문자열을 반환한다', () {
+    final webLikeDateTime = DateTime.utc(2026, 12, 15, 1, 2, 3, 45);
+    final mobileDateTime = DateTime.utc(2026, 12, 15, 1, 2, 3, 45, 1);
+
+    final webFormatted = FirestoreSyncService.formatIso8601Utc(webLikeDateTime);
+    final mobileFormatted = FirestoreSyncService.formatIso8601Utc(
+      mobileDateTime,
+    );
+
+    expect(webFormatted, '2026-12-15T01:02:03.045000Z');
+    expect(mobileFormatted, '2026-12-15T01:02:03.045001Z');
+    expect(webFormatted.length, 27);
+    expect(mobileFormatted.length, 27);
+    expect(webFormatted.compareTo(mobileFormatted), lessThan(0));
+  });
 }

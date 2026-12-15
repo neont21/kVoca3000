@@ -86,9 +86,11 @@ final class StudyProgressRepositoryLocal implements StudyProgressRepository {
   }
 
   @override
-  Future<Result<void>> markAsSynced(Iterable<String> wordIds) async {
+  Future<Result<void>> markAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByWordId,
+  ) async {
     try {
-      await _studyProgressLocalService.markAsSynced(wordIds);
+      await _studyProgressLocalService.markAsSynced(syncedUpdatedAtByWordId);
       return const Result.ok(null);
     } on Exception catch (error, stackTrace) {
       return Result.error(error, stackTrace);

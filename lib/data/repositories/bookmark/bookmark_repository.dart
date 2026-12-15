@@ -29,8 +29,10 @@ abstract interface class BookmarkRepository {
   /// 클라우드 미동기화(`isDirty == true`) 북마크 목록을 조회합니다.
   Future<Result<List<UserBookmark>>> getDirtyBookmarks();
 
-  /// 동기화 완료된 [bookmarkIds]의 `isDirty` 플래그를 해제합니다.
-  Future<Result<void>> markBookmarksAsSynced(Iterable<String> bookmarkIds);
+  /// 동기화 완료된 북마크의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<Result<void>> markBookmarksAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByBookmarkId,
+  );
 
   /// 로그아웃·계정 탈퇴 시 로컬 DB의 모든 북마크 데이터를 초기화합니다.
   Future<Result<void>> clearAllBookmarks();

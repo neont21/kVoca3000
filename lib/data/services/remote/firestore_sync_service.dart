@@ -25,6 +25,21 @@ final class FirestoreSyncService implements SyncService {
     return _firestore.collection('users').doc(userId);
   }
 
+  /// 플랫폼(Dart VM 6자리 / Web JS 3자리) 간 문자열 범위 비교 오차를 없애기 위해
+  /// 모든 UTC 시각을 27자 고정폭(`YYYY-MM-DDTHH:MM:SS.mmmmmmZ`)으로 정규화합니다.
+  static String formatIso8601Utc(DateTime dateTime) {
+    final utc = dateTime.toUtc();
+    final year = utc.year.toString().padLeft(4, '0');
+    final month = utc.month.toString().padLeft(2, '0');
+    final day = utc.day.toString().padLeft(2, '0');
+    final hour = utc.hour.toString().padLeft(2, '0');
+    final minute = utc.minute.toString().padLeft(2, '0');
+    final second = utc.second.toString().padLeft(2, '0');
+    final millisecond = utc.millisecond.toString().padLeft(3, '0');
+    final microsecond = utc.microsecond.toString().padLeft(3, '0');
+    return '$year-$month-${day}T$hour:$minute:$second.$millisecond${microsecond}Z';
+  }
+
   /// [updatedAfter]가 주어지면 `updatedAt >= ISO-8601 UTC` 조건을 적용한 증분 쿼리를 반환합니다.
   Query<Map<String, dynamic>> _buildDeltaQuery(
     CollectionReference<Map<String, dynamic>> collection,
@@ -35,7 +50,7 @@ final class FirestoreSyncService implements SyncService {
     }
     return collection.where(
       'updatedAt',
-      isGreaterThanOrEqualTo: updatedAfter.toUtc().toIso8601String(),
+      isGreaterThanOrEqualTo: formatIso8601Utc(updatedAfter),
     );
   }
 
@@ -66,9 +81,11 @@ final class FirestoreSyncService implements SyncService {
             'repetitions': record.repetitions,
             'lapses': record.lapses,
             'state': record.state.name,
-            'dueAt': record.dueAt.toUtc().toIso8601String(),
-            'lastReviewedAt': record.lastReviewedAt?.toUtc().toIso8601String(),
-            'updatedAt': record.updatedAt.toUtc().toIso8601String(),
+            'dueAt': formatIso8601Utc(record.dueAt),
+            'lastReviewedAt': record.lastReviewedAt == null
+                ? null
+                : formatIso8601Utc(record.lastReviewedAt!),
+            'updatedAt': formatIso8601Utc(record.updatedAt),
             'isExcluded': record.isExcluded,
           });
         }
@@ -135,8 +152,8 @@ final class FirestoreSyncService implements SyncService {
             'sentenceId': attempt.sentenceId,
             'isCorrect': attempt.isCorrect,
             'wrongCount': attempt.wrongCount,
-            'lastAttemptedAt': attempt.lastAttemptedAt.toUtc().toIso8601String(),
-            'updatedAt': attempt.updatedAt.toUtc().toIso8601String(),
+            'lastAttemptedAt': formatIso8601Utc(attempt.lastAttemptedAt),
+            'updatedAt': formatIso8601Utc(attempt.updatedAt),
           });
         }
         await batch.commit();
@@ -187,7 +204,7 @@ final class FirestoreSyncService implements SyncService {
           'selectedGrammarCategories': preferences.selectedGrammarCategories
               .map((category) => category.name)
               .toList(growable: false),
-          'updatedAt': preferences.updatedAt.toUtc().toIso8601String(),
+          'updatedAt': formatIso8601Utc(preferences.updatedAt),
         },
       );
     });
@@ -245,7 +262,7 @@ final class FirestoreSyncService implements SyncService {
             'dateKey': log.dateKey,
             'vocabCount': log.vocabCount,
             'grammarCount': log.grammarCount,
-            'updatedAt': log.updatedAt.toUtc().toIso8601String(),
+            'updatedAt': formatIso8601Utc(log.updatedAt),
           });
         }
         await batch.commit();
@@ -303,7 +320,7 @@ final class FirestoreSyncService implements SyncService {
             'itemType': bookmark.itemType.name,
             'itemId': bookmark.itemId,
             'isBookmarked': bookmark.isBookmarked,
-            'updatedAt': bookmark.updatedAt.toUtc().toIso8601String(),
+            'updatedAt': formatIso8601Utc(bookmark.updatedAt),
           });
         }
         await batch.commit();

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -76,7 +77,7 @@ final class SyncUserDataUseCase {
   /// 로컬 Repository 4종과 원격 [SyncService]를 주입받아 생성합니다.
   ///
   /// [clock]은 단위 테스트에서 동기화 기준 시각과 5분 안전 버퍼를 결정적으로 검증하기 위한 선택 주입입니다.
-  const SyncUserDataUseCase({
+  SyncUserDataUseCase({
     required this._studyProgressRepository,
     required this._grammarRepository,
     required this._userActivityRepository,
@@ -91,6 +92,10 @@ final class SyncUserDataUseCase {
   final BookmarkRepository _bookmarkRepository;
   final SyncService _syncService;
   final DateTime Function()? _clock;
+
+  /// 수동 동기화(`AccountSyncViewModel`)와 백그라운드 자동 동기화(`AutoSyncCoordinator`)가
+  /// 중첩 실행되지 않도록 FIFO 순서로 직렬화하는 실행 큐입니다.
+  Future<void> _executionQueue = Future<void>.value();
 
   static const String _allHistoryMinDateKey = '2000-01-01';
 
@@ -165,14 +170,47 @@ final class SyncUserDataUseCase {
 
   /// 인증된 사용자 [userId]의 전체 학습 데이터(진도·구문·옵션·일일 기록·북마크)를 양방향 동기화합니다.
   ///
+  /// 동시 호출 시 내부 실행 큐([_executionQueue])로 직렬화하여 수동·자동 동기화 경합을 방지합니다.
+  ///
   /// 1. **워터마크 조회 및 병렬 Pull/로컬 읽기**: 마지막 동기화 시각(`lastSyncedAt`)이 존재하면
   ///    5분 안전 버퍼([deltaSyncOverlapWindow])를 적용해 변경분만 증분 Pull하며,
   ///    네트워크 대기 시간 동안 로컬 5개 테이블 조회를 병렬로 중첩 실행합니다.
   /// 2. **로컬 배치 병합**: 테이블별 Pull 반영분을 단일 Drift `batch` 트랜잭션으로 일괄 UPSERT합니다.
   /// 3. **원격 병렬 Push**: 업로드 대상이 있는 컬렉션만 `Future.wait`로 동시 업로드합니다.
-  /// 4. **상태 확정**: `isDirty` 플래그를 일괄 해제하고 동기화 시작 시각([syncStartedAt])을
-  ///    새 워터마크로 저장합니다.
-  Future<Result<SyncSummary>> execute({required String userId}) async {
+  /// 4. **상태 확정**: 낙관적 동시성 조건(`updatedAt <= pushedUpdatedAt`)으로 `isDirty`를 해제하고
+  ///    동기화 시작 시각을 새 워터마크로 저장합니다.
+  Future<Result<SyncSummary>> execute({required String userId}) {
+    final previous = _executionQueue;
+    final completer = Completer<void>();
+    _executionQueue = completer.future;
+
+    return _runSerialized(
+      previous: previous,
+      completer: completer,
+      action: () => _executeUnlocked(userId: userId),
+    );
+  }
+
+  Future<T> _runSerialized<T>({
+    required Future<void> previous,
+    required Completer<void> completer,
+    required Future<T> Function() action,
+  }) async {
+    try {
+      await previous;
+    } on Object {
+      // 이전 동기화가 예외로 종료되었더라도 다음 대기 요청은 정상 진행합니다.
+    }
+    try {
+      return await action();
+    } finally {
+      if (!completer.isCompleted) {
+        completer.complete();
+      }
+    }
+  }
+
+  Future<Result<SyncSummary>> _executeUnlocked({required String userId}) async {
     try {
       final syncStartedAt = _nowUtc();
       final lastSyncedResult = await _userActivityRepository.getLastSyncedAt(
@@ -300,13 +338,13 @@ final class SyncUserDataUseCase {
         await Future.wait<void>(pushTasks);
       }
 
-      // 4단계: 업로드 완료된 레코드의 isDirty 플래그 일괄 해제 및 증분 워터마크 갱신
+      // 4단계: 업로드 완료된 레코드의 isDirty 플래그 낙관적 동시성 해제 및 증분 워터마크 갱신
       await _clearSyncedDirtyFlags(
-        dirtyWordIds: progressPlan.dirtyIdsToClear,
-        dirtySentenceIds: attemptsPlan.dirtyIdsToClear,
+        dirtyProgressUpdatedAt: progressPlan.dirtyUpdatedAtById,
+        dirtyAttemptUpdatedAt: attemptsPlan.dirtyUpdatedAtById,
         pushedPreferences: preferencesToPush,
-        dirtyLogDateKeys: logsPlan.dirtyIdsToClear,
-        dirtyBookmarkIds: bookmarksPlan.dirtyIdsToClear,
+        dirtyLogUpdatedAt: logsPlan.dirtyUpdatedAtById,
+        dirtyBookmarkUpdatedAt: bookmarksPlan.dirtyUpdatedAtById,
       );
 
       final checkpointResult = await _userActivityRepository.saveLastSyncedAt(
@@ -434,9 +472,9 @@ final class SyncUserDataUseCase {
     return _TableSyncPlan<StudyProgress>(
       pulledCount: recordsToPull.length,
       recordsToPush: recordsToPush,
-      dirtyIdsToClear: dirtyList
-          .map((record) => record.wordId)
-          .toList(growable: false),
+      dirtyUpdatedAtById: <String, DateTime>{
+        for (final record in dirtyList) record.wordId: record.updatedAt,
+      },
     );
   }
 
@@ -483,9 +521,9 @@ final class SyncUserDataUseCase {
     return _TableSyncPlan<GrammarAttempt>(
       pulledCount: attemptsToPull.length,
       recordsToPush: attemptsToPush,
-      dirtyIdsToClear: dirtyList
-          .map((attempt) => attempt.sentenceId)
-          .toList(growable: false),
+      dirtyUpdatedAtById: <String, DateTime>{
+        for (final attempt in dirtyList) attempt.sentenceId: attempt.updatedAt,
+      },
     );
   }
 
@@ -567,9 +605,9 @@ final class SyncUserDataUseCase {
     return _TableSyncPlan<DailyStudyLog>(
       pulledCount: logsToUpsert.length,
       recordsToPush: dirtyLogs,
-      dirtyIdsToClear: dirtyLogs
-          .map((log) => log.dateKey)
-          .toList(growable: false),
+      dirtyUpdatedAtById: <String, DateTime>{
+        for (final log in dirtyLogs) log.dateKey: log.updatedAt,
+      },
     );
   }
 
@@ -616,22 +654,23 @@ final class SyncUserDataUseCase {
     return _TableSyncPlan<UserBookmark>(
       pulledCount: bookmarksToPull.length,
       recordsToPush: bookmarksToPush,
-      dirtyIdsToClear: dirtyList
-          .map((bookmark) => bookmark.bookmarkId)
-          .toList(growable: false),
+      dirtyUpdatedAtById: <String, DateTime>{
+        for (final bookmark in dirtyList)
+          bookmark.bookmarkId: bookmark.updatedAt,
+      },
     );
   }
 
   Future<void> _clearSyncedDirtyFlags({
-    required List<String> dirtyWordIds,
-    required List<String> dirtySentenceIds,
+    required Map<String, DateTime> dirtyProgressUpdatedAt,
+    required Map<String, DateTime> dirtyAttemptUpdatedAt,
     required UserPreferences? pushedPreferences,
-    required List<String> dirtyLogDateKeys,
-    required List<String> dirtyBookmarkIds,
+    required Map<String, DateTime> dirtyLogUpdatedAt,
+    required Map<String, DateTime> dirtyBookmarkUpdatedAt,
   }) async {
-    if (dirtyWordIds.isNotEmpty) {
+    if (dirtyProgressUpdatedAt.isNotEmpty) {
       final markResult = await _studyProgressRepository.markAsSynced(
-        dirtyWordIds,
+        dirtyProgressUpdatedAt,
       );
       switch (markResult) {
         case Ok():
@@ -641,9 +680,9 @@ final class SyncUserDataUseCase {
       }
     }
 
-    if (dirtySentenceIds.isNotEmpty) {
+    if (dirtyAttemptUpdatedAt.isNotEmpty) {
       final markResult = await _grammarRepository.markAttemptsAsSynced(
-        dirtySentenceIds,
+        dirtyAttemptUpdatedAt,
       );
       switch (markResult) {
         case Ok():
@@ -654,20 +693,8 @@ final class SyncUserDataUseCase {
     }
 
     if (pushedPreferences != null && pushedPreferences.isDirty) {
-      final saveResult = await _userActivityRepository.savePreferences(
-        pushedPreferences.copyWith(isDirty: false),
-      );
-      switch (saveResult) {
-        case Ok():
-          break;
-        case Error(:final error):
-          throw error;
-      }
-    }
-
-    if (dirtyLogDateKeys.isNotEmpty) {
-      final markResult = await _userActivityRepository.markDailyLogsAsSynced(
-        dirtyLogDateKeys,
+      final markResult = await _userActivityRepository.markPreferencesAsSynced(
+        ifUpdatedAtOrBefore: pushedPreferences.updatedAt,
       );
       switch (markResult) {
         case Ok():
@@ -677,9 +704,21 @@ final class SyncUserDataUseCase {
       }
     }
 
-    if (dirtyBookmarkIds.isNotEmpty) {
+    if (dirtyLogUpdatedAt.isNotEmpty) {
+      final markResult = await _userActivityRepository.markDailyLogsAsSynced(
+        dirtyLogUpdatedAt,
+      );
+      switch (markResult) {
+        case Ok():
+          break;
+        case Error(:final error):
+          throw error;
+      }
+    }
+
+    if (dirtyBookmarkUpdatedAt.isNotEmpty) {
       final markResult = await _bookmarkRepository.markBookmarksAsSynced(
-        dirtyBookmarkIds,
+        dirtyBookmarkUpdatedAt,
       );
       switch (markResult) {
         case Ok():
@@ -697,10 +736,10 @@ final class _TableSyncPlan<T> {
   const _TableSyncPlan({
     required this.pulledCount,
     required this.recordsToPush,
-    required this.dirtyIdsToClear,
+    required this.dirtyUpdatedAtById,
   });
 
   final int pulledCount;
   final List<T> recordsToPush;
-  final List<String> dirtyIdsToClear;
+  final Map<String, DateTime> dirtyUpdatedAtById;
 }

@@ -73,22 +73,20 @@ void main() {
     }
 
     final dirtyResult = await repository.getDirtyBookmarks();
-    switch (dirtyResult) {
-      case Ok(:final value):
-        expect(value, hasLength(2));
-        final wordTombstone = value.firstWhere(
-          (item) => item.bookmarkId == 'word_w_0001',
-        );
-        expect(wordTombstone.isBookmarked, isFalse);
-      case Error(:final error):
-        fail('미동기화 조회 실패: $error');
-    }
+    final dirtyItems = switch (dirtyResult) {
+      Ok(:final value) => value,
+      Error(:final error) => fail('미동기화 조회 실패: $error'),
+    };
+    expect(dirtyItems, hasLength(2));
+    final wordTombstone = dirtyItems.firstWhere(
+      (item) => item.bookmarkId == 'word_w_0001',
+    );
+    expect(wordTombstone.isBookmarked, isFalse);
 
     // 동기화 완료 후 isDirty 해제 및 전체 초기화 검증
-    await repository.markBookmarksAsSynced(const <String>[
-      'word_w_0001',
-      'sentence_s_0001',
-    ]);
+    await repository.markBookmarksAsSynced(<String, DateTime>{
+      for (final item in dirtyItems) item.bookmarkId: item.updatedAt,
+    });
     final dirtyAfterSync = await repository.getDirtyBookmarks();
     switch (dirtyAfterSync) {
       case Ok(:final value):

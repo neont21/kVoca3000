@@ -10,6 +10,11 @@ abstract interface class UserActivityRepository {
   /// 사용자 학습 옵션 [preferences]를 영구 저장합니다.
   Future<Result<void>> savePreferences(UserPreferences preferences);
 
+  /// 동기화 완료된 사용자 학습 옵션의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<Result<void>> markPreferencesAsSynced({
+    required DateTime ifUpdatedAtOrBefore,
+  });
+
   /// 기준 일자([minDateKey]) 이후의 일별 학습 기록 맵을 조회합니다.
   Future<Result<Map<String, DailyStudyLog>>> getDailyLogsSince(
     String minDateKey,
@@ -28,8 +33,10 @@ abstract interface class UserActivityRepository {
   /// 클라우드 미동기화(`isDirty == true`) 일별 학습 기록을 조회합니다.
   Future<Result<List<DailyStudyLog>>> getDirtyDailyLogs();
 
-  /// 동기화 완료된 일별 학습 기록([dateKeys])의 `isDirty` 플래그를 해제합니다.
-  Future<Result<void>> markDailyLogsAsSynced(Iterable<String> dateKeys);
+  /// 동기화 완료된 일별 학습 기록의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<Result<void>> markDailyLogsAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByDateKey,
+  );
 
   /// 클라우드 병합용 일별 학습 기록([log])을 로컬 DB에 저장(`UPSERT`)합니다.
   Future<Result<void>> saveDailyLog(DailyStudyLog log);

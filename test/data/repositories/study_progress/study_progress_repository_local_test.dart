@@ -71,7 +71,9 @@ void main() {
       expect(dueList, hasLength(1));
       expect(dueList.first.wordId, 'w_0012');
 
-      final markResult = await repository.markAsSynced(<String>['w_0012']);
+      final markResult = await repository.markAsSynced(<String, DateTime>{
+        'w_0012': now,
+      });
       switch (markResult) {
         case Ok():
           break;

@@ -50,10 +50,14 @@ final class UserActivityLocalService {
     });
   }
 
-  /// 동기화 완료된 사용자 학습 옵션의 `isDirty` 플래그를 해제합니다.
-  Future<void> markPreferencesAsSynced() {
+  /// 동기화 완료된 사용자 학습 옵션의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<void> markPreferencesAsSynced({
+    required DateTime ifUpdatedAtOrBefore,
+  }) {
     return _guardDatabase('markPreferencesAsSynced', () async {
-      await _userActivityDao.clearPreferencesDirtyFlag();
+      await _userActivityDao.clearPreferencesDirtyFlag(
+        ifUpdatedAtOrBefore: ifUpdatedAtOrBefore,
+      );
     });
   }
 
@@ -101,14 +105,15 @@ final class UserActivityLocalService {
     });
   }
 
-  /// 동기화 완료된 일별 학습 기록([dateKeys])의 `isDirty` 플래그를 해제합니다.
-  Future<void> markDailyLogsAsSynced(Iterable<String> dateKeys) {
+  /// 동기화 완료된 일별 학습 기록의 `isDirty` 플래그를 낙관적 동시성 조건으로 해제합니다.
+  Future<void> markDailyLogsAsSynced(
+    Map<String, DateTime> syncedUpdatedAtByDateKey,
+  ) {
     return _guardDatabase('markDailyLogsAsSynced', () async {
-      final keyList = dateKeys.toSet().toList(growable: false);
-      if (keyList.isEmpty) {
+      if (syncedUpdatedAtByDateKey.isEmpty) {
         return;
       }
-      await _userActivityDao.clearDailyLogsDirtyFlags(keyList);
+      await _userActivityDao.clearDailyLogsDirtyFlags(syncedUpdatedAtByDateKey);
     });
   }
 
