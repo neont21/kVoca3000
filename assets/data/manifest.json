@@ -1,8 +1,9 @@
 {
   "bundleId": "k_voca_3000_core",
-  "bundleVersion": 4,
-  "publishedAt": "2026-12-01T13:35:40.949719Z",
+  "bundleVersion": 5,
+  "publishedAt": "2026-12-16T02:16:02.033443Z",
   "wordCount": 3000,
-  "sentenceCount": 1370,
-  "sha256": "fb24c670db989b96cd68400a1667523a4a2b83d2bb5443bc0d3b18d817b5e6e2"
+  "sentenceCount": 1510,
+  "sha256": "2442aeba0f3bdc4864ae091b9d0b4d0a773ccce1adbf487c670c42f1b8212b4b",
+  "updateNotice": "2028 수능 대비 고교 핵심 구문 140문장이 새롭게 추가되었습니다."
 }
