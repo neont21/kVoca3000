@@ -1,0 +1,4277 @@
+[
+  {
+    "english_text": "The new evidence is strong enough to change the final decision.",
+    "korean_translation": "그 새로운 증거는 최종 결정을 바꿀 만큼 충분히 강력하다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 11,
+    "curriculum_form_name": "Enough / Too",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The new evidence",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "strong enough",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to change the final decision",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "This complex passage is too difficult for young learners to understand alone.",
+    "korean_translation": "이 복잡한 지문은 어린 학습자들이 혼자 이해하기에는 너무 어렵다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 11,
+    "curriculum_form_name": "Enough / Too",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "This complex passage",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "too difficult",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "for young learners to understand alone",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "She spoke clearly enough for everyone in the large hall to hear.",
+    "korean_translation": "그녀는 넓은 강당의 모든 사람이 들을 수 있을 만큼 충분히 또렷하게 말했다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 11,
+    "curriculum_form_name": "Enough / Too",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "spoke",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "clearly enough",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "for everyone in the large hall to hear",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "We had enough time to review every question before the exam ended.",
+    "korean_translation": "우리는 시험이 끝나기 전에 모든 문제를 검토할 충분한 시간이 있었다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 11,
+    "curriculum_form_name": "Enough / Too",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "We",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "had",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "enough time",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to review every question",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      },
+      {
+        "text": "before the exam ended",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "He was too exhausted from the long journey to attend the evening meeting.",
+    "korean_translation": "그는 긴 여정으로 너무 지쳐서 저녁 회의에 참석할 수 없었다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 11,
+    "curriculum_form_name": "Enough / Too",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "He",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "was",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "too exhausted",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "from the long journey",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "to attend the evening meeting",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Regular sleep is just as important as daily exercise for mental health.",
+    "korean_translation": "규칙적인 수면은 정신 건강을 위해 매일의 운동만큼이나 중요하다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 12,
+    "curriculum_form_name": "Equatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Regular sleep",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "just as important",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "as daily exercise",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      },
+      {
+        "text": "for mental health",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The electronic version costs half as much as the printed textbook.",
+    "korean_translation": "전자 버전은 인쇄된 교과서 가격의 절반밖에 들지 않는다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 12,
+    "curriculum_form_name": "Equatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The electronic version",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "costs",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "half as much as the printed textbook",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Her second novel was not as popular as her first book.",
+    "korean_translation": "그녀의 두 번째 소설은 첫 번째 책만큼 인기가 있지는 않았다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 12,
+    "curriculum_form_name": "Equatives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "Her second novel",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "was not",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "as popular",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "as her first book",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Please submit the research report as soon as possible.",
+    "korean_translation": "가능한 한 빨리 그 연구 보고서를 제출해 주세요.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 12,
+    "curriculum_form_name": "Equatives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "Please",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "submit",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the research report",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "as soon as possible",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "This wind panel produces twice as much energy as the older model.",
+    "korean_translation": "이 풍력 패널은 구형 모델보다 두 배나 많은 에너지를 생산한다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 12,
+    "curriculum_form_name": "Equatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "This wind panel",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "produces",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "twice as much energy",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "as the older model",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The more closely you read the passage, the better you understand its main idea.",
+    "korean_translation": "지문을 더 면밀히 읽을수록, 너는 그 중심 생각을 더 잘 이해한다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 13,
+    "curriculum_form_name": "Comparatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The more closely you read the passage",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      },
+      {
+        "text": "the better",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "you",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "understand",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "its main idea",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Listening to advice is far more useful than ignoring mistakes.",
+    "korean_translation": "조언을 듣는 것은 실수를 무시하는 것보다 훨씬 더 유용하다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 13,
+    "curriculum_form_name": "Comparatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Listening to advice",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "far more useful",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "than ignoring mistakes",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Global temperatures have risen faster over the past decade than researchers expected.",
+    "korean_translation": "지난 10년간 지구 기온은 연구자들이 예상했던 것보다 더 빠르게 상승했다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 13,
+    "curriculum_form_name": "Comparatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Global temperatures",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "have risen",
+        "role": "verb",
+        "label": "V(완료)"
+      },
+      {
+        "text": "faster",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "over the past decade",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "than researchers expected",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The earlier we leave the city, the less heavy traffic we will face.",
+    "korean_translation": "우리가 도시를 더 일찍 떠날수록, 더 적은 교통 체증을 마주하게 될 것이다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 13,
+    "curriculum_form_name": "Comparatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The earlier we leave the city",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      },
+      {
+        "text": "the less heavy traffic",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "we",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will face",
+        "role": "verb",
+        "label": "V(조동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Public transportation became much more convenient after the new line opened.",
+    "korean_translation": "새 노선이 개통된 후 대중교통이 훨씬 더 편리해졌다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 13,
+    "curriculum_form_name": "Comparatives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "Public transportation",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "became",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "much more convenient",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "after the new line opened",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Trust is one of the most valuable assets in any human relationship.",
+    "korean_translation": "신뢰는 어떤 인간관계에서든 가장 소중한 자산 중 하나이다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 14,
+    "curriculum_form_name": "Superlatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Trust",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "one of the most valuable assets",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "in any human relationship",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "This museum preserves the oldest stone bridge in the entire region.",
+    "korean_translation": "이 박물관은 전체 지역에서 가장 오래된 돌다리를 보존하고 있다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 14,
+    "curriculum_form_name": "Superlatives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "This museum",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "preserves",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the oldest stone bridge",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "in the entire region",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "That documentary was by far the most impressive film I have ever watched.",
+    "korean_translation": "그 다큐멘터리는 내가 지금까지 본 것 중 단연 가장 인상적인 영화였다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 14,
+    "curriculum_form_name": "Superlatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "That documentary",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "was",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "by far",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "the most impressive film",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "I have ever watched",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Curiosity remains the strongest force behind academic discovery.",
+    "korean_translation": "호기심은 학문적 발견 뒤에 있는 가장 강력한 원동력으로 남아 있다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 14,
+    "curriculum_form_name": "Superlatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Curiosity",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "remains",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the strongest force",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "behind academic discovery",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "No other mountain in this country is higher than this famous peak.",
+    "korean_translation": "이 나라의 어떤 다른 산도 이 유명한 봉우리보다 더 높지 않다.",
+    "grammar_category": "comparisonAndDegree",
+    "curriculum_form_id": 14,
+    "curriculum_form_name": "Superlatives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "No other mountain",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "in this country",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "higher",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "than this famous peak",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The professor explained that clean water was essential for every community.",
+    "korean_translation": "그 교수는 깨끗한 물이 모든 지역 사회에 필수적이라고 설명했다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 22,
+    "curriculum_form_name": "Direct Speech / Indirect Speech",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The professor",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "explained",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "that clean water was essential for every community",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The coach reminded the players that steady practice leads to success.",
+    "korean_translation": "코치는 선수들에게 꾸준한 연습이 성공으로 이어진다는 것을 상기시켰다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 22,
+    "curriculum_form_name": "Direct Speech / Indirect Speech",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "The coach",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "reminded",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the players",
+        "role": "object",
+        "label": "간접목적어"
+      },
+      {
+        "text": "that steady practice leads to success",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The doctor advised him to reduce salt intake and walk every morning.",
+    "korean_translation": "의사는 그에게 소금 섭취를 줄이고 매일 아침 걸으라고 조언했다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 22,
+    "curriculum_form_name": "Direct Speech / Indirect Speech",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The doctor",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "advised",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "him",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to reduce salt intake and walk every morning",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "The manager announced that the new policy would take effect next month.",
+    "korean_translation": "관리자는 새 정책이 다음 달부터 시행될 것이라고 발표했다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 22,
+    "curriculum_form_name": "Direct Speech / Indirect Speech",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The manager",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "announced",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "that the new policy would take effect next month",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "My advisor told me not to give up when a plan fails at first.",
+    "korean_translation": "내 지도교수는 계획이 처음에 실패하더라도 포기하지 말라고 내게 말했다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 22,
+    "curriculum_form_name": "Direct Speech / Indirect Speech",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "My advisor",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "told",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "me",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "not to give up",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "when a plan fails at first",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The interviewer asked whether the candidate had worked on a team project.",
+    "korean_translation": "면접관은 그 지원자가 팀 프로젝트에서 일해 본 적이 있는지 물었다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 23,
+    "curriculum_form_name": "Reports of Questions and Statements",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The interviewer",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "asked",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "whether the candidate had worked on a team project",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Many students wondered how the ancient builders moved those huge stones.",
+    "korean_translation": "많은 학생들은 고대 건축가들이 어떻게 그 거대한 돌들을 옮겼는지 궁금해했다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 23,
+    "curriculum_form_name": "Reports of Questions and Statements",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Many students",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "wondered",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "how the ancient builders moved those huge stones",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "She asked the staff where she could find books on modern history.",
+    "korean_translation": "그녀는 직원에게 현대 역사에 관한 책을 어디서 찾을 수 있는지 물었다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 23,
+    "curriculum_form_name": "Reports of Questions and Statements",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "asked",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the staff",
+        "role": "object",
+        "label": "간접목적어"
+      },
+      {
+        "text": "where she could find books on modern history",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The reporter inquired why the local festival had been delayed by a week.",
+    "korean_translation": "기자는 지역 축제가 왜 일주일 연기되었는지 질문했다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 23,
+    "curriculum_form_name": "Reports of Questions and Statements",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The reporter",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "inquired",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "why the local festival had been delayed by a week",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "We wanted to know if the museum remained open on national holidays.",
+    "korean_translation": "우리는 그 박물관이 공휴일에도 계속 문을 여는지 알고 싶었다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 23,
+    "curriculum_form_name": "Reports of Questions and Statements",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "We",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "wanted",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "to know if the museum remained open on national holidays",
+        "role": "object",
+        "label": "O(준동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "If people wasted less food, millions of families would benefit across the globe.",
+    "korean_translation": "사람들이 음식을 덜 낭비한다면, 전 세계 수백만 가정이 혜택을 받을 것이다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "If people wasted less food",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      },
+      {
+        "text": "millions of families",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "would benefit",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "across the globe",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "If I had checked the weather forecast, I would have brought an umbrella.",
+    "korean_translation": "내가 일기예보를 확인했더라면, 우산을 챙겼을 텐데.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "If I had checked the weather forecast",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      },
+      {
+        "text": "I",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "would have brought",
+        "role": "verb",
+        "label": "V(조동사·완료)"
+      },
+      {
+        "text": "an umbrella",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "If she had followed the doctor's advice then, she would be healthier now.",
+    "korean_translation": "그녀가 그때 의사의 조언을 따랐더라면, 지금 더 건강할 텐데.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "If she had followed the doctor's advice then",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      },
+      {
+        "text": "she",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "would be",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "healthier",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "now",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Without clean energy sources, modern cities would face severe pollution.",
+    "korean_translation": "청정 에너지원이 없다면, 현대 도시들은 심각한 오염에 직면할 것이다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Without clean energy sources",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "modern cities",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "would face",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "severe pollution",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "I wish I could speak another foreign language easily.",
+    "korean_translation": "내가 다른 외국어를 쉽게 말할 수 있다면 좋을 텐데.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "I",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "wish",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "I could speak another foreign language easily",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "He talks about the remote island as if he had lived there for years.",
+    "korean_translation": "그는 마치 그 외딴 섬에서 수년간 살았던 것처럼 이야기한다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "He",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "talks",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "about the remote island",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "as if he had lived there for years",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Had the team started earlier, they would have finished the experiment on time.",
+    "korean_translation": "그 팀이 더 일찍 시작했더라면, 제시간에 실험을 마쳤을 것이다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Had the team started earlier",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      },
+      {
+        "text": "they",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "would have finished",
+        "role": "verb",
+        "label": "V(조동사·완료)"
+      },
+      {
+        "text": "the experiment",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "on time",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Were I in your position, I would accept the scholarship without hesitation.",
+    "korean_translation": "내가 너의 입장이라면, 망설임 없이 그 장학금을 받아들일 것이다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Were I in your position",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      },
+      {
+        "text": "I",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "would accept",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "the scholarship",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "without hesitation",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "If it were not for bees, many fruit crops could not survive.",
+    "korean_translation": "꿀벌이 없다면, 많은 과일 작물들이 생존할 수 없을 것이다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "If it were not for bees",
+        "role": "modifier",
+        "label": "수식(가정절)"
+      },
+      {
+        "text": "many fruit crops",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "could not survive",
+        "role": "verb",
+        "label": "V(조동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "She wishes she had saved more money before moving to the capital.",
+    "korean_translation": "그녀는 수도로 이사하기 전에 돈을 더 모아 두었더라면 좋았을 텐데 하고 아쉬워한다.",
+    "grammar_category": "conditionalsAndSpeech",
+    "curriculum_form_id": 25,
+    "curriculum_form_name": "Unreal Conditionals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "wishes",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "she had saved more money before moving to the capital",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Reading books expands not only our vocabulary but also our imagination.",
+    "korean_translation": "독서는 우리의 어휘력뿐만 아니라 상상력도 넓혀 준다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 27,
+    "curriculum_form_name": "Coordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Reading books",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "expands",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "not only our vocabulary but also our imagination",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Neither the teacher nor the students expected such a sudden storm.",
+    "korean_translation": "선생님도 학생들도 그렇게 갑작스러운 폭풍을 예상하지 못했다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 27,
+    "curriculum_form_name": "Coordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Neither the teacher nor the students",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "expected",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "such a sudden storm",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Either you admit the mistake honestly or the conflict will grow deeper.",
+    "korean_translation": "네가 실수를 정직하게 인정하거나 그렇지 않으면 갈등은 더 깊어질 것이다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 27,
+    "curriculum_form_name": "Coordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Either you admit the mistake honestly",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      },
+      {
+        "text": "or",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "the conflict",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will grow",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "deeper",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "Both critical thinking and creative expression matter in modern education.",
+    "korean_translation": "비판적 사고와 창의적 표현은 둘 다 현대 교육에서 중요하다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 27,
+    "curriculum_form_name": "Coordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Both critical thinking and creative expression",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "matter",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "in modern education",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Although the budget was limited, the volunteers built a safe shelter.",
+    "korean_translation": "예산이 제한적이었음에도 불구하고, 자원봉사자들은 안전한 대피소를 지었다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 28,
+    "curriculum_form_name": "Subordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Although the budget was limited",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      },
+      {
+        "text": "the volunteers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "built",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a safe shelter",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Unless we protect coastal rivers, many wild birds will lose their homes.",
+    "korean_translation": "우리가 해안 강을 보호하지 않으면, 많은 야생 조류가 서식지를 잃을 것이다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 28,
+    "curriculum_form_name": "Subordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Unless we protect coastal rivers",
+        "role": "modifier",
+        "label": "수식(조건절)"
+      },
+      {
+        "text": "many wild birds",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will lose",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "their homes",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "She took detailed notes during the lecture so that she could review them later.",
+    "korean_translation": "그녀는 나중에 복습할 수 있도록 강의 중에 상세한 필기를 했다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 28,
+    "curriculum_form_name": "Subordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "took",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "detailed notes",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "during the lecture",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "so that she could review them later",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "While urban areas grow rapidly, rural villages face a declining population.",
+    "korean_translation": "도시 지역은 빠르게 성장하는 반면, 농촌 마을은 인구 감소에 직면해 있다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 28,
+    "curriculum_form_name": "Subordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "While urban areas grow rapidly",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      },
+      {
+        "text": "rural villages",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "face",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a declining population",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Whether a habit helps or harms you depends on your daily choices.",
+    "korean_translation": "습관이 너에게 도움이 될지 해가 될지는 너의 매일의 선택에 달려 있다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 28,
+    "curriculum_form_name": "Subordinating Conjunctions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Whether a habit helps or harms you",
+        "role": "subject",
+        "label": "주어절"
+      },
+      {
+        "text": "depends",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "on your daily choices",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "As soon as the alarm rang, the staff guided every visitor toward the exit.",
+    "korean_translation": "경보가 울리자마자, 직원들은 모든 방문객을 출구 쪽으로 안내했다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 28,
+    "curriculum_form_name": "Subordinating Conjunctions",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "As soon as the alarm rang",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      },
+      {
+        "text": "the staff",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "guided",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "every visitor",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "toward the exit",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The researcher whose theory changed modern physics received a global prize.",
+    "korean_translation": "자신의 이론으로 현대 물리학을 바꾼 그 연구자는 세계적인 상을 받았다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The researcher",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "whose theory changed modern physics",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      },
+      {
+        "text": "received",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a global prize",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "The library is a quiet space where students can focus on deep reading.",
+    "korean_translation": "도서관은 학생들이 깊이 있는 독서에 집중할 수 있는 조용한 공간이다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "The library",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a quiet space",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "where students can focus on deep reading",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "This is the exact method by which the artist created vivid colors.",
+    "korean_translation": "이것이 바로 그 예술가가 생생한 색채를 만들어 낸 정확한 방법이다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "This",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the exact method",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "by which the artist created vivid colors",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The team won three straight games, which surprised every sports reporter.",
+    "korean_translation": "그 팀은 세 경기 연속으로 승리했고, 그것은 모든 스포츠 기자들을 놀라게 했다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The team",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "won",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "three straight games",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "which surprised every sports reporter",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "What matters most in learning is consistent effort rather than natural talent.",
+    "korean_translation": "학습에서 가장 중요한 것은 타고난 재능이 아니라 꾸준한 노력이다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "What matters most in learning",
+        "role": "subject",
+        "label": "주어절"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "consistent effort",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "rather than natural talent",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "I still remember the afternoon when our class planted trees along the river.",
+    "korean_translation": "나는 우리 반이 강가를 따라 나무를 심었던 그 오후를 여전히 기억한다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "I",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "still",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "remember",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the afternoon",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "when our class planted trees along the river",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Nobody knew the real reason why the historic theater closed suddenly.",
+    "korean_translation": "아무도 그 역사적인 극장이 갑자기 문을 닫은 진짜 이유를 알지 못했다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "Nobody",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "knew",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the real reason",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "why the historic theater closed suddenly",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Whoever finishes the assignment early may help organize the lab equipment.",
+    "korean_translation": "과제를 일찍 끝내는 사람은 누구나 실험실 장비 정리를 도울 수 있다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Whoever finishes the assignment early",
+        "role": "subject",
+        "label": "주어절"
+      },
+      {
+        "text": "may help",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "organize the lab equipment",
+        "role": "object",
+        "label": "O(준동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "No matter what barriers appear ahead, our community will overcome them together.",
+    "korean_translation": "앞에 어떤 장벽이 나타나더라도, 우리 공동체는 함께 그것을 극복할 것이다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "No matter what barriers appear ahead",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      },
+      {
+        "text": "our community",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will overcome",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "them",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "together",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "The novel that we discussed in class explores the meaning of liberty.",
+    "korean_translation": "우리가 수업에서 토론한 그 소설은 자유의 의미를 탐구한다.",
+    "grammar_category": "relativesAndConjunctions",
+    "curriculum_form_id": 30,
+    "curriculum_form_name": "Relative Clauses",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The novel",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "that we discussed in class",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      },
+      {
+        "text": "explores",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the meaning of liberty",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "How quickly children adapt to new electronic tools amazes many parents.",
+    "korean_translation": "아이들이 새로운 전자 도구에 얼마나 빠르게 적응하는지는 많은 부모들을 놀라게 한다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 19,
+    "curriculum_form_name": "Clause Types",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "How quickly children adapt to new electronic tools",
+        "role": "subject",
+        "label": "주어절"
+      },
+      {
+        "text": "amazes",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "many parents",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "What a great contribution the small clinic made to the local town!",
+    "korean_translation": "그 작은 병원이 지역 마을에 얼마나 큰 공헌을 했는가!",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 19,
+    "curriculum_form_name": "Clause Types",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "What a great contribution",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "the small clinic",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "made",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "to the local town",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Higher prices do not always guarantee better quality in consumer goods.",
+    "korean_translation": "더 높은 가격이 소비재에서 항상 더 나은 품질을 보장하는 것은 아니다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 20,
+    "curriculum_form_name": "Negation",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Higher prices",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "do not always guarantee",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "better quality",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "in consumer goods",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Not all information shared on social media comes from reliable sources.",
+    "korean_translation": "소셜 미디어에서 공유되는 모든 정보가 신뢰할 수 있는 출처에서 나오는 것은 아니다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 20,
+    "curriculum_form_name": "Negation",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Not all information",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "shared on social media",
+        "role": "modifier",
+        "label": "수식(분사)"
+      },
+      {
+        "text": "comes",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "from reliable sources",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Hardly a single guest noticed the tiny crack in the glass until morning.",
+    "korean_translation": "아침이 될 때까지 유리의 작은 금을 알아챈 손님은 거의 없었다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 20,
+    "curriculum_form_name": "Negation",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Hardly a single guest",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "noticed",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the tiny crack",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "in the glass",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "until morning",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Clearly, the simple experiment solved a problem that puzzled experts.",
+    "korean_translation": "분명하게도, 그 단순한 실험은 전문가들을 당혹스럽게 했던 문제를 해결했다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 33,
+    "curriculum_form_name": "Stance Markers",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Clearly",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "the simple experiment",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "solved",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a problem",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "that puzzled experts",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Fortunately, the rescue crew reached the climbers before darkness fell.",
+    "korean_translation": "다행히도, 구조대는 어둠이 내리기 전에 등산객들에게 도달했다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 33,
+    "curriculum_form_name": "Stance Markers",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Fortunately",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "the rescue crew",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "reached",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the climbers",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "before darkness fell",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Never have I seen such remarkable cooperation during a difficult crisis.",
+    "korean_translation": "나는 어려운 위기 속에서 그토록 놀라운 협력을 본 적이 결코 없다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 35,
+    "curriculum_form_name": "Inversion",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Never",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "have",
+        "role": "verb",
+        "label": "V(완료)"
+      },
+      {
+        "text": "I",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "seen",
+        "role": "verb",
+        "label": "V(완료)"
+      },
+      {
+        "text": "such remarkable cooperation",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "during a difficult crisis",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Not only did the new bridge reduce travel time, but it also boosted trade.",
+    "korean_translation": "새 다리는 이동 시간을 줄였을 뿐만 아니라 무역도 활성화했다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 35,
+    "curriculum_form_name": "Inversion",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Not only",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "did",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the new bridge",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "reduce",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "travel time",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "but it also boosted trade",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Little did the explorers realize how vast the hidden cave actually was.",
+    "korean_translation": "탐험가들은 그 숨겨진 동굴이 실제로 얼마나 거대한지 거의 깨닫지 못했다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 35,
+    "curriculum_form_name": "Inversion",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Little",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "did",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the explorers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "realize",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "how vast the hidden cave actually was",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Only after reading the whole letter did she understand his true intention.",
+    "korean_translation": "편지 전체를 읽고 나서야 비로소 그녀는 그의 진심을 이해했다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 35,
+    "curriculum_form_name": "Inversion",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Only after reading the whole letter",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "did",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "she",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "understand",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "his true intention",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "On the top of the quiet hill stood an ancient stone tower.",
+    "korean_translation": "조용한 언덕 꼭대기에 고대의 석탑이 서 있었다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 35,
+    "curriculum_form_name": "Inversion",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "On the top of the quiet hill",
+        "role": "modifier",
+        "label": "수식(장소)"
+      },
+      {
+        "text": "stood",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "an ancient stone tower",
+        "role": "subject",
+        "label": "S"
+      }
+    ]
+  },
+  {
+    "english_text": "It was courage rather than speed that led her to victory.",
+    "korean_translation": "그녀를 승리로 이끈 것은 속도가 아니라 바로 용기였다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 37,
+    "curriculum_form_name": "Focus/ Emphasis",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "It",
+        "role": "subject",
+        "label": "가주어"
+      },
+      {
+        "text": "was",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "courage rather than speed",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "that led her to victory",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "It is during moments of failure that we learn our deepest lessons.",
+    "korean_translation": "우리가 가장 깊은 교훈을 배우는 것은 바로 실패의 순간들 동안이다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 37,
+    "curriculum_form_name": "Focus/ Emphasis",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "It",
+        "role": "subject",
+        "label": "가주어"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "during moments of failure",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "that we learn our deepest lessons",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Small daily habits do make a huge difference over a full year.",
+    "korean_translation": "작은 매일의 습관들이 1년이라는 시간 동안 정말로 큰 차이를 만든다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 37,
+    "curriculum_form_name": "Focus/ Emphasis",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Small daily habits",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "do make",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a huge difference",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "over a full year",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "It was in this small laboratory that the vaccine was first developed.",
+    "korean_translation": "백신이 처음으로 개발된 곳은 바로 이 작은 실험실이었다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 37,
+    "curriculum_form_name": "Focus/ Emphasis",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "It",
+        "role": "subject",
+        "label": "가주어"
+      },
+      {
+        "text": "was",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "in this small laboratory",
+        "role": "modifier",
+        "label": "수식(장소)"
+      },
+      {
+        "text": "that the vaccine was first developed",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      }
+    ]
+  },
+  {
+    "english_text": "It is essential to confirm facts before sharing breaking news on the internet.",
+    "korean_translation": "인터넷에 속보를 공유하기 전에 사실을 확인하는 것은 필수적이다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 38,
+    "curriculum_form_name": "Anticipatory It",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "It",
+        "role": "subject",
+        "label": "가주어"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "essential",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to confirm facts before sharing breaking news on the internet",
+        "role": "subject",
+        "label": "진주어"
+      }
+    ]
+  },
+  {
+    "english_text": "Many travelers find it convenient to pay with a mobile card.",
+    "korean_translation": "많은 여행객들은 모바일 카드로 결제하는 것이 편리하다고 느낀다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 38,
+    "curriculum_form_name": "Anticipatory It",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Many travelers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "find",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "it",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "convenient",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to pay with a mobile card",
+        "role": "object",
+        "label": "O(준동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Modern software makes it possible to analyze massive data within seconds.",
+    "korean_translation": "현대 소프트웨어는 방대한 데이터를 몇 초 만에 분석하는 것을 가능하게 한다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 38,
+    "curriculum_form_name": "Anticipatory It",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Modern software",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "makes",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "it",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "possible",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to analyze massive data within seconds",
+        "role": "object",
+        "label": "O(준동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "It remains uncertain whether the rare species can recover in the wild.",
+    "korean_translation": "그 희귀종이 야생에서 회복할 수 있을지는 여전히 불확실하다.",
+    "grammar_category": "specialConstructions",
+    "curriculum_form_id": 38,
+    "curriculum_form_name": "Anticipatory It",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "It",
+        "role": "subject",
+        "label": "가주어"
+      },
+      {
+        "text": "remains",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "uncertain",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "whether the rare species can recover in the wild",
+        "role": "subject",
+        "label": "진주어"
+      }
+    ]
+  },
+  {
+    "english_text": "A large amount of plastic waste enters the ocean every single year.",
+    "korean_translation": "매년 엄청난 양의 플라스틱 쓰레기가 바다로 유입된다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 1,
+    "curriculum_form_name": "Nouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "A large amount of plastic waste",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "enters",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the ocean",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "every single year",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "The number of students studying computer science has increased sharply.",
+    "korean_translation": "컴퓨터 과학을 공부하는 학생의 수가 급격히 증가했다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 1,
+    "curriculum_form_name": "Nouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The number of students",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "studying computer science",
+        "role": "modifier",
+        "label": "수식(분사)"
+      },
+      {
+        "text": "has increased",
+        "role": "verb",
+        "label": "V(완료)"
+      },
+      {
+        "text": "sharply",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "A number of local farmers joined the effort to protect native seeds.",
+    "korean_translation": "많은 지역 농부들이 토종 씨앗을 보호하려는 노력에 동참했다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 1,
+    "curriculum_form_name": "Nouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "A number of local farmers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "joined",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the effort",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to protect native seeds",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Every piece of medical advice should be supported by clear evidence.",
+    "korean_translation": "모든 의학적 조언은 명확한 증거에 의해 뒷받침되어야 한다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 1,
+    "curriculum_form_name": "Nouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Every piece of medical advice",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "should be supported",
+        "role": "verb",
+        "label": "V(수동)"
+      },
+      {
+        "text": "by clear evidence",
+        "role": "modifier",
+        "label": "수식(행위자)"
+      }
+    ]
+  },
+  {
+    "english_text": "Each member received a printed guide before the session began.",
+    "korean_translation": "각 회원은 세션이 시작되기 전에 인쇄된 안내서를 받았다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 2,
+    "curriculum_form_name": "Determiners",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "Each member",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "received",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a printed guide",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "before the session began",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Few residents expected the old train track to become a popular green park.",
+    "korean_translation": "그 오래된 기찻길이 인기 있는 녹색 공원이 될 것이라고 예상한 주민은 거의 없었다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 2,
+    "curriculum_form_name": "Determiners",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Few residents",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "expected",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the old train track",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to become a popular green park",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "Little progress was made until both sides agreed to listen patiently.",
+    "korean_translation": "양측이 인내심을 갖고 듣기로 합의할 때까지 진전은 거의 이루어지지 않았다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 2,
+    "curriculum_form_name": "Determiners",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Little progress",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "was made",
+        "role": "verb",
+        "label": "V(수동)"
+      },
+      {
+        "text": "until both sides agreed to listen patiently",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Most of the energy from the sun reaches Earth in the form of light.",
+    "korean_translation": "태양으로부터 오는 에너지의 대부분은 빛의 형태로 지구에 도달한다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 2,
+    "curriculum_form_name": "Determiners",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Most of the energy",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "from the sun",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "reaches",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "Earth",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "in the form of light",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Some readers prefer quiet libraries, while others focus better in busy shops.",
+    "korean_translation": "어떤 독자들은 조용한 도서관을 선호하는 반면, 다른 이들은 활기찬 가게에서 더 잘 집중한다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 4,
+    "curriculum_form_name": "Pronouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Some readers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "prefer",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "quiet libraries",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "while others focus better in busy shops",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "To know a language is one thing, and to teach it well is another.",
+    "korean_translation": "언어를 아는 것은 한 가지 일이고, 그것을 잘 가르치는 것은 또 다른 일이다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 4,
+    "curriculum_form_name": "Pronouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "To know a language",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "one thing",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "and to teach it well is another",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Great leaders hold themselves responsible when a project falls behind schedule.",
+    "korean_translation": "훌륭한 리더들은 프로젝트가 일정보다 늦어질 때 스스로 책임을 진다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 4,
+    "curriculum_form_name": "Pronouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Great leaders",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "hold",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "themselves",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "responsible",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "when a project falls behind schedule",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "One must balance work and rest to maintain long-term creative energy.",
+    "korean_translation": "장기적인 창의적 에너지를 유지하려면 일과 휴식의 균형을 맞추어야 한다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 4,
+    "curriculum_form_name": "Pronouns",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "One",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "must balance",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "work and rest",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to maintain long-term creative energy",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "The climate of this coastal town is milder than that of the mountain valley.",
+    "korean_translation": "이 해안 마을의 기후는 산악 계곡의 기후보다 더 온화하다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 5,
+    "curriculum_form_name": "Substitute Expressions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The climate of this coastal town",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "milder",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "than that of the mountain valley",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The wings of a small insect are much more delicate than those of a large bird.",
+    "korean_translation": "작은 곤충의 날개는 큰 새의 날개보다 훨씬 더 섬세하다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 5,
+    "curriculum_form_name": "Substitute Expressions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The wings of a small insect",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "are",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "much more delicate",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "than those of a large bird",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Those who respect diverse opinions often build stronger teams.",
+    "korean_translation": "다양한 의견을 존중하는 사람들은 종종 더 강한 팀을 만든다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 5,
+    "curriculum_form_name": "Substitute Expressions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Those",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "who respect diverse opinions",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      },
+      {
+        "text": "often",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "build",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "stronger teams",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "She promised to share the lecture notes, and she did so right after class.",
+    "korean_translation": "그녀는 강의 필기를 공유하겠다고 약속했고, 수업 직후에 그렇게 했다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 5,
+    "curriculum_form_name": "Substitute Expressions",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "promised",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "to share the lecture notes",
+        "role": "object",
+        "label": "O(준동사)"
+      },
+      {
+        "text": "and she did so right after class",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The belief that hard work pays off kept the young athlete inspired.",
+    "korean_translation": "노력은 보상을 받는다는 믿음이 그 젊은 운동선수에게 영감을 주었다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 39,
+    "curriculum_form_name": "Appositives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The belief",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "that hard work pays off",
+        "role": "modifier",
+        "label": "수식(동격절)"
+      },
+      {
+        "text": "kept",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the young athlete",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "inspired",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "The news that the historic bridge would reopen soon delighted every citizen.",
+    "korean_translation": "그 역사적인 다리가 곧 재개통될 것이라는 소식이 모든 시민을 기쁘게 했다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 39,
+    "curriculum_form_name": "Appositives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The news",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "that the historic bridge would reopen soon",
+        "role": "modifier",
+        "label": "수식(동격절)"
+      },
+      {
+        "text": "delighted",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "every citizen",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "We cannot ignore the fact that clean air is vital for future generations.",
+    "korean_translation": "우리는 깨끗한 공기가 미래 세대에 필수적이라는 사실을 무시할 수 없다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 39,
+    "curriculum_form_name": "Appositives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "We",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "cannot ignore",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "the fact",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "that clean air is vital for future generations",
+        "role": "modifier",
+        "label": "수식(동격절)"
+      }
+    ]
+  },
+  {
+    "english_text": "There is a growing chance that robots will assist doctors in surgery.",
+    "korean_translation": "로봇이 수술에서 의사들을 도울 가능성이 점점 커지고 있다.",
+    "grammar_category": "nounsAndPronouns",
+    "curriculum_form_id": 39,
+    "curriculum_form_name": "Appositives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "There",
+        "role": "subject",
+        "label": "유도부사"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a growing chance",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "that robots will assist doctors in surgery",
+        "role": "modifier",
+        "label": "수식(동격절)"
+      }
+    ]
+  },
+  {
+    "english_text": "When the train arrives at the station, please call me immediately.",
+    "korean_translation": "기차가 역에 도착하면 즉시 내게 전화해 주세요.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 7,
+    "curriculum_form_name": "Tenses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "When the train arrives at the station",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      },
+      {
+        "text": "please",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "call",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "me",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "immediately",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Water boils at a lower temperature on high mountains than at sea level.",
+    "korean_translation": "물은 해수면에서보다 높은 산에서 더 낮은 온도에서 끓는다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 7,
+    "curriculum_form_name": "Tenses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "Water",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "boils",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "at a lower temperature",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "on high mountains",
+        "role": "modifier",
+        "label": "수식(장소)"
+      },
+      {
+        "text": "than at sea level",
+        "role": "modifier",
+        "label": "수식(비교구)"
+      }
+    ]
+  },
+  {
+    "english_text": "If the rain stops before noon, we will hold the park concert as planned.",
+    "korean_translation": "정오 전에 비가 그치면, 우리는 계획대로 공원 음악회를 열 것이다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 7,
+    "curriculum_form_name": "Tenses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "If the rain stops before noon",
+        "role": "modifier",
+        "label": "수식(조건절)"
+      },
+      {
+        "text": "we",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will hold",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "the park concert",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "as planned",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "The exhibition opens next Monday and runs through the end of autumn.",
+    "korean_translation": "그 전시회는 다음 주 월요일에 개막해 가을 끝까지 이어진다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 7,
+    "curriculum_form_name": "Tenses",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "The exhibition",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "opens",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "next Monday",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "and runs through the end of autumn",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "Researchers have been monitoring ocean currents closely for three decades.",
+    "korean_translation": "연구자들은 30년 동안 해류를 면밀히 관찰해 오고 있다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 8,
+    "curriculum_form_name": "Progressives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Researchers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "have been monitoring",
+        "role": "verb",
+        "label": "V(진행)"
+      },
+      {
+        "text": "ocean currents",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "closely",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "for three decades",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "While the audience was waiting quietly, the orchestra tuned their instruments.",
+    "korean_translation": "관객들이 조용히 기다리는 동안, 오케스트라는 악기를 조율했다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 8,
+    "curriculum_form_name": "Progressives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "While the audience was waiting quietly",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      },
+      {
+        "text": "the orchestra",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "tuned",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "their instruments",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "More cities are adopting electric buses to cut gas emissions.",
+    "korean_translation": "더 많은 도시들이 가스 배출을 줄이기 위해 전기 버스를 도입하고 있다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 8,
+    "curriculum_form_name": "Progressives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "More cities",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "are adopting",
+        "role": "verb",
+        "label": "V(진행)"
+      },
+      {
+        "text": "electric buses",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to cut gas emissions",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "She has been preparing for the national design contest since last winter.",
+    "korean_translation": "그녀는 지난겨울부터 전국 디자인 대회를 준비해 오고 있다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 8,
+    "curriculum_form_name": "Progressives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "has been preparing",
+        "role": "verb",
+        "label": "V(진행)"
+      },
+      {
+        "text": "for the national design contest",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "since last winter",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "By the time we arrived at the hall, the opening speech had already begun.",
+    "korean_translation": "우리가 강당에 도착했을 때쯤, 개회 연설은 이미 시작되어 있었다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 9,
+    "curriculum_form_name": "Perfectives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "By the time we arrived at the hall",
+        "role": "modifier",
+        "label": "수식(시간절)"
+      },
+      {
+        "text": "the opening speech",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "had already begun",
+        "role": "verb",
+        "label": "V(완료)"
+      }
+    ]
+  },
+  {
+    "english_text": "By next summer, the city will have planted ten thousand shade trees.",
+    "korean_translation": "내년 여름까지 그 도시는 만 그루의 그늘 나무를 심어 놓았을 것이다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 9,
+    "curriculum_form_name": "Perfectives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "By next summer",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "the city",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will have planted",
+        "role": "verb",
+        "label": "V(미래완료)"
+      },
+      {
+        "text": "ten thousand shade trees",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Electronic libraries have transformed how professors study ancient documents.",
+    "korean_translation": "전자 도서관은 교수들이 고대 문서를 연구하는 방식을 바꾸어 놓았다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 9,
+    "curriculum_form_name": "Perfectives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Electronic libraries",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "have transformed",
+        "role": "verb",
+        "label": "V(완료)"
+      },
+      {
+        "text": "how professors study ancient documents",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "He realized that he had left his passport on the kitchen table.",
+    "korean_translation": "그는 여권을 부엌 식탁 위에 두고 왔다는 것을 깨달았다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 9,
+    "curriculum_form_name": "Perfectives",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "He",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "realized",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "that he had left his passport on the kitchen table",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "The two universities have cooperated on climate research for over ten years.",
+    "korean_translation": "두 대학은 10년 넘게 기후 연구에서 협력해 왔다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 9,
+    "curriculum_form_name": "Perfectives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The two universities",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "have cooperated",
+        "role": "verb",
+        "label": "V(완료)"
+      },
+      {
+        "text": "on climate research",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      },
+      {
+        "text": "for over ten years",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Once you have mastered the basic rules, complex sentences become much clearer.",
+    "korean_translation": "일단 기본 규칙을 익히고 나면, 복잡한 문장도 훨씬 더 명확해진다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 9,
+    "curriculum_form_name": "Perfectives",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Once you have mastered the basic rules",
+        "role": "modifier",
+        "label": "수식(조건절)"
+      },
+      {
+        "text": "complex sentences",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "become",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "much clearer",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "The wet streets show that it must have rained heavily overnight.",
+    "korean_translation": "젖은 거리들은 밤새 비가 많이 왔음에 틀림없다는 것을 보여 준다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 26,
+    "curriculum_form_name": "Modals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The wet streets",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "show",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "that it must have rained heavily overnight",
+        "role": "object",
+        "label": "O(명사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "She cannot have forgotten the appointment because she wrote it down.",
+    "korean_translation": "그녀는 약속을 적어 두었기 때문에 그것을 잊었을 리가 없다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 26,
+    "curriculum_form_name": "Modals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "cannot have forgotten",
+        "role": "verb",
+        "label": "V(조동사·완료)"
+      },
+      {
+        "text": "the appointment",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "because she wrote it down",
+        "role": "modifier",
+        "label": "수식(부사절)"
+      }
+    ]
+  },
+  {
+    "english_text": "We should have backed up the project files before updating the system.",
+    "korean_translation": "우리는 시스템을 업데이트하기 전에 프로젝트 파일을 백업해 두었어야 했다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 26,
+    "curriculum_form_name": "Modals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "We",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "should have backed up",
+        "role": "verb",
+        "label": "V(조동사·완료)"
+      },
+      {
+        "text": "the project files",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "before updating the system",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Early traders might have used sea routes to exchange tea and cotton.",
+    "korean_translation": "초기 상인들은 차와 면화를 교환하기 위해 바닷길을 이용했을지도 모른다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 26,
+    "curriculum_form_name": "Modals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Early traders",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "might have used",
+        "role": "verb",
+        "label": "V(조동사·완료)"
+      },
+      {
+        "text": "sea routes",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "to exchange tea and cotton",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "This quiet harbor used to serve as a major fishing port.",
+    "korean_translation": "이 조용한 항구는 예전에 주요 어항 역할을 하곤 했다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 26,
+    "curriculum_form_name": "Modals",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "This quiet harbor",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "used to serve",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "as a major fishing port",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "You had better check the train schedule before leaving for the airport.",
+    "korean_translation": "공항으로 출발하기 전에 기차 시간표를 확인하는 편이 좋다.",
+    "grammar_category": "tensesAndModals",
+    "curriculum_form_id": 26,
+    "curriculum_form_name": "Modals",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "You",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "had better check",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "the train schedule",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "before leaving for the airport",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "To solve climate challenges requires cooperation across every nation.",
+    "korean_translation": "기후 과제를 해결하는 것은 모든 국가의 협력을 필요로 한다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 16,
+    "curriculum_form_name": "To-Infinitive",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "To solve climate challenges",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "requires",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "cooperation",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "across every nation",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The committee decided to expand public funding for youth science clubs.",
+    "korean_translation": "위원회는 청소년 과학 동아리를 위한 공공 지원을 확대하기로 결정했다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 16,
+    "curriculum_form_name": "To-Infinitive",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The committee",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "decided",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "to expand public funding for youth science clubs",
+        "role": "object",
+        "label": "O(준동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "She stepped aside in order for the senior passenger to sit comfortably.",
+    "korean_translation": "그녀는 연세 드신 승객이 편하게 앉을 수 있도록 옆으로 비켜섰다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 16,
+    "curriculum_form_name": "To-Infinitive",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "stepped",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "aside",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "in order for the senior passenger to sit comfortably",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "He woke up early only to find that the morning ferry had been canceled.",
+    "korean_translation": "그는 일찍 일어났지만 결국 아침 페리가 취소되었다는 사실을 알게 되었다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 16,
+    "curriculum_form_name": "To-Infinitive",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "He",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "woke up",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "early",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "only to find that the morning ferry had been canceled",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Clear charts are easy to read even for beginners in statistics.",
+    "korean_translation": "명확한 도표는 통계학 초보자들에게도 읽기에 쉽다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 17,
+    "curriculum_form_name": "To-Infinitive as an adjective complement",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Clear charts",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "are",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "easy",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to read",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      },
+      {
+        "text": "even for beginners in statistics",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Students who sleep well are more likely to remember new vocabulary.",
+    "korean_translation": "잠을 잘 자는 학생들은 새 어휘를 기억할 가능성이 더 높다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 17,
+    "curriculum_form_name": "To-Infinitive as an adjective complement",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Students",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "who sleep well",
+        "role": "modifier",
+        "label": "수식(관계절)"
+      },
+      {
+        "text": "are",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "more likely",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to remember new vocabulary",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "The young engineers were eager to test their new design in real wind.",
+    "korean_translation": "그 젊은 공학자들은 실제 바람 속에서 새 설계를 시험해 보기를 간절히 원했다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 17,
+    "curriculum_form_name": "To-Infinitive as an adjective complement",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The young engineers",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "were",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "eager",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to test their new design in real wind",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      }
+    ]
+  },
+  {
+    "english_text": "This complex poem is hard to interpret without historical background.",
+    "korean_translation": "이 복잡한 시는 역사적 배경 없이는 해석하기 어렵다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 17,
+    "curriculum_form_name": "To-Infinitive as an adjective complement",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "This complex poem",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "hard",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "to interpret",
+        "role": "modifier",
+        "label": "수식(부정사)"
+      },
+      {
+        "text": "without historical background",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Keeping a daily journal helps learners organize their ideas clearly.",
+    "korean_translation": "매일 일기를 쓰는 것은 학습자들이 아이디어를 명확하게 정리하도록 돕는다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 18,
+    "curriculum_form_name": "Gerunds",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Keeping a daily journal",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "helps",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "learners",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "organize their ideas clearly",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "Many companies avoid wasting paper by adopting electronic contracts.",
+    "korean_translation": "많은 기업들이 전자 계약서를 도입함으로써 종이 낭비를 피한다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 18,
+    "curriculum_form_name": "Gerunds",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Many companies",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "avoid",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "wasting paper",
+        "role": "object",
+        "label": "O(준동사)"
+      },
+      {
+        "text": "by adopting electronic contracts",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "The museum is well worth visiting for everyone interested in folk art.",
+    "korean_translation": "그 박물관은 민속 예술에 관심 있는 모든 이에게 방문할 가치가 충분하다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 18,
+    "curriculum_form_name": "Gerunds",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The museum",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "is",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "well worth visiting",
+        "role": "complement",
+        "label": "C"
+      },
+      {
+        "text": "for everyone interested in folk art",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "We are looking forward to welcoming the exchange students next week.",
+    "korean_translation": "우리는 다음 주에 교환 학생들을 맞이하기를 고대하고 있다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 18,
+    "curriculum_form_name": "Gerunds",
+    "recommended_school_level": "middle",
+    "chunks": [
+      {
+        "text": "We",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "are looking forward to",
+        "role": "verb",
+        "label": "V(진행)"
+      },
+      {
+        "text": "welcoming the exchange students",
+        "role": "object",
+        "label": "O(준동사)"
+      },
+      {
+        "text": "next week",
+        "role": "modifier",
+        "label": "수식(부사)"
+      }
+    ]
+  },
+  {
+    "english_text": "The data collected from three thousand volunteers revealed a clear trend.",
+    "korean_translation": "3천 명의 자원봉사자로부터 수집된 데이터는 뚜렷한 경향을 드러냈다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 31,
+    "curriculum_form_name": "Postmodification",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The data",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "collected from three thousand volunteers",
+        "role": "modifier",
+        "label": "수식(분사)"
+      },
+      {
+        "text": "revealed",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "a clear trend",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "People living near green spaces often report lower stress levels.",
+    "korean_translation": "녹지 공간 근처에 사는 사람들은 종종 더 낮은 스트레스 수준을 보고한다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 31,
+    "curriculum_form_name": "Postmodification",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "People",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "living near green spaces",
+        "role": "modifier",
+        "label": "수식(분사)"
+      },
+      {
+        "text": "often",
+        "role": "modifier",
+        "label": "수식(부사)"
+      },
+      {
+        "text": "report",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "lower stress levels",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "The bridge damaged by the flood was repaired within two months.",
+    "korean_translation": "홍수로 손상된 그 다리는 두 달 만에 복구되었다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 31,
+    "curriculum_form_name": "Postmodification",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "The bridge",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "damaged by the flood",
+        "role": "modifier",
+        "label": "수식(분사)"
+      },
+      {
+        "text": "was repaired",
+        "role": "verb",
+        "label": "V(수동)"
+      },
+      {
+        "text": "within two months",
+        "role": "modifier",
+        "label": "수식(전치사구)"
+      }
+    ]
+  },
+  {
+    "english_text": "Every student wishing to apply for the program must submit an essay.",
+    "korean_translation": "그 프로그램에 지원하기를 원하는 모든 학생은 에세이를 제출해야 한다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 31,
+    "curriculum_form_name": "Postmodification",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Every student",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "wishing to apply for the program",
+        "role": "modifier",
+        "label": "수식(분사)"
+      },
+      {
+        "text": "must submit",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "an essay",
+        "role": "object",
+        "label": "O"
+      }
+    ]
+  },
+  {
+    "english_text": "Encouraged by the positive reaction, the author began writing a new novel.",
+    "korean_translation": "긍정적인 반응에 고무되어, 그 작가는 새 소설을 쓰기 시작했다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 32,
+    "curriculum_form_name": "Adverbial Participles",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Encouraged by the positive reaction",
+        "role": "modifier",
+        "label": "수식(분사구문)"
+      },
+      {
+        "text": "the author",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "began",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "writing a new novel",
+        "role": "object",
+        "label": "O(준동사)"
+      }
+    ]
+  },
+  {
+    "english_text": "Walking along the quiet beach, we watched the evening sky fade into dark blue.",
+    "korean_translation": "조용한 해변을 따라 걸으며, 우리는 저녁 하늘이 짙은 파란색으로 옅어지는 것을 보았다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 32,
+    "curriculum_form_name": "Adverbial Participles",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Walking along the quiet beach",
+        "role": "modifier",
+        "label": "수식(분사구문)"
+      },
+      {
+        "text": "we",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "watched",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "the evening sky",
+        "role": "object",
+        "label": "O"
+      },
+      {
+        "text": "fade into dark blue",
+        "role": "complement",
+        "label": "C"
+      }
+    ]
+  },
+  {
+    "english_text": "Weather permitting, the science fair will take place in the main square.",
+    "korean_translation": "날씨가 허락한다면, 과학 박람회는 중앙 광장에서 열릴 것이다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 32,
+    "curriculum_form_name": "Adverbial Participles",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "Weather permitting",
+        "role": "modifier",
+        "label": "수식(분사구문)"
+      },
+      {
+        "text": "the science fair",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "will take place",
+        "role": "verb",
+        "label": "V(조동사)"
+      },
+      {
+        "text": "in the main square",
+        "role": "modifier",
+        "label": "수식(장소)"
+      }
+    ]
+  },
+  {
+    "english_text": "She sat by the window with her eyes fixed on the falling snow.",
+    "korean_translation": "그녀는 내리는 눈에 시선을 고정한 채 창가에 앉아 있었다.",
+    "grammar_category": "nonFiniteVerbs",
+    "curriculum_form_id": 32,
+    "curriculum_form_name": "Adverbial Participles",
+    "recommended_school_level": "high",
+    "chunks": [
+      {
+        "text": "She",
+        "role": "subject",
+        "label": "S"
+      },
+      {
+        "text": "sat",
+        "role": "verb",
+        "label": "V"
+      },
+      {
+        "text": "by the window",
+        "role": "modifier",
+        "label": "수식(장소)"
+      },
+      {
+        "text": "with her eyes fixed on the falling snow",
+        "role": "modifier",
+        "label": "수식(분사구문)"
+      }
+    ]
+  }
+]
