@@ -1,0 +1,11 @@
+[
+  {
+    "origin": [
+      "https://kvoca3000.neonsigntrap.com",
+      "https://k-voca-3000.web.app",
+      "https://k-voca-3000.firebaseapp.com"
+    ],
+    "method": ["GET", "HEAD"],
+    "maxAgeSeconds": 3600
+  }
+]
