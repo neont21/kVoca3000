@@ -116,11 +116,16 @@ final class AccountSyncSheet extends ConsumerWidget {
                 user: signedInUser,
                 isBusy: accountState.isBusy,
                 isOnline: isOnline,
+                canForceSignOut: accountState.canForceSignOut,
                 lastSyncSummary: accountState.lastSyncSummary,
                 onSyncNow: viewModel.syncNow,
                 onSignOut: () => _confirmSignOut(
                   context: context,
                   onConfirmed: viewModel.signOut,
+                ),
+                onForceSignOut: () => _confirmForceSignOut(
+                  context: context,
+                  onConfirmed: () => viewModel.signOut(force: true),
                 ),
                 onDeleteAccount: () => _confirmDeleteAccount(
                   context: context,
@@ -166,6 +171,41 @@ final class AccountSyncSheet extends ConsumerWidget {
       ),
     );
     if (shouldSignOut == true) {
+      await onConfirmed();
+    }
+  }
+
+  /// 동기화 실패 후 미동기화 기록을 버리고 강제 로그아웃할지 재확인하는 다이얼로그를 표시합니다.
+  Future<void> _confirmForceSignOut({
+    required BuildContext context,
+    required Future<void> Function() onConfirmed,
+  }) async {
+    final colorScheme = Theme.of(context).colorScheme;
+    final shouldForceSignOut = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('강제 로그아웃할까요?'),
+        content: const Text(
+          '아직 클라우드에 백업되지 않은 이 기기의 최근 학습 기록이 삭제되고 즉시 로그아웃됩니다.\n'
+          '계정이 다른 기기에서 탈퇴되었거나 동기화 오류가 지속될 때만 사용해 주세요.',
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('취소'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: colorScheme.error,
+              foregroundColor: colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('강제 로그아웃'),
+          ),
+        ],
+      ),
+    );
+    if (shouldForceSignOut == true) {
       await onConfirmed();
     }
   }
@@ -299,18 +339,22 @@ final class _SignedInSection extends StatelessWidget {
     required this.user,
     required this.isBusy,
     required this.isOnline,
+    required this.canForceSignOut,
     required this.lastSyncSummary,
     required this.onSyncNow,
     required this.onSignOut,
+    required this.onForceSignOut,
     required this.onDeleteAccount,
   });
 
   final AuthUser user;
   final bool isBusy;
   final bool isOnline;
+  final bool canForceSignOut;
   final SyncSummary? lastSyncSummary;
   final Future<void> Function() onSyncNow;
   final Future<void> Function() onSignOut;
+  final Future<void> Function() onForceSignOut;
   final Future<void> Function() onDeleteAccount;
 
   @override
@@ -395,6 +439,20 @@ final class _SignedInSection extends StatelessWidget {
           ),
           child: const Text('로그아웃'),
         ),
+        if (canForceSignOut) ...<Widget>[
+          const SizedBox(height: AppDimensions.spacingSmall),
+          OutlinedButton(
+            onPressed: isBusy ? null : onForceSignOut,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: colorScheme.error,
+              side: BorderSide(color: colorScheme.error),
+              minimumSize: const Size.fromHeight(
+                AppDimensions.minTouchTargetSize,
+              ),
+            ),
+            child: const Text('미동기화 기록을 버리고 강제 로그아웃'),
+          ),
+        ],
         const SizedBox(height: AppDimensions.spacingSmall),
         Center(
           child: TextButton(

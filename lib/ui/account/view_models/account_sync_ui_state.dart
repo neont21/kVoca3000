@@ -12,6 +12,7 @@ final class AccountSyncUiState {
     this.lastSyncSummary,
     this.statusMessage,
     this.errorMessage,
+    this.canForceSignOut = false,
   });
 
   /// 현재 로그인된 사용자 정보. 비로그인 상태이면 `null`입니다.
@@ -29,6 +30,9 @@ final class AccountSyncUiState {
   /// 사용자에게 안내할 최신 오류 메시지.
   final String? errorMessage;
 
+  /// 미동기화 기록이 남은 상태에서 로그아웃 전 동기화가 실패해 강제 로그아웃 탈출구를 노출할지 여부.
+  final bool canForceSignOut;
+
   /// 현재 로그인되어 있는지 여부.
   bool get isSignedIn => user != null;
 
@@ -43,6 +47,7 @@ final class AccountSyncUiState {
     bool clearStatusMessage = false,
     String? errorMessage,
     bool clearErrorMessage = false,
+    bool? canForceSignOut,
   }) {
     return AccountSyncUiState(
       user: clearUser ? null : (user ?? this.user),
@@ -56,6 +61,7 @@ final class AccountSyncUiState {
       errorMessage: clearErrorMessage
           ? null
           : (errorMessage ?? this.errorMessage),
+      canForceSignOut: canForceSignOut ?? this.canForceSignOut,
     );
   }
 }

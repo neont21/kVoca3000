@@ -355,7 +355,69 @@ void main() {
     );
   });
 
-  test('오프라인(동기화 실패) 상태에서는 로그아웃이 차단되고 계정이 유지된다', () async {
+  test('미동기화 기록이 남은 상태에서 동기화가 실패하면 로그아웃이 중단되고 강제 로그아웃으로 탈출할 수 있다 (#23)', () async {
+    final authService = _FakeAuthService();
+    addTearDown(authService.dispose);
+    final syncService = _FakeSyncService();
+
+    final container = await _createTestContainer(
+      authService: authService,
+      syncService: syncService,
+    );
+
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    await notifier.signInWithGoogle();
+
+    // 로컬에 미동기화(isDirty == true) 학습 진도 저장
+    await container
+        .read(studyProgressRepositoryProvider)
+        .saveProgress(
+          StudyProgress(
+            wordId: 'w_0001',
+            stability: 3.0,
+            difficulty: 4.5,
+            elapsedDays: 0,
+            scheduledDays: 3,
+            repetitions: 1,
+            lapses: 0,
+            state: FsrsState.review,
+            dueAt: DateTime.utc(2026, 12, 20),
+            updatedAt: DateTime.utc(2026, 12, 18),
+            isDirty: true,
+          ),
+        );
+
+    syncService.nextSyncError = const RemoteServiceException(
+      userMessage: '네트워크 연결이 없습니다.',
+    );
+    await notifier.signOut();
+
+    final blockedState = container.read(accountSyncViewModelProvider);
+    expect(authService.signOutCalled, isFalse);
+    expect(blockedState.isSignedIn, isTrue);
+    expect(blockedState.canForceSignOut, isTrue);
+    expect(blockedState.errorMessage, contains('강제 로그아웃'));
+
+    // 사용자가 강제 로그아웃을 선택하면 동기화를 건너뛰고 즉시 로그아웃 및 로컬 초기화
+    await notifier.signOut(force: true);
+    final forcedState = container.read(accountSyncViewModelProvider);
+    expect(authService.signOutCalled, isTrue);
+    expect(forcedState.isSignedIn, isFalse);
+    expect(forcedState.canForceSignOut, isFalse);
+    expect(forcedState.statusMessage, contains('강제 로그아웃'));
+
+    final progressAfterForce = await container
+        .read(studyProgressRepositoryProvider)
+        .getAllProgressMap();
+    switch (progressAfterForce) {
+      case Ok(:final value):
+        expect(value, isEmpty);
+      case Error(:final error):
+        fail('예상치 못한 오류: $error');
+    }
+  });
+
+  test('로컬에 미동기화 변경이 없으면 동기화가 실패해도 데이터 유실 없이 바로 로그아웃된다 (#23)', () async {
     final authService = _FakeAuthService();
     addTearDown(authService.dispose);
     final syncService = _FakeSyncService();
@@ -369,14 +431,15 @@ void main() {
     await notifier.signInWithGoogle();
 
     syncService.nextSyncError = const RemoteServiceException(
-      userMessage: '네트워크 연결이 없습니다.',
+      userMessage: '권한이 거부되었습니다. (permission-denied)',
     );
     await notifier.signOut();
 
     final state = container.read(accountSyncViewModelProvider);
-    expect(authService.signOutCalled, isFalse);
-    expect(state.isSignedIn, isTrue);
-    expect(state.errorMessage, contains('인터넷에 연결된 상태에서만'));
+    expect(authService.signOutCalled, isTrue);
+    expect(state.isSignedIn, isFalse);
+    expect(state.canForceSignOut, isFalse);
+    expect(state.statusMessage, contains('바로 로그아웃했습니다'));
   });
 
   test('소셜 로그인 실패 시 AppException의 사용자 메시지를 오류 상태에 노출한다', () async {

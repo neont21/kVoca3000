@@ -35,14 +35,17 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     return AccountSyncUiState(user: initialUser);
   }
 
-  /// 바텀시트를 닫을 때 직전 성공·오류 안내 배너(callout)를 초기화합니다.
+  /// 바텀시트를 닫을 때 직전 성공·오류 안내 배너(callout)와 강제 로그아웃 플래그를 초기화합니다.
   void clearFeedback() {
-    if (state.statusMessage == null && state.errorMessage == null) {
+    if (state.statusMessage == null &&
+        state.errorMessage == null &&
+        !state.canForceSignOut) {
       return;
     }
     state = state.copyWith(
       clearStatusMessage: true,
       clearErrorMessage: true,
+      canForceSignOut: false,
     );
   }
 
@@ -74,6 +77,7 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
       isBusy: true,
       clearStatusMessage: true,
       clearErrorMessage: true,
+      canForceSignOut: false,
     );
     ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
@@ -110,12 +114,14 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     }
   }
 
-  /// 현재 계정의 미동기화 학습 기록을 클라우드에 완전히 반영한 뒤 로그아웃합니다.
+  /// 현재 계정의 미동기화 학습 기록을 클라우드에 반영한 뒤 로그아웃합니다.
   ///
-  /// 오프라인 상태이거나 클라우드 동기화에 실패하면 기록 보호를 위해 로그아웃을 중단합니다.
-  /// 동기화 및 로그아웃이 성공하면 기기의 사용자 학습 데이터만 초기화하여
-  /// 깨끗한 비회원 상태로 전환합니다(정적 어휘·구문 번들은 유지).
-  Future<void> signOut() async {
+  /// - [force]가 `false`(기본)이고 동기화에 실패한 경우:
+  ///   - 로컬에 미동기화 변경(`isDirty`)이 없으면 유실 위험이 없으므로 바로 로그아웃을 진행합니다.
+  ///   - 로컬에 미동기화 변경이 남아 있으면 1차로 로그아웃을 중단하고
+  ///     `canForceSignOut = true`로 설정해 사용자가 강제 로그아웃을 선택할 수 있게 합니다.
+  /// - [force]가 `true`이면 동기화를 건너뛰고 즉시 로그아웃 및 로컬 데이터 초기화를 수행합니다.
+  Future<void> signOut({bool force = false}) async {
     final activeUser = state.user ?? ref.read(authServiceProvider).currentUser;
     if (activeUser == null || state.isBusy) {
       return;
@@ -124,21 +130,35 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
       isBusy: true,
       clearStatusMessage: true,
       clearErrorMessage: true,
+      canForceSignOut: false,
     );
     ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
     final syncUseCase = ref.read(syncUserDataUseCaseProvider);
-    final syncResult = await syncUseCase.execute(userId: activeUser.userId);
-    switch (syncResult) {
-      case Ok():
-        break;
-      case Error():
-        state = state.copyWith(
-          isBusy: false,
-          errorMessage:
-              '인터넷에 연결된 상태에서만 로그아웃할 수 있습니다. 학습 기록을 계정에 안전하게 동기화한 뒤 다시 시도해 주세요.',
-        );
-        return;
+    var skippedSyncWithoutLoss = false;
+
+    if (!force) {
+      final syncResult = await syncUseCase.execute(userId: activeUser.userId);
+      switch (syncResult) {
+        case Ok():
+          break;
+        case Error():
+          final pendingResult = await syncUseCase.hasPendingLocalChanges();
+          final hasPendingLocalChanges = switch (pendingResult) {
+            Ok(:final value) => value,
+            Error() => true,
+          };
+          if (hasPendingLocalChanges) {
+            state = state.copyWith(
+              isBusy: false,
+              canForceSignOut: true,
+              errorMessage:
+                  '클라우드 동기화에 실패해 로그아웃을 중단했습니다. 네트워크를 확인하거나, 미동기화 기록을 버리고 강제 로그아웃할 수 있습니다.',
+            );
+            return;
+          }
+          skippedSyncWithoutLoss = true;
+      }
     }
 
     try {
@@ -151,9 +171,14 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
           throw error;
       }
       _invalidateLearningTabs();
-      state = const AccountSyncUiState(
+      final completedMessage = force
+          ? '미동기화 기록을 정리하고 강제 로그아웃했습니다.'
+          : (skippedSyncWithoutLoss
+                ? '미동기화 변경 사항이 없어 바로 로그아웃했습니다.'
+                : '학습 기록을 계정에 보관한 뒤 로그아웃했습니다.');
+      state = AccountSyncUiState(
         user: null,
-        statusMessage: '학습 기록을 계정에 보관한 뒤 로그아웃했습니다.',
+        statusMessage: completedMessage,
       );
     } on AppException catch (error) {
       state = state.copyWith(isBusy: false, errorMessage: error.userMessage);
