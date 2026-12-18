@@ -70,6 +70,12 @@ abstract interface class AuthService {
   /// 현재 세션을 로그아웃합니다.
   Future<void> signOut();
 
+  /// 계정 탈퇴 등 민감한 작업 전 현재 소셜 공급자(Google/Apple)로 본인 재인증을 수행합니다.
+  ///
+  /// Firebase Auth의 `requires-recent-login` 정책으로 인한 부분 실패를 방지하기 위해
+  /// 클라우드 데이터 삭제 이전에 반드시 선행 호출합니다.
+  Future<void> reauthenticate();
+
   /// 현재 로그인된 Firebase 계정을 영구 삭제(탈퇴)합니다.
   Future<void> deleteAccount();
 }
@@ -177,6 +183,9 @@ final class NoOpAuthService implements AuthService {
 
   @override
   Future<void> signOut() async {}
+
+  @override
+  Future<void> reauthenticate() async {}
 
   @override
   Future<void> deleteAccount() async {}

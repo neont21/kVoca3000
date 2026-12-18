@@ -166,6 +166,9 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
   }
 
   /// 현재 로그인된 계정의 클라우드 학습 데이터와 인증 계정, 로컬 사용자 기록을 모두 삭제합니다.
+  ///
+  /// `requires-recent-login` 예외로 인해 Firestore 데이터만 선삭제되는 부분 실패를 방지하기 위해
+  /// 반드시 `소셜 재인증 → Firestore 삭제 → Auth 계정 삭제 → 로컬 초기화` 순으로 실행합니다.
   Future<void> deleteAccount() async {
     final activeUser = state.user ?? ref.read(authServiceProvider).currentUser;
     if (activeUser == null || state.isBusy) {
@@ -178,6 +181,21 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     );
     ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
+    // 1단계: 클라우드 데이터를 건드리기 전에 소셜 재인증으로 최신 인증 세션을 확보합니다.
+    try {
+      await ref.read(authServiceProvider).reauthenticate();
+    } on AppException catch (error) {
+      state = state.copyWith(isBusy: false, errorMessage: error.userMessage);
+      return;
+    } on Exception {
+      state = state.copyWith(
+        isBusy: false,
+        errorMessage: '본인 확인에 실패해 계정 탈퇴를 중단했습니다.',
+      );
+      return;
+    }
+
+    // 2단계: Firestore 원격 학습 데이터 영구 삭제
     final syncUseCase = ref.read(syncUserDataUseCaseProvider);
     final remoteDeleteResult = await syncUseCase.deleteAllRemoteUserData(
       userId: activeUser.userId,
@@ -195,6 +213,7 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
         return;
     }
 
+    // 3단계: Firebase Auth 계정 삭제 및 로컬 사용자 데이터 초기화
     try {
       await ref.read(authServiceProvider).deleteAccount();
       final clearResult = await syncUseCase.clearLocalUserData();

@@ -23,8 +23,11 @@ final class _FakeAuthService implements AuthService {
 
   AuthUser? _currentUser;
   AppException? nextError;
+  AppException? nextReauthError;
+  bool reauthenticateCalled = false;
   bool deleteCalled = false;
   bool signOutCalled = false;
+  final List<String> eventLog = <String>[];
 
   @override
   AuthUser? get currentUser => _currentUser;
@@ -71,8 +74,18 @@ final class _FakeAuthService implements AuthService {
   }
 
   @override
+  Future<void> reauthenticate() async {
+    reauthenticateCalled = true;
+    eventLog.add('reauthenticate');
+    if (nextReauthError != null) {
+      throw nextReauthError!;
+    }
+  }
+
+  @override
   Future<void> deleteAccount() async {
     deleteCalled = true;
+    eventLog.add('deleteAccount');
     _currentUser = null;
     _controller.add(null);
   }
@@ -86,6 +99,7 @@ final class _FakeSyncService implements SyncService {
   int deleteAllUserDataCallCount = 0;
   List<StudyProgress> remoteProgress = const <StudyProgress>[];
   AppException? nextSyncError;
+  List<String>? sharedEventLog;
 
   @override
   Future<void> pushStudyProgress({
@@ -159,6 +173,7 @@ final class _FakeSyncService implements SyncService {
   @override
   Future<void> deleteAllUserData({required String userId}) async {
     deleteAllUserDataCallCount += 1;
+    sharedEventLog?.add('deleteAllRemoteUserData');
     if (nextSyncError != null) {
       throw nextSyncError!;
     }
@@ -386,5 +401,81 @@ void main() {
     expect(state.isBusy, isFalse);
     expect(state.errorMessage, 'Google 로그인을 취소했습니다.');
     expect(syncService.pullProgressCallCount, 0);
+  });
+
+  test('계정 탈퇴 시 소셜 재인증 → Firestore 삭제 → Auth 계정 삭제 순으로 실행된다 (#15)', () async {
+    final authService = _FakeAuthService();
+    addTearDown(authService.dispose);
+    final syncService = _FakeSyncService()
+      ..sharedEventLog = authService.eventLog;
+
+    final container = await _createTestContainer(
+      authService: authService,
+      syncService: syncService,
+    );
+
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    await notifier.signInWithGoogle();
+    await notifier.deleteAccount();
+
+    expect(authService.eventLog, const <String>[
+      'reauthenticate',
+      'deleteAllRemoteUserData',
+      'deleteAccount',
+    ]);
+    expect(container.read(accountSyncViewModelProvider).isSignedIn, isFalse);
+  });
+
+  test('계정 탈퇴 중 소셜 재인증이 취소·실패하면 Firestore와 로컬 데이터가 보존된다 (#15)', () async {
+    final authService = _FakeAuthService();
+    addTearDown(authService.dispose);
+    final syncService = _FakeSyncService()
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_0001',
+          stability: 5.0,
+          difficulty: 4.0,
+          elapsedDays: 3,
+          scheduledDays: 8,
+          repetitions: 2,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: DateTime.utc(2026, 12, 10),
+          updatedAt: DateTime.utc(2026, 12, 2),
+          isDirty: false,
+        ),
+      ];
+
+    final container = await _createTestContainer(
+      authService: authService,
+      syncService: syncService,
+    );
+
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    await notifier.signInWithGoogle();
+
+    authService.nextReauthError = const RemoteServiceException(
+      userMessage: '본인 확인(Google 재인증)이 취소되었습니다.',
+    );
+    await notifier.deleteAccount();
+
+    final state = container.read(accountSyncViewModelProvider);
+    expect(authService.reauthenticateCalled, isTrue);
+    expect(syncService.deleteAllUserDataCallCount, 0);
+    expect(authService.deleteCalled, isFalse);
+    expect(state.isSignedIn, isTrue);
+    expect(state.isBusy, isFalse);
+    expect(state.errorMessage, '본인 확인(Google 재인증)이 취소되었습니다.');
+
+    // 로컬 학습 진도도 그대로 보존되어야 합니다.
+    final progressAfterAbort = await container
+        .read(studyProgressRepositoryProvider)
+        .getAllProgressMap();
+    switch (progressAfterAbort) {
+      case Ok(:final value):
+        expect(value, hasLength(1));
+      case Error(:final error):
+        fail('예상치 못한 오류: $error');
+    }
   });
 }

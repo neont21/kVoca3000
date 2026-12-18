@@ -42,17 +42,7 @@ final class FirebaseAuthService implements AuthService {
           firebase_auth.GoogleAuthProvider(),
         );
       } else {
-        await _ensureGoogleSignInInitialized();
-        final googleAccount = await GoogleSignIn.instance.authenticate();
-        final idToken = googleAccount.authentication.idToken;
-        if (idToken == null || idToken.isEmpty) {
-          throw const RemoteServiceException(
-            userMessage: 'Google 인증 토큰을 발급받지 못했습니다.',
-          );
-        }
-        final oauthCredential = firebase_auth.GoogleAuthProvider.credential(
-          idToken: idToken,
-        );
+        final oauthCredential = await _obtainNativeGoogleCredential();
         credential = await _firebaseAuth.signInWithCredential(oauthCredential);
       }
 
@@ -99,23 +89,7 @@ final class FirebaseAuthService implements AuthService {
               defaultTargetPlatform == TargetPlatform.macOS);
 
       if (isAppleNativePlatform) {
-        final rawNonce = _generateCryptographicNonce();
-        final hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
-        final appleCredential = await SignInWithApple.getAppleIDCredential(
-          scopes: <AppleIDAuthorizationScopes>[
-            AppleIDAuthorizationScopes.email,
-            AppleIDAuthorizationScopes.fullName,
-          ],
-          nonce: hashedNonce,
-        );
-        final identityToken = appleCredential.identityToken;
-        if (identityToken == null || identityToken.isEmpty) {
-          throw const RemoteServiceException(
-            userMessage: 'Apple 인증 토큰을 발급받지 못했습니다.',
-          );
-        }
-        final oauthCredential = firebase_auth.OAuthProvider('apple.com')
-            .credential(idToken: identityToken, rawNonce: rawNonce);
+        final oauthCredential = await _obtainNativeAppleCredential();
         credential = await _firebaseAuth.signInWithCredential(oauthCredential);
       } else {
         final provider = firebase_auth.AppleAuthProvider()
@@ -175,6 +149,85 @@ final class FirebaseAuthService implements AuthService {
   }
 
   @override
+  Future<void> reauthenticate() async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      return;
+    }
+
+    final providerId = user.providerData.firstOrNull?.providerId;
+    try {
+      switch (providerId) {
+        case 'google.com':
+          if (kIsWeb) {
+            await user.reauthenticateWithPopup(
+              firebase_auth.GoogleAuthProvider(),
+            );
+          } else {
+            final oauthCredential = await _obtainNativeGoogleCredential();
+            await user.reauthenticateWithCredential(oauthCredential);
+          }
+        case 'apple.com':
+          final isAppleNativePlatform =
+              !kIsWeb &&
+              (defaultTargetPlatform == TargetPlatform.iOS ||
+                  defaultTargetPlatform == TargetPlatform.macOS);
+          if (isAppleNativePlatform) {
+            final oauthCredential = await _obtainNativeAppleCredential();
+            await user.reauthenticateWithCredential(oauthCredential);
+          } else {
+            final provider = firebase_auth.AppleAuthProvider()
+              ..addScope('email')
+              ..addScope('name');
+            if (kIsWeb) {
+              await user.reauthenticateWithPopup(provider);
+            } else {
+              await user.reauthenticateWithProvider(provider);
+            }
+          }
+        default:
+          throw const RemoteServiceException(
+            userMessage: '본인 재인증을 지원하지 않는 계정 유형입니다. 다시 로그인한 뒤 시도해 주세요.',
+          );
+      }
+    } on GoogleSignInException catch (error) {
+      if (error.code == GoogleSignInExceptionCode.canceled) {
+        throw RemoteServiceException(
+          userMessage: '본인 확인(Google 재인증)이 취소되었습니다.',
+          cause: error,
+        );
+      }
+      throw RemoteServiceException(
+        userMessage: 'Google 재인증 중 오류가 발생했습니다. (${error.code.name})',
+        cause: error,
+      );
+    } on SignInWithAppleAuthorizationException catch (error) {
+      if (error.code == AuthorizationErrorCode.canceled) {
+        throw RemoteServiceException(
+          userMessage: '본인 확인(Apple 재인증)이 취소되었습니다.',
+          cause: error,
+        );
+      }
+      throw RemoteServiceException(
+        userMessage: 'Apple 재인증 중 오류가 발생했습니다. (${error.code.name})',
+        cause: error,
+      );
+    } on firebase_auth.FirebaseAuthException catch (error) {
+      throw RemoteServiceException(
+        userMessage: _localizeAuthError(error.code),
+        cause: error,
+      );
+    } on AppException {
+      rethrow;
+    } on Exception catch (error) {
+      throw RemoteServiceException(
+        userMessage: '본인 재인증 중 오류가 발생했습니다.',
+        cause: error,
+      );
+    }
+  }
+
+  @override
   Future<void> deleteAccount() async {
     try {
       final user = _firebaseAuth.currentUser;
@@ -202,6 +255,40 @@ final class FirebaseAuthService implements AuthService {
         cause: error,
       );
     }
+  }
+
+  Future<firebase_auth.OAuthCredential> _obtainNativeGoogleCredential() async {
+    await _ensureGoogleSignInInitialized();
+    final googleAccount = await GoogleSignIn.instance.authenticate();
+    final idToken = googleAccount.authentication.idToken;
+    if (idToken == null || idToken.isEmpty) {
+      throw const RemoteServiceException(
+        userMessage: 'Google 인증 토큰을 발급받지 못했습니다.',
+      );
+    }
+    return firebase_auth.GoogleAuthProvider.credential(idToken: idToken);
+  }
+
+  Future<firebase_auth.OAuthCredential> _obtainNativeAppleCredential() async {
+    final rawNonce = _generateCryptographicNonce();
+    final hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
+    final appleCredential = await SignInWithApple.getAppleIDCredential(
+      scopes: <AppleIDAuthorizationScopes>[
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      nonce: hashedNonce,
+    );
+    final identityToken = appleCredential.identityToken;
+    if (identityToken == null || identityToken.isEmpty) {
+      throw const RemoteServiceException(
+        userMessage: 'Apple 인증 토큰을 발급받지 못했습니다.',
+      );
+    }
+    return firebase_auth.OAuthProvider('apple.com').credential(
+      idToken: identityToken,
+      rawNonce: rawNonce,
+    );
   }
 
   Future<void> _ensureGoogleSignInInitialized() async {
@@ -250,6 +337,8 @@ final class FirebaseAuthService implements AuthService {
       'network-request-failed' => '네트워크 연결을 확인해 주세요.',
       'too-many-requests' => '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
       'user-disabled' => '비활성화된 계정입니다. 관리자에게 문의해 주세요.',
+      'user-mismatch' =>
+        '현재 로그인된 계정과 다른 계정이 선택되었습니다. 동일한 계정으로 다시 인증해 주세요.',
       _ => '인증 처리 중 오류가 발생했습니다. ($code)',
     };
   }
