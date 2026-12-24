@@ -174,7 +174,11 @@ final class _AppShellScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-              const VerticalDivider(width: 1),
+              const SafeArea(
+                left: false,
+                right: false,
+                child: VerticalDivider(width: 1),
+              ),
               Expanded(child: navigationShell),
             ],
           ),
