@@ -35,6 +35,7 @@ final class HomeScreen extends ConsumerWidget {
           _AccountActionButton(
             isSignedIn: accountState.isSignedIn,
             isOnline: isOnline,
+            isSyncing: accountState.isBusy,
             onPressed: () {
               AccountSyncSheet.show(context).whenComplete(() {
                 ref.read(accountSyncViewModelProvider.notifier).clearFeedback();
@@ -167,24 +168,32 @@ final class _AccountActionButton extends StatelessWidget {
   const _AccountActionButton({
     required this.isSignedIn,
     required this.isOnline,
+    required this.isSyncing,
     required this.onPressed,
   });
 
   final bool isSignedIn;
   final bool isOnline;
+  final bool isSyncing;
   final VoidCallback onPressed;
 
   static const double _avatarIconSize = 18;
+  static const double _syncSpinnerSize = 16;
+  static const double _syncSpinnerStrokeWidth = 2;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final isSignedInOffline = isSignedIn && !isOnline;
-    final tooltipText = isSignedInOffline ? '오프라인 상태 (학습 가능)' : '계정 및 동기화';
-    final semanticLabel = switch ((isSignedIn, isOnline)) {
-      (true, true) => '계정 및 동기화 (로그인됨)',
-      (true, false) => '계정 및 동기화 (오프라인 상태, 학습 가능)',
-      (false, _) => '계정 및 동기화',
+    final showSyncSpinner = isSignedIn && isOnline && isSyncing;
+    final tooltipText = showSyncSpinner
+        ? '클라우드 동기화 진행 중'
+        : (isSignedInOffline ? '오프라인 상태 (학습 가능)' : '계정 및 동기화');
+    final semanticLabel = switch ((isSignedIn, isOnline, isSyncing)) {
+      (true, true, true) => '계정 및 동기화 (백그라운드 동기화 진행 중)',
+      (true, true, false) => '계정 및 동기화 (로그인됨)',
+      (true, false, _) => '계정 및 동기화 (오프라인 상태, 학습 가능)',
+      (false, _, _) => '계정 및 동기화',
     };
 
     final containerColor = switch ((isSignedIn, isOnline)) {
@@ -232,11 +241,22 @@ final class _AccountActionButton extends StatelessWidget {
                             width: AppDimensions.borderWidthThin,
                           ),
                   ),
-                  child: Icon(
-                    iconData,
-                    size: _avatarIconSize,
-                    color: iconColor,
-                  ),
+                  child: showSyncSpinner
+                      ? Center(
+                          child: SizedBox(
+                            width: _syncSpinnerSize,
+                            height: _syncSpinnerSize,
+                            child: CircularProgressIndicator(
+                              strokeWidth: _syncSpinnerStrokeWidth,
+                              color: iconColor,
+                            ),
+                          ),
+                        )
+                      : Icon(
+                          iconData,
+                          size: _avatarIconSize,
+                          color: iconColor,
+                        ),
                 ),
               ),
             ),

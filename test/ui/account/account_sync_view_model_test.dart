@@ -100,6 +100,7 @@ final class _FakeSyncService implements SyncService {
   List<StudyProgress> remoteProgress = const <StudyProgress>[];
   AppException? nextSyncError;
   List<String>? sharedEventLog;
+  Completer<void>? pullBarrier;
 
   @override
   Future<void> pushStudyProgress({
@@ -117,6 +118,9 @@ final class _FakeSyncService implements SyncService {
     DateTime? updatedAfter,
   }) async {
     pullProgressCallCount += 1;
+    if (pullBarrier case final barrier?) {
+      await barrier.future;
+    }
     if (nextSyncError != null) {
       throw nextSyncError!;
     }
@@ -241,9 +245,10 @@ void main() {
       syncService: syncService,
     );
 
-    await container
-        .read(accountSyncViewModelProvider.notifier)
-        .signInWithGoogle();
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    final didSignIn = await notifier.signInWithGoogle();
+    expect(didSignIn, isTrue);
+    await notifier.waitForPendingInitialSync();
 
     final state = container.read(accountSyncViewModelProvider);
     expect(state.isSignedIn, isTrue);
@@ -253,6 +258,54 @@ void main() {
     expect(syncService.pullProgressCallCount, 1);
     expect(state.lastSyncSummary?.pulledProgressCount, 1);
     expect(state.statusMessage, contains('1건을 동기화했습니다'));
+  });
+
+  test('소셜 로그인 직후 초기 동기화는 백그라운드로 실행되어 UI를 차단하지 않는다 (#13)', () async {
+    final authService = _FakeAuthService();
+    addTearDown(authService.dispose);
+    final pullBarrier = Completer<void>();
+    final syncService = _FakeSyncService()
+      ..pullBarrier = pullBarrier
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_0001',
+          stability: 5.0,
+          difficulty: 4.0,
+          elapsedDays: 3,
+          scheduledDays: 8,
+          repetitions: 2,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: DateTime.utc(2026, 12, 10),
+          updatedAt: DateTime.utc(2026, 12, 2),
+          isDirty: false,
+        ),
+      ];
+
+    final container = await _createTestContainer(
+      authService: authService,
+      syncService: syncService,
+    );
+
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    final didSignIn = await notifier.signInWithGoogle();
+
+    // 원격 Pull이 완료되지 않았더라도 로그인 메서드는 즉시 true를 반환해야 합니다.
+    expect(didSignIn, isTrue);
+    expect(pullBarrier.isCompleted, isFalse);
+
+    final inFlightState = container.read(accountSyncViewModelProvider);
+    expect(inFlightState.isSignedIn, isTrue);
+    expect(inFlightState.isBusy, isTrue);
+    expect(inFlightState.lastSyncSummary, isNull);
+
+    pullBarrier.complete();
+    await notifier.waitForPendingInitialSync();
+
+    final completedState = container.read(accountSyncViewModelProvider);
+    expect(completedState.isBusy, isFalse);
+    expect(completedState.lastSyncSummary?.pulledProgressCount, 1);
+    expect(completedState.statusMessage, contains('1건을 동기화했습니다'));
   });
 
   test('Apple 로그인 성공 직후 자동으로 클라우드 동기화를 실행한다', () async {
@@ -265,9 +318,10 @@ void main() {
       syncService: syncService,
     );
 
-    await container
-        .read(accountSyncViewModelProvider.notifier)
-        .signInWithApple();
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    final didSignIn = await notifier.signInWithApple();
+    expect(didSignIn, isTrue);
+    await notifier.waitForPendingInitialSync();
 
     final state = container.read(accountSyncViewModelProvider);
     expect(state.isSignedIn, isTrue);
@@ -315,6 +369,7 @@ void main() {
 
     final notifier = container.read(accountSyncViewModelProvider.notifier);
     await notifier.signInWithGoogle();
+    await notifier.waitForPendingInitialSync();
     expect(container.read(accountSyncViewModelProvider).isSignedIn, isTrue);
 
     await notifier.signOut();
@@ -345,6 +400,7 @@ void main() {
     }
 
     await notifier.signInWithApple();
+    await notifier.waitForPendingInitialSync();
     await notifier.deleteAccount();
     expect(syncService.deleteAllUserDataCallCount, 1);
     expect(authService.deleteCalled, isTrue);
@@ -367,6 +423,7 @@ void main() {
 
     final notifier = container.read(accountSyncViewModelProvider.notifier);
     await notifier.signInWithGoogle();
+    await notifier.waitForPendingInitialSync();
 
     // 로컬에 미동기화(isDirty == true) 학습 진도 저장
     await container
@@ -429,6 +486,7 @@ void main() {
 
     final notifier = container.read(accountSyncViewModelProvider.notifier);
     await notifier.signInWithGoogle();
+    await notifier.waitForPendingInitialSync();
 
     syncService.nextSyncError = const RemoteServiceException(
       userMessage: '권한이 거부되었습니다. (permission-denied)',
@@ -455,11 +513,12 @@ void main() {
       syncService: syncService,
     );
 
-    await container
+    final didSignIn = await container
         .read(accountSyncViewModelProvider.notifier)
         .signInWithGoogle();
 
     final state = container.read(accountSyncViewModelProvider);
+    expect(didSignIn, isFalse);
     expect(state.isSignedIn, isFalse);
     expect(state.isBusy, isFalse);
     expect(state.errorMessage, 'Google 로그인을 취소했습니다.');
@@ -479,6 +538,7 @@ void main() {
 
     final notifier = container.read(accountSyncViewModelProvider.notifier);
     await notifier.signInWithGoogle();
+    await notifier.waitForPendingInitialSync();
     await notifier.deleteAccount();
 
     expect(authService.eventLog, const <String>[
@@ -516,6 +576,7 @@ void main() {
 
     final notifier = container.read(accountSyncViewModelProvider.notifier);
     await notifier.signInWithGoogle();
+    await notifier.waitForPendingInitialSync();
 
     authService.nextReauthError = const RemoteServiceException(
       userMessage: '본인 확인(Google 재인증)이 취소되었습니다.',

@@ -136,8 +136,18 @@ final class AccountSyncSheet extends ConsumerWidget {
               _SignedOutSection(
                 isBusy: accountState.isBusy,
                 isOnline: isOnline,
-                onSignInWithGoogle: viewModel.signInWithGoogle,
-                onSignInWithApple: viewModel.signInWithApple,
+                onSignInWithGoogle: () async {
+                  final didSignIn = await viewModel.signInWithGoogle();
+                  if (didSignIn && context.mounted) {
+                    Navigator.of(context).pop();
+                  }
+                },
+                onSignInWithApple: () async {
+                  final didSignIn = await viewModel.signInWithApple();
+                  if (didSignIn && context.mounted) {
+                    Navigator.of(context).pop();
+                  }
+                },
               ),
           ],
         ),

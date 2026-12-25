@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/data/services/remote/remote_services.dart';
@@ -15,9 +18,11 @@ accountSyncViewModelProvider =
       AccountSyncViewModel.new,
     );
 
-/// Google·Apple 소셜 로그인, 로그인 직후 자동 양방향 동기화, 수동 동기화,
+/// Google·Apple 소셜 로그인, 로그인 직후 백그라운드 초기 양방향 동기화, 수동 동기화,
 /// 로그아웃 및 계정 탈퇴 흐름을 조율하는 ViewModel입니다.
 final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
+  Future<void>? _pendingInitialSync;
+
   @override
   AccountSyncUiState build() {
     ref.listen(authUserStreamProvider, (previous, next) {
@@ -35,6 +40,12 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     return AccountSyncUiState(user: initialUser);
   }
 
+  /// 테스트에서 소셜 로그인 직후 백그라운드로 실행된 초기 동기화 완료를 대기할 때 사용합니다.
+  @visibleForTesting
+  Future<void> waitForPendingInitialSync() async {
+    await _pendingInitialSync;
+  }
+
   /// 바텀시트를 닫을 때 직전 성공·오류 안내 배너(callout)와 강제 로그아웃 플래그를 초기화합니다.
   void clearFeedback() {
     if (state.statusMessage == null &&
@@ -49,16 +60,20 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     );
   }
 
-  /// Google 소셜 로그인을 수행하고, 성공 시 즉시 클라우드 양방향 동기화를 실행합니다.
-  Future<void> signInWithGoogle() async {
-    await _runSocialSignIn(
+  /// Google 소셜 로그인을 수행하고, 성공 시 초기 클라우드 동기화를 백그라운드로 시작합니다.
+  ///
+  /// 인증에 성공하면 초기 동기화 완료를 기다리지 않고 즉시 `true`를 반환합니다.
+  Future<bool> signInWithGoogle() {
+    return _runSocialSignIn(
       () => ref.read(authServiceProvider).signInWithGoogle(),
     );
   }
 
-  /// Apple 소셜 로그인을 수행하고, 성공 시 즉시 클라우드 양방향 동기화를 실행합니다.
-  Future<void> signInWithApple() async {
-    await _runSocialSignIn(
+  /// Apple 소셜 로그인을 수행하고, 성공 시 초기 클라우드 동기화를 백그라운드로 시작합니다.
+  ///
+  /// 인증에 성공하면 초기 동기화 완료를 기다리지 않고 즉시 `true`를 반환합니다.
+  Future<bool> signInWithApple() {
+    return _runSocialSignIn(
       () => ref.read(authServiceProvider).signInWithApple(),
     );
   }
@@ -269,9 +284,9 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     ref.invalidate(grammarTrackViewModelProvider);
   }
 
-  Future<void> _runSocialSignIn(Future<AuthUser> Function() action) async {
+  Future<bool> _runSocialSignIn(Future<AuthUser> Function() action) async {
     if (state.isBusy) {
-      return;
+      return false;
     }
     state = state.copyWith(
       isBusy: true,
@@ -281,14 +296,26 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     try {
       final signedInUser = await action();
       state = state.copyWith(user: signedInUser, isBusy: false);
-      await syncNow(isInitialSignIn: true);
+      // 로그인 직후 초기 동기화는 UI를 차단하지 않도록 백그라운드에서 비동기 실행합니다.
+      final syncFuture = syncNow(isInitialSignIn: true);
+      _pendingInitialSync = syncFuture;
+      unawaited(
+        syncFuture.whenComplete(() {
+          if (identical(_pendingInitialSync, syncFuture)) {
+            _pendingInitialSync = null;
+          }
+        }),
+      );
+      return true;
     } on AppException catch (error) {
       state = state.copyWith(isBusy: false, errorMessage: error.userMessage);
+      return false;
     } on Exception {
       state = state.copyWith(
         isBusy: false,
         errorMessage: '로그인 중 오류가 발생했습니다.',
       );
+      return false;
     }
   }
 }
