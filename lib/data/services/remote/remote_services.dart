@@ -76,6 +76,12 @@ abstract interface class AuthService {
   /// 클라우드 데이터 삭제 이전에 반드시 선행 호출합니다.
   Future<void> reauthenticate();
 
+  /// Sign in with Apple 등 외부 공급자의 토큰 폐기(`/auth/revoke`)가 필요한 경우 수행합니다.
+  ///
+  /// App Store 심사 가이드라인 5.1.1(v)에 따라 Apple 계정은 탈퇴 시 서버 측에서
+  /// Apple 토큰을 폐기해야 하며, Google 계정 등 별도 폐기가 불필요한 경우에는 즉시 반환합니다.
+  Future<void> revokeExternalTokenIfNeeded();
+
   /// 현재 로그인된 Firebase 계정을 영구 삭제(탈퇴)합니다.
   Future<void> deleteAccount();
 }
@@ -186,6 +192,9 @@ final class NoOpAuthService implements AuthService {
 
   @override
   Future<void> reauthenticate() async {}
+
+  @override
+  Future<void> revokeExternalTokenIfNeeded() async {}
 
   @override
   Future<void> deleteAccount() async {}

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter/foundation.dart';
@@ -15,14 +16,27 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 const String _googleServerClientId =
     '133371882448-4i5crdfothekhdq0on8d79rem6orlddm.apps.googleusercontent.com';
 
+/// Apple 토큰 폐기 Cloud Function 리전 (`asia-northeast3`, 서울).
+const String _functionsRegion = 'asia-northeast3';
+
+/// iOS·iPadOS Sign in with Apple 번들 Client ID.
+const String _appleBundleClientId = 'com.neonsigntrap.kVoca3000';
+
 /// Firebase Authentication + Google Sign-In(v7) + Sign in with Apple을 통합 감싸는 인증 서비스입니다.
 final class FirebaseAuthService implements AuthService {
-  /// [firebaseAuth] 인스턴스를 주입받아 [FirebaseAuthService]를 생성합니다.
-  FirebaseAuthService({firebase_auth.FirebaseAuth? firebaseAuth})
-    : _firebaseAuth = firebaseAuth ?? firebase_auth.FirebaseAuth.instance;
+  /// [firebaseAuth] 및 [firebaseFunctions] 인스턴스를 주입받아 [FirebaseAuthService]를 생성합니다.
+  FirebaseAuthService({
+    firebase_auth.FirebaseAuth? firebaseAuth,
+    FirebaseFunctions? firebaseFunctions,
+  }) : _firebaseAuth = firebaseAuth ?? firebase_auth.FirebaseAuth.instance,
+       _firebaseFunctions =
+           firebaseFunctions ??
+           FirebaseFunctions.instanceFor(region: _functionsRegion);
 
   final firebase_auth.FirebaseAuth _firebaseAuth;
+  final FirebaseFunctions _firebaseFunctions;
   bool _isGoogleSignInInitialized = false;
+  String? _pendingAppleAuthorizationCode;
 
   @override
   AuthUser? get currentUser => _mapUser(_firebaseAuth.currentUser);
@@ -89,8 +103,10 @@ final class FirebaseAuthService implements AuthService {
               defaultTargetPlatform == TargetPlatform.macOS);
 
       if (isAppleNativePlatform) {
-        final oauthCredential = await _obtainNativeAppleCredential();
-        credential = await _firebaseAuth.signInWithCredential(oauthCredential);
+        final nativeApple = await _obtainNativeAppleCredential();
+        credential = await _firebaseAuth.signInWithCredential(
+          nativeApple.credential,
+        );
       } else {
         final provider = firebase_auth.AppleAuthProvider()
           ..addScope('email')
@@ -135,6 +151,7 @@ final class FirebaseAuthService implements AuthService {
 
   @override
   Future<void> signOut() async {
+    _pendingAppleAuthorizationCode = null;
     try {
       if (!kIsWeb && _isGoogleSignInInitialized) {
         await GoogleSignIn.instance.signOut();
@@ -173,8 +190,9 @@ final class FirebaseAuthService implements AuthService {
               (defaultTargetPlatform == TargetPlatform.iOS ||
                   defaultTargetPlatform == TargetPlatform.macOS);
           if (isAppleNativePlatform) {
-            final oauthCredential = await _obtainNativeAppleCredential();
-            await user.reauthenticateWithCredential(oauthCredential);
+            final nativeApple = await _obtainNativeAppleCredential();
+            await user.reauthenticateWithCredential(nativeApple.credential);
+            _pendingAppleAuthorizationCode = nativeApple.authorizationCode;
           } else {
             final provider = firebase_auth.AppleAuthProvider()
               ..addScope('email')
@@ -228,7 +246,35 @@ final class FirebaseAuthService implements AuthService {
   }
 
   @override
+  Future<void> revokeExternalTokenIfNeeded() async {
+    final authorizationCode = _pendingAppleAuthorizationCode?.trim();
+    _pendingAppleAuthorizationCode = null;
+    if (authorizationCode == null || authorizationCode.isEmpty) {
+      return;
+    }
+
+    try {
+      final callable = _firebaseFunctions.httpsCallable('revokeAppleToken');
+      await callable.call<Map<String, dynamic>>(<String, Object>{
+        'authorizationCode': authorizationCode,
+        'clientId': _appleBundleClientId,
+      });
+    } on FirebaseFunctionsException catch (error) {
+      throw RemoteServiceException(
+        userMessage: 'Apple 계정 연결 해제 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+        cause: error,
+      );
+    } on Exception catch (error) {
+      throw RemoteServiceException(
+        userMessage: 'Apple 계정 연결 해제 중 오류가 발생했습니다.',
+        cause: error,
+      );
+    }
+  }
+
+  @override
   Future<void> deleteAccount() async {
+    _pendingAppleAuthorizationCode = null;
     try {
       final user = _firebaseAuth.currentUser;
       if (user == null) {
@@ -269,7 +315,8 @@ final class FirebaseAuthService implements AuthService {
     return firebase_auth.GoogleAuthProvider.credential(idToken: idToken);
   }
 
-  Future<firebase_auth.OAuthCredential> _obtainNativeAppleCredential() async {
+  Future<({firebase_auth.OAuthCredential credential, String authorizationCode})>
+  _obtainNativeAppleCredential() async {
     final rawNonce = _generateCryptographicNonce();
     final hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
     final appleCredential = await SignInWithApple.getAppleIDCredential(
@@ -285,9 +332,12 @@ final class FirebaseAuthService implements AuthService {
         userMessage: 'Apple 인증 토큰을 발급받지 못했습니다.',
       );
     }
-    return firebase_auth.OAuthProvider('apple.com').credential(
-      idToken: identityToken,
-      rawNonce: rawNonce,
+    return (
+      credential: firebase_auth.OAuthProvider('apple.com').credential(
+        idToken: identityToken,
+        rawNonce: rawNonce,
+      ),
+      authorizationCode: appleCredential.authorizationCode,
     );
   }
 

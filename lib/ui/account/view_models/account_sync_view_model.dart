@@ -222,8 +222,9 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
     ref.read(autoSyncCoordinatorProvider).cancelScheduledBackup();
 
     // 1단계: 클라우드 데이터를 건드리기 전에 소셜 재인증으로 최신 인증 세션을 확보합니다.
+    final authService = ref.read(authServiceProvider);
     try {
-      await ref.read(authServiceProvider).reauthenticate();
+      await authService.reauthenticate();
     } on AppException catch (error) {
       state = state.copyWith(isBusy: false, errorMessage: error.userMessage);
       return;
@@ -235,7 +236,22 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
       return;
     }
 
-    // 2단계: Firestore 원격 학습 데이터 영구 삭제
+    // 2단계: Sign in with Apple 등 외부 공급자 토큰 폐기(/auth/revoke)를 선행합니다.
+    // 토큰 폐기가 실패하면 Firestore 데이터를 삭제하지 않고 즉시 중단해 부분 실패를 방지합니다.
+    try {
+      await authService.revokeExternalTokenIfNeeded();
+    } on AppException catch (error) {
+      state = state.copyWith(isBusy: false, errorMessage: error.userMessage);
+      return;
+    } on Exception {
+      state = state.copyWith(
+        isBusy: false,
+        errorMessage: '외부 계정 연결 해제에 실패해 계정 탈퇴를 중단했습니다.',
+      );
+      return;
+    }
+
+    // 3단계: Firestore 원격 학습 데이터 영구 삭제
     final syncUseCase = ref.read(syncUserDataUseCaseProvider);
     final remoteDeleteResult = await syncUseCase.deleteAllRemoteUserData(
       userId: activeUser.userId,
@@ -253,9 +269,9 @@ final class AccountSyncViewModel extends Notifier<AccountSyncUiState> {
         return;
     }
 
-    // 3단계: Firebase Auth 계정 삭제 및 로컬 사용자 데이터 초기화
+    // 4단계: Firebase Auth 계정 삭제 및 로컬 사용자 데이터 초기화
     try {
-      await ref.read(authServiceProvider).deleteAccount();
+      await authService.deleteAccount();
       final clearResult = await syncUseCase.clearLocalUserData();
       switch (clearResult) {
         case Ok():

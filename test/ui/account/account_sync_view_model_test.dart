@@ -24,7 +24,9 @@ final class _FakeAuthService implements AuthService {
   AuthUser? _currentUser;
   AppException? nextError;
   AppException? nextReauthError;
+  AppException? nextRevokeError;
   bool reauthenticateCalled = false;
+  bool revokeExternalTokenCalled = false;
   bool deleteCalled = false;
   bool signOutCalled = false;
   final List<String> eventLog = <String>[];
@@ -79,6 +81,15 @@ final class _FakeAuthService implements AuthService {
     eventLog.add('reauthenticate');
     if (nextReauthError != null) {
       throw nextReauthError!;
+    }
+  }
+
+  @override
+  Future<void> revokeExternalTokenIfNeeded() async {
+    revokeExternalTokenCalled = true;
+    eventLog.add('revokeExternalTokenIfNeeded');
+    if (nextRevokeError != null) {
+      throw nextRevokeError!;
     }
   }
 
@@ -543,10 +554,65 @@ void main() {
 
     expect(authService.eventLog, const <String>[
       'reauthenticate',
+      'revokeExternalTokenIfNeeded',
       'deleteAllRemoteUserData',
       'deleteAccount',
     ]);
     expect(container.read(accountSyncViewModelProvider).isSignedIn, isFalse);
+  });
+
+  test('Apple 토큰 폐기(/auth/revoke)가 실패하면 Firestore와 로컬 데이터가 보존된다 (#22)', () async {
+    final authService = _FakeAuthService();
+    addTearDown(authService.dispose);
+    final syncService = _FakeSyncService()
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_0001',
+          stability: 5.0,
+          difficulty: 4.0,
+          elapsedDays: 3,
+          scheduledDays: 8,
+          repetitions: 2,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: DateTime.utc(2026, 12, 10),
+          updatedAt: DateTime.utc(2026, 12, 2),
+          isDirty: false,
+        ),
+      ];
+
+    final container = await _createTestContainer(
+      authService: authService,
+      syncService: syncService,
+    );
+
+    final notifier = container.read(accountSyncViewModelProvider.notifier);
+    await notifier.signInWithApple();
+    await notifier.waitForPendingInitialSync();
+
+    authService.nextRevokeError = const RemoteServiceException(
+      userMessage: 'Apple 계정 연결 해제 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+    );
+    await notifier.deleteAccount();
+
+    final state = container.read(accountSyncViewModelProvider);
+    expect(authService.reauthenticateCalled, isTrue);
+    expect(authService.revokeExternalTokenCalled, isTrue);
+    expect(syncService.deleteAllUserDataCallCount, 0);
+    expect(authService.deleteCalled, isFalse);
+    expect(state.isSignedIn, isTrue);
+    expect(state.isBusy, isFalse);
+    expect(state.errorMessage, contains('Apple 계정 연결 해제'));
+
+    final progressAfterAbort = await container
+        .read(studyProgressRepositoryProvider)
+        .getAllProgressMap();
+    switch (progressAfterAbort) {
+      case Ok(:final value):
+        expect(value, hasLength(1));
+      case Error(:final error):
+        fail('예상치 못한 오류: $error');
+    }
   });
 
   test('계정 탈퇴 중 소셜 재인증이 취소·실패하면 Firestore와 로컬 데이터가 보존된다 (#15)', () async {
