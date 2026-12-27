@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:k_voca_3000/config/app_check_bootstrap.dart';
 import 'package:k_voca_3000/config/app_licenses.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
 import 'package:k_voca_3000/config/url_strategy.dart';
@@ -21,6 +22,7 @@ Future<void> main() async {
   configureUrlStrategy();
   AppLicenses.registerDataLicenses();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await AppCheckBootstrap.activateIfConfigured();
   runApp(const ProviderScope(child: KVocaApp()));
 }
 

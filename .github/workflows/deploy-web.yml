@@ -36,7 +36,9 @@ jobs:
         run: flutter analyze
 
       - name: Build Flutter Web release
-        run: flutter build web --release
+        run: >-
+          flutter build web --release
+          --dart-define=APP_CHECK_WEB_RECAPTCHA_SITE_KEY=${{ secrets.APP_CHECK_WEB_RECAPTCHA_SITE_KEY }}
 
       - name: Deploy to Firebase Hosting (live)
         uses: FirebaseExtended/action-hosting-deploy@v0
