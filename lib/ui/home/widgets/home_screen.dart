@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/config/dependencies.dart';
@@ -7,6 +8,7 @@ import 'package:k_voca_3000/ui/account/widgets/account_sync_sheet.dart';
 import 'package:k_voca_3000/ui/core/themes/app_dimensions.dart';
 import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
 import 'package:k_voca_3000/ui/core/ui/state_views.dart';
+import 'package:k_voca_3000/ui/core/ui/web_mobile_app_links.dart';
 import 'package:k_voca_3000/ui/home/view_models/content_update_notice_provider.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_ui_state.dart';
 import 'package:k_voca_3000/ui/home/view_models/home_view_model.dart';
@@ -149,6 +151,12 @@ final class _HomeDashboardBody extends StatelessWidget {
                     heatmapCard,
                     const SizedBox(height: AppDimensions.spacingExtraLarge),
                     levelProgressSection,
+                  ],
+                  if (kIsWeb && !useTwoPane) ...<Widget>[
+                    const SizedBox(height: AppDimensions.spacingMedium),
+                    const WebMobileAppLinks(
+                      layout: WebMobileAppLinksLayout.inlineFooter,
+                    ),
                   ],
                 ],
               ),

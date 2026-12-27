@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:k_voca_3000/domain/models/word.dart';
@@ -6,6 +7,7 @@ import 'package:k_voca_3000/ui/bookmarks/widgets/bookmark_study_screen.dart';
 import 'package:k_voca_3000/ui/bookmarks/widgets/sentence_bookmarks_screen.dart';
 import 'package:k_voca_3000/ui/bookmarks/widgets/word_bookmarks_screen.dart';
 import 'package:k_voca_3000/ui/core/ui/adaptive_layout.dart';
+import 'package:k_voca_3000/ui/core/ui/web_mobile_app_links.dart';
 import 'package:k_voca_3000/ui/grammar_track/widgets/grammar_track_screen.dart';
 import 'package:k_voca_3000/ui/home/widgets/home_screen.dart';
 import 'package:k_voca_3000/ui/vocab_list/widgets/vocab_list_screen.dart';
@@ -155,6 +157,14 @@ final class _AppShellScaffold extends StatelessWidget {
                   labelType: isExtended
                       ? NavigationRailLabelType.none
                       : NavigationRailLabelType.all,
+                  trailingAtBottom: true,
+                  trailing: kIsWeb
+                      ? WebMobileAppLinks(
+                          layout: isExtended
+                              ? WebMobileAppLinksLayout.railExtended
+                              : WebMobileAppLinksLayout.railCompact,
+                        )
+                      : null,
                   destinations: const <NavigationRailDestination>[
                     NavigationRailDestination(
                       icon: Icon(Icons.home_outlined),
