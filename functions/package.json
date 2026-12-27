@@ -1,0 +1,21 @@
+{
+  "name": "k-voca-3000-functions",
+  "private": true,
+  "description": "Cloud Functions for Firebase (Gen 2) for K-Voca 3000",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test lib/apple_revoke.test.js"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^5.0.5",
+    "firebase-functions": "^7.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

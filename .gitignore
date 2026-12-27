@@ -59,5 +59,7 @@ scripts/raw_data/
 # FVM Version Cache
 .fvm/
 
-# Firebase CLI local cache
+# Firebase CLI local cache & Cloud Functions build artifacts
 .firebase/
+functions/node_modules/
+functions/lib/
