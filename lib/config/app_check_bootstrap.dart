@@ -9,11 +9,11 @@ typedef AppCheckActivator =
       required AppleAppCheckProvider providerApple,
     });
 
-/// Android(Play Integrity)·iOS(App Attest)·Web(reCAPTCHA v3) 플랫폼별
-/// Firebase App Check 초기화를 조율하는 부트스트랩 유틸리티입니다.
+/// Android(Play Integrity)·iOS(App Attest)·Web(Fraud Defense / reCAPTCHA Enterprise)
+/// 플랫폼별 Firebase App Check 초기화를 조율하는 부트스트랩 유틸리티입니다.
 abstract final class AppCheckBootstrap {
   /// 빌드 타임 `--dart-define=APP_CHECK_WEB_RECAPTCHA_SITE_KEY=...`로 주입받는
-  /// 웹 reCAPTCHA v3 공개 사이트 키입니다.
+  /// 웹 Fraud Defense(reCAPTCHA Enterprise) 공개 사이트 키입니다.
   static const String webRecaptchaSiteKey = String.fromEnvironment(
     'APP_CHECK_WEB_RECAPTCHA_SITE_KEY',
   );
@@ -36,13 +36,14 @@ abstract final class AppCheckBootstrap {
         : const AppleDebugProvider();
   }
 
-  /// 웹 reCAPTCHA v3 사이트 키가 유효하면 [ReCaptchaV3Provider]를, 비어 있으면 `null`을 반환합니다.
+  /// 웹 Fraud Defense(reCAPTCHA Enterprise) 사이트 키가 유효하면
+  /// [ReCaptchaEnterpriseProvider]를, 비어 있으면 `null`을 반환합니다.
   static WebProvider? resolveWebProvider({required String recaptchaSiteKey}) {
     final trimmedKey = recaptchaSiteKey.trim();
     if (trimmedKey.isEmpty) {
       return null;
     }
-    return ReCaptchaV3Provider(trimmedKey);
+    return ReCaptchaEnterpriseProvider(trimmedKey);
   }
 
   /// 현재 플랫폼과 빌드 설정에 맞춰 Firebase App Check를 활성화합니다.

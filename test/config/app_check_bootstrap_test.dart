@@ -56,7 +56,7 @@ void main() {
       expect(capturedApple, isA<AppleDebugProvider>());
     });
 
-    test('웹 환경에서 reCAPTCHA v3 사이트 키가 주입되면 ReCaptchaV3Provider로 활성화한다', () async {
+    test('웹 환경에서 Fraud Defense(reCAPTCHA Enterprise) 사이트 키가 주입되면 ReCaptchaEnterpriseProvider로 활성화한다', () async {
       WebProvider? capturedWeb;
 
       final activated = await AppCheckBootstrap.activateIfConfigured(
@@ -73,8 +73,11 @@ void main() {
       );
 
       expect(activated, isTrue);
-      expect(capturedWeb, isA<ReCaptchaV3Provider>());
-      expect((capturedWeb! as ReCaptchaV3Provider).siteKey, 'test-site-key-123');
+      expect(capturedWeb, isA<ReCaptchaEnterpriseProvider>());
+      expect(
+        (capturedWeb! as ReCaptchaEnterpriseProvider).siteKey,
+        'test-site-key-123',
+      );
     });
 
     test('웹 환경에서 reCAPTCHA 사이트 키가 비어 있으면 활성화를 건너뛴다', () async {
