@@ -1,3 +1,4 @@
+import * as logger from 'firebase-functions/logger';
 import { defineSecret } from 'firebase-functions/params';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import {
@@ -19,6 +20,7 @@ const applePrivateKeySecret = defineSecret('APPLE_PRIVATE_KEY');
 export const revokeAppleToken = onCall(
   {
     region: 'asia-northeast3',
+    invoker: 'public',
     secrets: [appleTeamIdSecret, appleKeyIdSecret, applePrivateKeySecret],
   },
   async (request) => {
@@ -63,6 +65,7 @@ export const revokeAppleToken = onCall(
       return { revoked: true };
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
+      logger.error('revokeAppleToken failed', { detail });
       throw new HttpsError(
         'internal',
         `Apple 토큰 폐기에 실패했습니다: ${detail}`,
