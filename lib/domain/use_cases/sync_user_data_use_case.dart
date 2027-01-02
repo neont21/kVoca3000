@@ -99,10 +99,20 @@ final class SyncUserDataUseCase {
 
   static const String _allHistoryMinDateKey = '2000-01-01';
 
+  /// `serverSyncedAt` 기반 증분 Pull 커서 버전 접두어입니다.
+  ///
+  /// 기존 `updatedAt` 기반 체크포인트(`userId` 단독 키)와 네임스페이스를 분리해,
+  /// 앱 업그레이드 직후 최초 1회 전체 Pull로 구문서를 안전하게 수집한 뒤 증분 Pull로 전환합니다.
+  static const String _serverCursorPrefix = 'server_v1:';
+
   /// 다중 기기 간 시계 오차(Clock Skew)로 인한 증분 Pull 누락을 방지하기 위한 안전 버퍼입니다.
   static const Duration deltaSyncOverlapWindow = Duration(minutes: 5);
 
   DateTime _nowUtc() => (_clock?.call() ?? DateTime.now()).toUtc();
+
+  /// [userId]에 대응하는 `serverSyncedAt` 증분 동기화 체크포인트 저장 키를 반환합니다.
+  static String checkpointKeyForUser(String userId) =>
+      '$_serverCursorPrefix$userId';
 
   /// 로컬 사용자 데이터 5개 테이블 중 클라우드에 미반영된 변경 사항(`isDirty`)이 존재하는지 확인합니다.
   ///
@@ -180,6 +190,10 @@ final class SyncUserDataUseCase {
   /// 4. **상태 확정**: 낙관적 동시성 조건(`updatedAt <= pushedUpdatedAt`)으로 `isDirty`를 해제하고
   ///    동기화 시작 시각을 새 워터마크로 저장합니다.
   Future<Result<SyncSummary>> execute({required String userId}) {
+    return _enqueueSerialized(() => _executeUnlocked(userId: userId));
+  }
+
+  Future<T> _enqueueSerialized<T>(Future<T> Function() action) {
     final previous = _executionQueue;
     final completer = Completer<void>();
     _executionQueue = completer.future;
@@ -187,7 +201,7 @@ final class SyncUserDataUseCase {
     return _runSerialized(
       previous: previous,
       completer: completer,
-      action: () => _executeUnlocked(userId: userId),
+      action: action,
     );
   }
 
@@ -213,8 +227,9 @@ final class SyncUserDataUseCase {
   Future<Result<SyncSummary>> _executeUnlocked({required String userId}) async {
     try {
       final syncStartedAt = _nowUtc();
+      final checkpointKey = checkpointKeyForUser(userId);
       final lastSyncedResult = await _userActivityRepository.getLastSyncedAt(
-        userId,
+        checkpointKey,
       );
       final lastSyncedAt = switch (lastSyncedResult) {
         Ok(:final value) => value,
@@ -222,17 +237,12 @@ final class SyncUserDataUseCase {
       };
       final pullUpdatedAfter = lastSyncedAt?.subtract(deltaSyncOverlapWindow);
 
-      // 1단계: 5개 원격 컬렉션 동시 Pull + 5개 로컬 테이블 조회 중첩 실행
+      // 1단계: 5개 원격 컬렉션 동시 Pull
       late final List<StudyProgress> remoteProgress;
       late final List<GrammarAttempt> remoteAttempts;
       late final UserPreferences? remotePreferences;
       late final List<DailyStudyLog> remoteLogs;
       late final List<UserBookmark> remoteBookmarks;
-      late final Map<String, StudyProgress> localProgressMap;
-      late final Map<String, GrammarAttempt> localAttemptsMap;
-      late final UserPreferences localPreferences;
-      late final Map<String, DailyStudyLog> localLogsMap;
-      late final Map<String, UserBookmark> localBookmarksMap;
 
       await Future.wait<void>(<Future<void>>[
         _syncService
@@ -250,6 +260,17 @@ final class SyncUserDataUseCase {
         _syncService
             .pullBookmarks(userId: userId, updatedAfter: pullUpdatedAfter)
             .then((bookmarks) => remoteBookmarks = bookmarks),
+      ]);
+
+      // 2단계: 원격 Pull 완료 직후 최신 로컬 5개 테이블을 읽어, Pull 대기 중 발생한
+      // 신규 로컬 학습 기록이 오래된 원격 레코드로 덮어씌워지는 경쟁 상태를 방지합니다.
+      late final Map<String, StudyProgress> localProgressMap;
+      late final Map<String, GrammarAttempt> localAttemptsMap;
+      late final UserPreferences localPreferences;
+      late final Map<String, DailyStudyLog> localLogsMap;
+      late final Map<String, UserBookmark> localBookmarksMap;
+
+      await Future.wait<void>(<Future<void>>[
         _studyProgressRepository.getAllProgressMap().then((result) {
           localProgressMap = switch (result) {
             Ok(:final value) => value,
@@ -348,7 +369,7 @@ final class SyncUserDataUseCase {
       );
 
       final checkpointResult = await _userActivityRepository.saveLastSyncedAt(
-        userId: userId,
+        userId: checkpointKey,
         syncedAt: syncStartedAt,
       );
       switch (checkpointResult) {
@@ -378,8 +399,13 @@ final class SyncUserDataUseCase {
 
   /// 로그아웃 또는 계정 탈퇴 시 기기의 사용자 학습 데이터 5개 테이블만 초기화합니다.
   ///
+  /// 진행 중인 백그라운드 동기화가 로컬 데이터를 되살리지 못하도록 [_executionQueue]로 직렬화합니다.
   /// 3,000단어·구문 예문 등 정적 번들 테이블은 그대로 유지됩니다.
-  Future<Result<void>> clearLocalUserData() async {
+  Future<Result<void>> clearLocalUserData() {
+    return _enqueueSerialized(_clearLocalUserDataUnlocked);
+  }
+
+  Future<Result<void>> _clearLocalUserDataUnlocked() async {
     try {
       final progressResult = await _studyProgressRepository.clearAllProgress();
       switch (progressResult) {
@@ -417,15 +443,17 @@ final class SyncUserDataUseCase {
 
   /// 계정 탈퇴 시 Firestore에 저장된 사용자의 모든 학습 데이터를 영구 삭제합니다.
   ///
-  /// 반드시 Firebase Auth 계정 삭제(`deleteAccount`) 이전에 호출해야
-  /// 보안 규칙(`request.auth.uid == userId`)을 통과할 수 있습니다.
-  Future<Result<void>> deleteAllRemoteUserData({required String userId}) async {
-    try {
-      await _syncService.deleteAllUserData(userId: userId);
-      return const Result.ok(null);
-    } on Exception catch (error, stackTrace) {
-      return Result.error(error, stackTrace);
-    }
+  /// 진행 중인 백그라운드 Push가 삭제 직후 문서를 재생성하지 못하도록 [_executionQueue]로 직렬화하며,
+  /// 반드시 Firebase Auth 계정 삭제(`deleteAccount`) 이전에 호출해야 보안 규칙을 통과합니다.
+  Future<Result<void>> deleteAllRemoteUserData({required String userId}) {
+    return _enqueueSerialized(() async {
+      try {
+        await _syncService.deleteAllUserData(userId: userId);
+        return const Result.ok(null);
+      } on Exception catch (error, stackTrace) {
+        return Result.error(error, stackTrace);
+      }
+    });
   }
 
   Future<_TableSyncPlan<StudyProgress>> _mergeStudyProgressLocally({
@@ -461,11 +489,11 @@ final class SyncUserDataUseCase {
       Error(:final error) => throw error,
     };
 
-    // 원격에 없거나 로컬이 더 최신인 레코드만 업로드하여 오래된 로컬 기록의 덮어쓰기를 방지합니다.
+    // 원격에 없거나 로컬이 같거나 더 최신인 미동기화 레코드만 업로드합니다.
     final recordsToPush = dirtyList
         .where((local) {
           final remote = remoteMap[local.wordId];
-          return remote == null || local.updatedAt.isAfter(remote.updatedAt);
+          return remote == null || !local.updatedAt.isBefore(remote.updatedAt);
         })
         .toList(growable: false);
 
@@ -514,7 +542,7 @@ final class SyncUserDataUseCase {
     final attemptsToPush = dirtyList
         .where((local) {
           final remote = remoteMap[local.sentenceId];
-          return remote == null || local.updatedAt.isAfter(remote.updatedAt);
+          return remote == null || !local.updatedAt.isBefore(remote.updatedAt);
         })
         .toList(growable: false);
 
@@ -532,7 +560,7 @@ final class SyncUserDataUseCase {
     required UserPreferences local,
   }) async {
     if (remote == null ||
-        (local.isDirty && local.updatedAt.isAfter(remote.updatedAt))) {
+        (local.isDirty && !local.updatedAt.isBefore(remote.updatedAt))) {
       return local;
     }
 
@@ -647,7 +675,7 @@ final class SyncUserDataUseCase {
     final bookmarksToPush = dirtyList
         .where((local) {
           final remote = remoteMap[local.bookmarkId];
-          return remote == null || local.updatedAt.isAfter(remote.updatedAt);
+          return remote == null || !local.updatedAt.isBefore(remote.updatedAt);
         })
         .toList(growable: false);
 

@@ -40,7 +40,11 @@ final class FirestoreSyncService implements SyncService {
     return '$year-$month-${day}T$hour:$minute:$second.$millisecond${microsecond}Z';
   }
 
-  /// [updatedAfter]가 주어지면 `updatedAt >= ISO-8601 UTC` 조건을 적용한 증분 쿼리를 반환합니다.
+  /// [updatedAfter]가 주어지면 서버 수신 시각(`serverSyncedAt >= Timestamp`) 조건을 적용한
+  /// 증분 쿼리를 반환합니다.
+  ///
+  /// 오프라인 장기 지연 기기가 과거 클라이언트 `updatedAt`으로 업로드하더라도
+  /// 서버가 부여한 `serverSyncedAt`은 업로드 시점 시각이 되므로 타 기기 증분 Pull 누락을 방지합니다.
   Query<Map<String, dynamic>> _buildDeltaQuery(
     CollectionReference<Map<String, dynamic>> collection,
     DateTime? updatedAfter,
@@ -49,8 +53,8 @@ final class FirestoreSyncService implements SyncService {
       return collection;
     }
     return collection.where(
-      'updatedAt',
-      isGreaterThanOrEqualTo: formatIso8601Utc(updatedAfter),
+      'serverSyncedAt',
+      isGreaterThanOrEqualTo: Timestamp.fromDate(updatedAfter.toUtc()),
     );
   }
 
@@ -87,6 +91,7 @@ final class FirestoreSyncService implements SyncService {
                 : formatIso8601Utc(record.lastReviewedAt!),
             'updatedAt': formatIso8601Utc(record.updatedAt),
             'isExcluded': record.isExcluded,
+            'serverSyncedAt': FieldValue.serverTimestamp(),
           });
         }
         await batch.commit();
@@ -154,6 +159,7 @@ final class FirestoreSyncService implements SyncService {
             'wrongCount': attempt.wrongCount,
             'lastAttemptedAt': formatIso8601Utc(attempt.lastAttemptedAt),
             'updatedAt': formatIso8601Utc(attempt.updatedAt),
+            'serverSyncedAt': FieldValue.serverTimestamp(),
           });
         }
         await batch.commit();
@@ -263,6 +269,7 @@ final class FirestoreSyncService implements SyncService {
             'vocabCount': log.vocabCount,
             'grammarCount': log.grammarCount,
             'updatedAt': formatIso8601Utc(log.updatedAt),
+            'serverSyncedAt': FieldValue.serverTimestamp(),
           });
         }
         await batch.commit();
@@ -321,6 +328,7 @@ final class FirestoreSyncService implements SyncService {
             'itemId': bookmark.itemId,
             'isBookmarked': bookmark.isBookmarked,
             'updatedAt': formatIso8601Utc(bookmark.updatedAt),
+            'serverSyncedAt': FieldValue.serverTimestamp(),
           });
         }
         await batch.commit();
@@ -378,21 +386,19 @@ final class FirestoreSyncService implements SyncService {
   Future<void> _deleteCollectionInChunks(
     CollectionReference<Map<String, dynamic>> collection,
   ) async {
-    final snapshot = await collection.get();
-    if (snapshot.docs.isEmpty) {
-      return;
-    }
-    for (
-      var offset = 0;
-      offset < snapshot.docs.length;
-      offset += _firestoreBatchChunkSize
-    ) {
-      final chunk = snapshot.docs.skip(offset).take(_firestoreBatchChunkSize);
+    while (true) {
+      final snapshot = await collection.limit(_firestoreBatchChunkSize).get();
+      if (snapshot.docs.isEmpty) {
+        return;
+      }
       final batch = _firestore.batch();
-      for (final doc in chunk) {
+      for (final doc in snapshot.docs) {
         batch.delete(doc.reference);
       }
       await batch.commit();
+      if (snapshot.docs.length < _firestoreBatchChunkSize) {
+        return;
+      }
     }
   }
 
@@ -404,6 +410,21 @@ final class FirestoreSyncService implements SyncService {
     } on FirebaseException catch (error) {
       throw RemoteServiceException(
         userMessage: '클라우드 동기화 중 오류가 발생했습니다. (${error.code})',
+        cause: error,
+      );
+    } on TypeError catch (error) {
+      throw RemoteServiceException(
+        userMessage: '클라우드 동기화 데이터 형식이 올바르지 않습니다.',
+        cause: error,
+      );
+    } on ArgumentError catch (error) {
+      throw RemoteServiceException(
+        userMessage: '클라우드 동기화 데이터 값이 올바르지 않습니다.',
+        cause: error,
+      );
+    } on FormatException catch (error) {
+      throw RemoteServiceException(
+        userMessage: '클라우드 동기화 날짜 형식이 올바르지 않습니다.',
         cause: error,
       );
     } on Exception catch (error) {

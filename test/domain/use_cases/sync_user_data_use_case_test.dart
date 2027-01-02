@@ -847,7 +847,7 @@ void main() {
 
       final storedCheckpointResult = await container
           .read(userActivityRepositoryProvider)
-          .getLastSyncedAt('delta-user');
+          .getLastSyncedAt(SyncUserDataUseCase.checkpointKeyForUser('delta-user'));
       switch (storedCheckpointResult) {
         case Ok(:final value):
           expect(value, secondSyncTime);
@@ -1034,5 +1034,253 @@ void main() {
     expect(webFormatted.length, 27);
     expect(mobileFormatted.length, 27);
     expect(webFormatted.compareTo(mobileFormatted), lessThan(0));
+  });
+
+  test('원격 Pull 대기 중 로컬에서 발생한 신규 학습 기록이 오래된 원격 데이터로 덮어씌워지지 않는다 (#26)', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+    await ContentSyncLocalService(
+      contentSyncDao: testDatabase.contentSyncDao,
+    ).applyBundle(
+      manifest: BundleManifest(
+        bundleId: 'test-pull-race',
+        bundleVersion: 1,
+        publishedAt: DateTime.utc(2026, 12, 20),
+        sha256: 'hash-pull-race',
+        wordCount: 1,
+        sentenceCount: 0,
+      ),
+      words: const <Word>[
+        Word(
+          id: 'w_pull_race',
+          headword: 'resilient',
+          level: WordLevel.highSchool,
+        ),
+      ],
+      sentences: const <GrammarSentence>[],
+    );
+
+    final olderRemoteAt = DateTime.utc(2026, 12, 20, 9, 0);
+    final newerLocalAt = DateTime.utc(2026, 12, 20, 10, 0);
+
+    final fakeSync = _FakeSyncService()
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_pull_race',
+          stability: 2.0,
+          difficulty: 5.0,
+          elapsedDays: 0,
+          scheduledDays: 2,
+          repetitions: 1,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: olderRemoteAt.add(const Duration(days: 2)),
+          updatedAt: olderRemoteAt,
+          isDirty: false,
+        ),
+      ];
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final progressRepo = container.read(studyProgressRepositoryProvider);
+    // 원격 Pull이 진행되는 동안 사용자가 같은 단어를 새로 학습한 상황을 시뮬레이션합니다.
+    fakeSync.onPullStudyProgress = () async {
+      await progressRepo.saveProgress(
+        StudyProgress(
+          wordId: 'w_pull_race',
+          stability: 8.0,
+          difficulty: 4.0,
+          elapsedDays: 2,
+          scheduledDays: 8,
+          repetitions: 3,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: newerLocalAt.add(const Duration(days: 8)),
+          updatedAt: newerLocalAt,
+          isDirty: true,
+        ),
+      );
+    };
+
+    final useCase = container.read(syncUserDataUseCaseProvider);
+    final result = await useCase.execute(userId: 'pull-race-user');
+    switch (result) {
+      case Ok(:final value):
+        expect(value.pulledProgressCount, 0);
+        expect(value.pushedProgressCount, 1);
+      case Error(:final error):
+        fail('동기화 실패: $error');
+    }
+
+    final savedResult = await progressRepo.getProgressByWordId('w_pull_race');
+    switch (savedResult) {
+      case Ok(:final value):
+        expect(value?.repetitions, 3);
+        expect(value?.updatedAt.toUtc(), newerLocalAt);
+      case Error(:final error):
+        fail('조회 실패: $error');
+    }
+  });
+
+  test('진행 중인 동기화와 동시 호출된 clearLocalUserData는 큐로 직렬화되어 데이터가 되살아나지 않는다 (#26)', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+    await ContentSyncLocalService(
+      contentSyncDao: testDatabase.contentSyncDao,
+    ).applyBundle(
+      manifest: BundleManifest(
+        bundleId: 'test-clear-serial',
+        bundleVersion: 1,
+        publishedAt: DateTime.utc(2026, 12, 20),
+        sha256: 'hash-clear-serial',
+        wordCount: 1,
+        sentenceCount: 0,
+      ),
+      words: const <Word>[
+        Word(
+          id: 'w_clear',
+          headword: 'clear',
+          level: WordLevel.elementary,
+        ),
+      ],
+      sentences: const <GrammarSentence>[],
+    );
+
+    final pullStarted = Completer<void>();
+    final releasePull = Completer<void>();
+    final fakeSync = _FakeSyncService()
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_clear',
+          stability: 4.0,
+          difficulty: 4.5,
+          elapsedDays: 1,
+          scheduledDays: 4,
+          repetitions: 1,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: DateTime.utc(2026, 12, 25),
+          updatedAt: DateTime.utc(2026, 12, 20),
+          isDirty: false,
+        ),
+      ]
+      ..onPullStudyProgress = () async {
+        pullStarted.complete();
+        await releasePull.future;
+      };
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final useCase = container.read(syncUserDataUseCaseProvider);
+    final syncFuture = useCase.execute(userId: 'clear-serial-user');
+    await pullStarted.future;
+
+    // 동기화 진행 중 강제 로그아웃으로 clearLocalUserData가 호출된 상황
+    final clearFuture = useCase.clearLocalUserData();
+    releasePull.complete();
+
+    await Future.wait<Object>(<Future<Object>>[syncFuture, clearFuture]);
+
+    final progressAfterClear = await container
+        .read(studyProgressRepositoryProvider)
+        .getAllProgressMap();
+    switch (progressAfterClear) {
+      case Ok(:final value):
+        expect(value, isEmpty);
+      case Error(:final error):
+        fail('조회 실패: $error');
+    }
+  });
+
+  test('로컬 isDirty 레코드와 원격 레코드의 updatedAt이 같아도 누락 없이 업로드된다 (#26)', () async {
+    final testDatabase = db.AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(testDatabase.close);
+    await ContentSyncLocalService(
+      contentSyncDao: testDatabase.contentSyncDao,
+    ).applyBundle(
+      manifest: BundleManifest(
+        bundleId: 'test-tie',
+        bundleVersion: 1,
+        publishedAt: DateTime.utc(2026, 12, 20),
+        sha256: 'hash-tie',
+        wordCount: 1,
+        sentenceCount: 0,
+      ),
+      words: const <Word>[
+        Word(
+          id: 'w_tie',
+          headword: 'equal',
+          level: WordLevel.common,
+        ),
+      ],
+      sentences: const <GrammarSentence>[],
+    );
+
+    final sameTimestamp = DateTime.utc(2026, 12, 20, 12, 0, 0);
+    final fakeSync = _FakeSyncService()
+      ..remoteProgress = <StudyProgress>[
+        StudyProgress(
+          wordId: 'w_tie',
+          stability: 3.0,
+          difficulty: 5.0,
+          elapsedDays: 0,
+          scheduledDays: 3,
+          repetitions: 1,
+          lapses: 0,
+          state: FsrsState.review,
+          dueAt: sameTimestamp.add(const Duration(days: 3)),
+          updatedAt: sameTimestamp,
+          isDirty: false,
+        ),
+      ];
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(testDatabase),
+        syncServiceProvider.overrideWithValue(fakeSync),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container
+        .read(studyProgressRepositoryProvider)
+        .saveProgress(
+          StudyProgress(
+            wordId: 'w_tie',
+            stability: 6.0,
+            difficulty: 4.0,
+            elapsedDays: 1,
+            scheduledDays: 6,
+            repetitions: 2,
+            lapses: 0,
+            state: FsrsState.review,
+            dueAt: sameTimestamp.add(const Duration(days: 6)),
+            updatedAt: sameTimestamp,
+            isDirty: true,
+          ),
+        );
+
+    final result = await container
+        .read(syncUserDataUseCaseProvider)
+        .execute(userId: 'tie-user');
+    switch (result) {
+      case Ok(:final value):
+        expect(value.pushedProgressCount, 1);
+      case Error(:final error):
+        fail('동기화 실패: $error');
+    }
+    expect(fakeSync.pushedProgress.single.repetitions, 2);
   });
 }
