@@ -9,9 +9,11 @@ rules_version = '2';
 // 일치하는 규칙이 없는 모든 경로(`users/{userId}` 상위 문서 포함)는
 // 기본적으로 접근이 거부됩니다.
 //
-// 오프라인 우선 로컬 Drift SQLite 동기화를 지원하기 위해 모든 타임스탬프는
-// ISO-8601 UTC 문자열(길이 10..40자)로 저장됩니다. 정규식 검증은
-// ISO-8601 형식만 확인하며, 실제 달력 날짜의 유효성은 검사하지 않습니다.
+// 오프라인 우선 로컬 Drift SQLite 동기화를 지원하기 위해 클라이언트 타임스탬프는
+// ISO-8601 UTC 문자열(길이 10..40자)로 저장되며, 델타 동기화 커서용
+// `serverSyncedAt` 필드만 Firestore 서버 타임스탬프(`FieldValue.serverTimestamp()`)를
+// 사용합니다. 정규식 검증은 ISO-8601 형식만 확인하며, 실제 달력 날짜의 유효성은
+// 검사하지 않습니다.
 //
 // 1. 컬렉션: users/{userId}/studyProgress/{wordId}
 //    문서 ID: wordId (string, 1..64자)
@@ -28,6 +30,7 @@ rules_version = '2';
 //      - lastReviewedAt: string | null (선택/nullable, ISO-8601 UTC 문자열, 10..40자)
 //      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
 //      - isExcluded: bool (필수) - 학습 대기열 제외 여부 플래그
+//      - serverSyncedAt: timestamp (선택, FieldValue.serverTimestamp() / request.time) - 델타 동기화 커서용 서버 타임스탬프
 //
 // 2. 컬렉션: users/{userId}/grammarAttempts/{sentenceId}
 //    문서 ID: sentenceId (string, 1..64자)
@@ -37,6 +40,7 @@ rules_version = '2';
 //      - wrongCount: int (필수, 0..1000000) - 누적 오답 횟수
 //      - lastAttemptedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
 //      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//      - serverSyncedAt: timestamp (선택, FieldValue.serverTimestamp() / request.time) - 델타 동기화 커서용 서버 타임스탬프
 //
 // 3. 컬렉션: users/{userId}/preferences/{prefId}
 //    문서 ID: 'default' (사용자당 단일 싱글톤 문서)
@@ -58,6 +62,7 @@ rules_version = '2';
 //      - vocabCount: int (필수, 0..5000) - 일일 복습 단어 수
 //      - grammarCount: int (필수, 0..2000) - 일일 풀이 문법 문장 수
 //      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//      - serverSyncedAt: timestamp (선택, FieldValue.serverTimestamp() / request.time) - 델타 동기화 커서용 서버 타임스탬프
 //
 // 5. 컬렉션: users/{userId}/bookmarks/{bookmarkId}
 //    문서 ID: {itemType}_{itemId} (string, 1..80자, 예: 'word_w_0001', 'sentence_s_0001')
@@ -67,6 +72,7 @@ rules_version = '2';
 //      - itemId: string (필수, 불변, 1..64자)
 //      - isBookmarked: bool (필수) - 북마크 활성 여부 (LWW 동기화를 위한 툼스톤 해제 지원)
 //      - updatedAt: string (필수, ISO-8601 UTC 문자열, 10..40자)
+//      - serverSyncedAt: timestamp (선택, FieldValue.serverTimestamp() / request.time) - 델타 동기화 커서용 서버 타임스탬프
 //
 // ===============================================================
 
@@ -125,6 +131,16 @@ service cloud.firestore {
              value.matches('^\\d{4}-\\d{2}-\\d{2}$');
     }
 
+    // 선택적 델타 동기화 커서 필드(`serverSyncedAt`)를 검증합니다.
+    // v1.2.0 이하 구버전 클라이언트 호환을 위해 필드 생략을 허용하며,
+    // 필드가 존재할 경우 반드시 서버 생성 타임스탬프(`FieldValue.serverTimestamp()`
+    // -> `request.time`)와 정확히 일치해야 하여 클라이언트의 임의 위조를 방지합니다.
+    function isValidOptionalServerSyncedAt(data) {
+      return !('serverSyncedAt' in data) ||
+             (data.serverSyncedAt is timestamp &&
+              data.serverSyncedAt == request.time);
+    }
+
     // ===============================================================
     // 도메인 검증 함수 (create와 update 양쪽에서 모두 호출)
     // ===============================================================
@@ -143,7 +159,8 @@ service cloud.firestore {
         'dueAt',
         'lastReviewedAt',
         'updatedAt',
-        'isExcluded'
+        'isExcluded',
+        'serverSyncedAt'
       ];
       let requiredFields = [
         'wordId',
@@ -175,12 +192,21 @@ service cloud.firestore {
               data.lastReviewedAt == null ||
               isValidIso8601String(data.lastReviewedAt)) &&
              isValidIso8601String(data.updatedAt) &&
-             data.isExcluded is bool;
+             data.isExcluded is bool &&
+             isValidOptionalServerSyncedAt(data);
     }
 
     // users/{userId}/grammarAttempts/{sentenceId} 문서 페이로드를 검증합니다.
     function isValidGrammarAttempt(data, sentenceId) {
-      let fields = [
+      let allowedFields = [
+        'sentenceId',
+        'isCorrect',
+        'wrongCount',
+        'lastAttemptedAt',
+        'updatedAt',
+        'serverSyncedAt'
+      ];
+      let requiredFields = [
         'sentenceId',
         'isCorrect',
         'wrongCount',
@@ -188,13 +214,14 @@ service cloud.firestore {
         'updatedAt'
       ];
 
-      return hasOnlyAllowedFields(fields) &&
-             hasRequiredFields(fields) &&
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
              isValidDocumentId(data.sentenceId, sentenceId) &&
              data.isCorrect is bool &&
              data.wrongCount is int && data.wrongCount >= 0 && data.wrongCount <= 1000000 &&
              isValidIso8601String(data.lastAttemptedAt) &&
-             isValidIso8601String(data.updatedAt);
+             isValidIso8601String(data.updatedAt) &&
+             isValidOptionalServerSyncedAt(data);
     }
 
     // users/{userId}/preferences/default 문서 페이로드를 검증합니다.
@@ -233,7 +260,14 @@ service cloud.firestore {
 
     // users/{userId}/dailyLogs/{dateKey} 문서 페이로드를 검증합니다.
     function isValidDailyLog(data, dateKey) {
-      let fields = [
+      let allowedFields = [
+        'dateKey',
+        'vocabCount',
+        'grammarCount',
+        'updatedAt',
+        'serverSyncedAt'
+      ];
+      let requiredFields = [
         'dateKey',
         'vocabCount',
         'grammarCount',
@@ -241,18 +275,27 @@ service cloud.firestore {
       ];
 
       return isValidDateKey(dateKey) &&
-             hasOnlyAllowedFields(fields) &&
-             hasRequiredFields(fields) &&
+             hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
              data.dateKey is string &&
              data.dateKey == dateKey &&
              data.vocabCount is int && data.vocabCount >= 0 && data.vocabCount <= 5000 &&
              data.grammarCount is int && data.grammarCount >= 0 && data.grammarCount <= 2000 &&
-             isValidIso8601String(data.updatedAt);
+             isValidIso8601String(data.updatedAt) &&
+             isValidOptionalServerSyncedAt(data);
     }
 
     // users/{userId}/bookmarks/{bookmarkId} 문서 페이로드를 검증합니다.
     function isValidBookmark(data, bookmarkId) {
-      let fields = [
+      let allowedFields = [
+        'bookmarkId',
+        'itemType',
+        'itemId',
+        'isBookmarked',
+        'updatedAt',
+        'serverSyncedAt'
+      ];
+      let requiredFields = [
         'bookmarkId',
         'itemType',
         'itemId',
@@ -261,8 +304,8 @@ service cloud.firestore {
       ];
       let validItemTypes = ['word', 'sentence'];
 
-      return hasOnlyAllowedFields(fields) &&
-             hasRequiredFields(fields) &&
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
              data.bookmarkId is string &&
              data.bookmarkId == bookmarkId &&
              data.bookmarkId.size() >= 1 &&
@@ -274,7 +317,8 @@ service cloud.firestore {
              data.itemId.size() <= 64 &&
              data.bookmarkId == data.itemType + '_' + data.itemId &&
              data.isBookmarked is bool &&
-             isValidIso8601String(data.updatedAt);
+             isValidIso8601String(data.updatedAt) &&
+             isValidOptionalServerSyncedAt(data);
     }
 
     // ===============================================================
